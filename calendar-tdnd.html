@@ -52,11 +52,27 @@
   .parts button, button.chip { border-radius: 999px; padding: 6px 16px; font: 600 12.5px var(--sans); letter-spacing: 1.2px; }
   .parts button.on, button.chip.on { border-color: var(--gold); color: var(--light); background: rgba(var(--hi), .14); box-shadow: 0 0 14px rgba(var(--hi), .25); }
   button.chip { letter-spacing: 0; font-weight: 400; font-size: 13.5px; }
+  #query { display: block; width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(var(--hi), .25); background: rgba(0, 0, 0, .25); color: inherit; font: 14px var(--sans); outline: none; }
+  #query:focus { border-color: var(--gold); }
   .tag { display: inline-block; margin-left: 6px; padding: 0 9px; border-radius: 999px; border: 1px solid rgba(var(--ac), .35); color: var(--accent); font-size: 12.5px; }
   .item { padding: 14px 0; border-top: 1px solid rgba(var(--ac), .09); }
   .card > .item:first-child { border-top: none; padding-top: 0; } .item:last-child { padding-bottom: 0; }
   .item .name { font: 600 19px var(--serif); color: var(--light); overflow-wrap: anywhere; }
   .item .words { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin-top: 6px; }
+  .rich { overflow-wrap: anywhere; line-height: 1.55; margin-top: 6px; } .rich > :first-child { margin-top: 0; } .rich > :last-child { margin-bottom: 0; }
+  .rich h1, .rich h2, .rich h3, .rich h4, .rich h5, .rich h6 { font-family: var(--serif); font-weight: 600; color: var(--gold); margin: 16px 0 6px; line-height: 1.25; letter-spacing: .3px; text-transform: none; }
+  .rich h1 { font-size: 20px; } .rich h2 { font-size: 17px; } .rich h3, .rich h4, .rich h5, .rich h6 { font-size: 15px; }
+  .rich h2::before, .rich h2::after { content: none; }
+  .rich p { margin: 8px 0; } .rich ul, .rich ol { margin: 6px 0; padding-left: 24px; } .rich li { margin: 3px 0; }
+  .rich li.task { list-style: none; margin-left: -20px; } .rich .box { color: var(--gold); }
+  .rich a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .rich mark { background: rgba(var(--hi), .28); color: inherit; border-radius: 4px; padding: 0 3px; }
+  .rich code, .rich pre { font-family: Consolas, monospace; font-size: 13px; background: rgba(0, 0, 0, .25); border-radius: 6px; } .rich code { padding: 1px 5px; } .rich pre { padding: 10px; overflow-x: auto; }
+  .rich hr { border: none; height: 1px; margin: 16px 0; background: linear-gradient(90deg, transparent, rgba(var(--hi), .5), transparent); }
+  .rich blockquote, .rich .callout { margin: 10px 0; padding: 8px 14px; border-left: 3px solid var(--gold); border-radius: 4px 12px 12px 4px; background: rgba(var(--hi), .06); }
+  .rich .calltitle { font-weight: 600; color: var(--gold); }
+  .rich .tablewrap { overflow-x: auto; margin: 10px 0; } .rich table { border-collapse: collapse; width: 100%; font-size: 14px; overflow-wrap: normal; }
+  .rich th, .rich td { border: 1px solid rgba(var(--hi), .22); padding: 6px 10px; text-align: left; vertical-align: top; } .rich th { color: var(--gold); background: rgba(var(--hi), .08); }
   .gold { color: var(--gold); }
   .entry { padding: 10px 0; border-top: 1px solid rgba(var(--ac), .09); }
   .card > .entry:first-child { border-top: none; padding-top: 0; } .entry:last-child { padding-bottom: 0; }
@@ -71,7 +87,7 @@
   <div id="parts" class="parts"></div>
   <div id="app"></div>
 </main>
-<script>window.TABLESIDE_PLAYER = {"format":1,"campaign":"TDND","system":"harptos","day":545030,"journeyStart":null,"moonOffset":0,"events":[],"journal":[],"madeAt":1798307181150,"places":[],"news":[]};</script>
+<script>window.TABLESIDE_PLAYER = {"format":1,"campaign":"TDND","system":"harptos","day":545030,"journeyStart":null,"moonOffset":0,"events":[],"journal":[],"madeAt":1798310760335,"places":[],"news":[{"title":"Der Vollstrecker","who":"Tharvok","text":"**Bonusaktion \u00B7 1\u00D7 pro Long Rest** (beide Varianten teilen sich diese eine Anwendung)\n\n1. **Drohung:** Jede Kreatur deiner Wahl in 30 ft, die dich sieht, macht einen Weisheits-Rettungswurf. Bei Misserfolg ist sie **Frightened** bis zum Ende deines n\u00E4chsten Zuges.\n2. **Ruf:** Ausserhalb des Kampfes hast du 1 Stunde lang Vorteil auf Einsch\u00FCchtern (Intimidation).\n\n**Gut zu wissen:** Wirkt nicht gegen Kreaturen, die gegen Frightened immun sind (viele Untote, Konstrukte). Den DC zeigt dir D\u0026D Beyond an.\n\n**Auf D\u0026D Beyond:** Actions \u2192 Bonus Action \u2192 Enforcer\u0027s Menace und Features \u0026 Traits \u2192 Feats \u2192 Enforcer\u0027s Menace","at":1798310357184,"kind":"Charakterspezifisches Talent"},{"title":"Instinkt des Wolfs","who":"Ylva","text":"**Reaktion \u00B7 1\u00D7 pro Long Rest**\n\nWenn du Schaden erleidest, halbierst du ihn. So halbierter Schaden kann nicht weiter reduziert werden.\n\n**Gut zu wissen:** In der Rage halbierst du Wucht-, Stich- und Hiebschaden ohnehin, dort bringt der Instinkt nichts zus\u00E4tzlich. Er lohnt sich bei Schaden, den die Rage nicht abdeckt (Feuer, K\u00E4lte, Gift, Zauber, Odem), und bei Treffern ausserhalb der Rage.\n\n**Auf D\u0026D Beyond:** Actions \u2192 Reaction \u2192 Instinct of the Wolf und Features \u0026 Traits \u2192 Feats \u2192 Instinct of the Wolf","at":1798309823498,"kind":"Charakterspezifisches Talent"},{"title":"Alkoholwolke","who":"Varrik","text":"**Aktion \u00B7 1\u00D7 pro Long Rest**\n\nDu spr\u00FChst einen Nebel in einem 15-ft-Kegel aus. Er bleibt bis zum Beginn deines n\u00E4chsten Zuges in der Luft.\n\n- Jede Kreatur im Kegel macht einen Konstitutions-Rettungswurf gegen deinen Spell Save DC. Bei Misserfolg ist sie 1 Minute lang **Poisoned** und darf den Wurf am Ende jedes ihrer Z\u00FCge wiederholen.\n- **Entz\u00FCndung:** Trifft Feuer den Nebel, explodiert er. Jede Kreatur darin nimmt 2W6 Feuerschaden, mit einem Geschicklichkeits-Rettungswurf die H\u00E4lfte. Danach ist der Nebel weg.\n\n**Gut zu wissen:** Wirkt nicht gegen Kreaturen, die gegen Gift immun sind. Du selbst bist nicht betroffen. Den DC zeigt dir D\u0026D Beyond an, den Explosionsschaden w\u00FCrfelst du von Hand.\n\n**Auf D\u0026D Beyond:** Actions \u2192 Action \u2192 Alcohol Cloud und Features \u0026 Traits \u2192 Feats \u2192 Alcohol Cloud","at":1798309378235,"kind":"Charakterspezifisches Talent"},{"title":"Goldener Ausbruch","who":"Brandral","text":"**Wird vom Dungeon Master ausgel\u00F6st \u00B7 h\u00E4lt 1 Minute (10 Runden)**\n\n1. Speed \u002B10 ft (2 Felder)\n2. Einmal pro Zug \u002B1W6 Feuerschaden bei einem Waffentreffer\n3. Du bist immun gegen **Frightened**\n\n**Auf D\u0026D Beyond:** Den Schaden w\u00FCrfelst du unter Actions \u2192 Other. F\u00FCr die anderen Effekte r\u00FCstest du das Item **Golden Surge** unter Inventory \u2192 Equipment aus, solange der Ausbruch l\u00E4uft, und legst es danach wieder ab (das ist aus technischen Gr\u00FCnden n\u00F6tig).","at":1798308698010,"kind":"Charakterspezifisches Talent"},{"title":"Weitsicht","who":"Feronia","text":"1. **Visionen** (vom Dungeon Master ausgel\u00F6st): Du erh\u00E4ltst Einblicke in die Zukunft, aber nur Bruchst\u00FCcke. Was du siehst, ist nur eine m\u00F6gliche Zukunft.\n2. **Warnung** (Reaktion \u00B7 1\u00D7 pro Long Rest): M\u00FCssen du und Verb\u00FCndete in 60 ft, die dich h\u00F6ren k\u00F6nnen, einen Rettungswurf machen, warnst du sie. Alle haben Vorteil auf diesen Rettungswurf.\n\n**Gut zu wissen:** Die Warnung hilft nur bei Rettungsw\u00FCrfen (Odem, Fl\u00E4chenzauber, Gift), nicht gegen normale Angriffe.\n\n**Auf D\u0026D Beyond:** Features \u0026 Traits \u2192 Feats \u2192 Farsight und Actions \u2192 Reaction \u2192 Farsight: Warning","at":1798308490046,"kind":"Charakterspezifisches Talent"}]};</script>
 <script>
 // The window in another language. The page is written in English; this puts another language over it where it
 // shows: every text and every tooltip is looked up as it comes on screen (a list of texts, and rules for the ones
@@ -299,7 +315,7 @@
 
     // ---- hub
     'Asking…': 'Frage…', 'Pair this PC': 'Diesen PC koppeln', 'Paired:': 'Gekoppelt:', '· port': '· Port', 'Code for another PC': 'Code für einen weiteren PC', 'Stop syncing this PC?': 'Diesen PC nicht mehr abgleichen?', 'Yes, unpair': 'Ja, entkoppeln', 'Unpair…': 'Entkoppeln…',
-    'Good for 5 minutes. On the other PC: Tableside → HUB.': 'Gültig für 5 Minuten. Auf dem anderen PC: Tableside → HUB.',
+    'Good for 5 minutes. On the other PC: SETTINGS → HUB.': 'Gültig für 5 Minuten. Auf dem anderen PC: EINSTELLUNGEN → HUB.',
     'The hub\'s address (at home, or its VPN address)': 'Die Adresse des Hubs (zuhause, oder seine VPN-Adresse)', 'Code: from "tableside-hub pair" on the Pi, or from a PC that is already paired': 'Code: von «tableside-hub pair» auf dem Pi, oder von einem PC, der schon gekoppelt ist',
     'The Tableside Hub is a small service on an always-on machine at home (a Raspberry Pi) that keeps your campaigns. Each PC paired with it brings its copy in step every half minute while Tableside is open, at home or through the VPN, so a change made here is on your other PC without doing anything. Without the hub in reach this PC simply works from its own copy.': 'Der Tableside Hub ist ein kleiner Dienst auf einem Gerät zuhause, das immer läuft (ein Raspberry Pi), und bewahrt deine Kampagnen auf. Jeder damit gekoppelte PC gleicht seine Kopie jede halbe Minute ab, solange Tableside offen ist, zuhause oder über das VPN; eine Änderung hier ist also ohne dein Zutun auf deinem anderen PC. Ist der Hub nicht erreichbar, arbeitet dieser PC einfach mit seiner eigenen Kopie.',
     'SCENE VIDEOS': 'SZENEN-VIDEOS', 'Sync videos now': 'Videos jetzt abgleichen', 'Nothing to move.': 'Nichts zu übertragen.', 'Comparing this PC with the hub': 'Vergleiche diesen PC mit dem Hub', 'Sending': 'Sende', 'Fetching': 'Hole', 'Sent': 'Gesendet', ', fetched': ', geholt',
@@ -474,7 +490,7 @@
     'Nothing else leaves this PC, and only when you press Publish: every other event, the log and your own notes stay here.': 'Sonst verlässt nichts diesen PC, und auch das nur, wenn du Veröffentlichen drückst: alle anderen Ereignisse, das Protokoll und deine eigenen Notizen bleiben hier.',
     'See what they see': 'Ansehen, was sie sehen', 'Publish': 'Veröffentlichen', 'To publish it, say under SETTINGS → PLAYERS\' PAGE where it goes.': 'Zum Veröffentlichen unter EINSTELLUNGEN → SEITE DER SPIELER angeben, wohin sie geht.',
     'Copy the link': 'Link kopieren', 'The start page: it links every page (HTML or PDF) in the top folder of your repository, and is written anew with each Publish.': 'Die Startseite: Sie verlinkt jede Seite (HTML oder PDF) im obersten Ordner deines Repositories und wird bei jedem Veröffentlichen neu geschrieben.', 'WHAT THE PLAYERS SEE': 'WAS DIE SPIELER SEHEN', 'The players\' page': 'Die Seite der Spieler', 'PLAYERS\' PAGE': 'SEITE DER SPIELER',
-    'The calendar as your players may see it, as a page in a GitHub repository of yours. Tableside puts the page there when you press Publish under CALENDAR; the players open it with a link and never reach this PC.': 'Der Kalender, wie deine Spieler ihn sehen dürfen, als Seite in einem deiner GitHub-Repositories. Tableside legt die Seite dort ab, wenn du unter KALENDER Veröffentlichen drückst; die Spieler öffnen sie mit einem Link und erreichen diesen PC nie.',
+    'The calendar as your players may see it, as a page in a GitHub repository of yours. Tableside puts the page there when you press Publish under PLAYERS; the players open it with a link and never reach this PC.': 'Der Kalender, wie deine Spieler ihn sehen dürfen, als Seite in einem deiner GitHub-Repositories. Tableside legt die Seite dort ab, wenn du unter SPIELER Veröffentlichen drückst; die Spieler öffnen sie mit einem Link und erreichen diesen PC nie.',
     'GitHub repository (owner/name)': 'GitHub-Repository (Besitzer/Name)', 'GitHub token (fine-grained, only that repository, Contents: read and write)': 'GitHub-Token (fine-grained, nur dieses Repository, Contents: read and write)',
     'The repository has to be public for a free GitHub account. After the first Publish, switch on its page once: on GitHub, in the repository under Settings → Pages, choose Deploy from a branch and the branch main. The token is kept encrypted for your Windows user and is only ever sent to GitHub.': 'Mit einem kostenlosen GitHub-Konto muss das Repository öffentlich sein. Nach dem ersten Veröffentlichen einmal seine Seite einschalten: auf GitHub im Repository unter Settings → Pages «Deploy from a branch» und den Branch main wählen. Das Token wird für deinen Windows-Benutzer verschlüsselt aufbewahrt und nur an GitHub geschickt.',
     'Published. GitHub needs a minute or two until the page shows it.': 'Veröffentlicht. GitHub braucht ein, zwei Minuten, bis die Seite es zeigt.',
@@ -497,11 +513,11 @@
   // ---- the PLACES and PLAYERS tabs, and the parts of the players' page
   Object.assign(texts, {
     'PLACES': 'ORTE', 'PLAYERS': 'SPIELER', 'CHANGE THE PLACE': 'ORT ÄNDERN', 'A NEW PLACE': 'EIN NEUER ORT',
-    'Kind (town, tavern, ruin …)': 'Art (Stadt, Taverne, Ruine …)', 'Region, or the place it is in': 'Region, oder der Ort, in dem er liegt',
+    'Kind (town, tavern, ruin …)': 'Art (Stadt, Taverne, Ruine …)', 'Region': 'Region', 'It lies in (a tavern in its town: it then shows under that place)': 'Liegt in (eine Taverne in ihrer Stadt: der Ort steht dann unter diesem)', 'In no other place': 'In keinem anderen Ort', '＋ Inside': '＋ Darin', 'A new place that lies in this one': 'Ein neuer Ort, der in diesem liegt',
     'For the players: what they may read about it': 'Für die Spieler: was sie darüber lesen dürfen', 'Only for you: never leaves this PC': 'Nur für dich: verlässt diesen PC nie',
     'Visits noted here (a click takes one back)': 'Hier notierte Besuche (ein Klick nimmt einen zurück)', 'The party wasn\'t here on this day': 'Die Party war an diesem Tag nicht hier',
     'Delete this place': 'Diesen Ort löschen', 'No places yet.': 'Noch keine Orte.', 'Add a place': 'Ort hinzufügen', 'NO REGION': 'OHNE REGION',
-    'The players see a place on their page once the party has been there: its name, kind, region, the text for them and the days. Your own notes stay here.': 'Die Spieler sehen einen Ort auf ihrer Seite, sobald die Party dort war: Name, Art, Region, den Text für sie und die Tage. Deine eigenen Notizen bleiben hier.',
+    'The players see a place on their page once the party has been there: its name, kind, region, the text for them and the days. A visit to a place counts for the place it lies in too. Your own notes stay here.': 'Die Spieler sehen einen Ort auf ihrer Seite, sobald die Party dort war: Name, Art, Region, den Text für sie und die Tage. Ein Besuch an einem Ort zählt auch für den Ort, in dem er liegt. Deine eigenen Notizen bleiben hier.',
     '◉ The players see it': '◉ Die Spieler sehen ihn', '○ Not visited yet: the players don\'t see it': '○ Noch nicht besucht: Die Spieler sehen ihn nicht',
     'Takes back the visit noted for today': 'Nimmt den für heute notierten Besuch zurück', 'Notes that the party is here on the day the story is at': 'Notiert, dass die Party am heutigen Tag der Geschichte hier ist',
     'Not here today': 'Heute nicht hier', 'The party is here today': 'Die Party ist heute hier', 'Been here:': 'War hier:', 'ONLY YOU': 'NUR DU',
@@ -509,7 +525,7 @@
     'The players\' page starts from the calendar, and this campaign has none yet. Set one up under CALENDAR.': 'Die Seite der Spieler geht vom Kalender aus, und diese Kampagne hat noch keinen. Richte unter KALENDER einen ein.',
     'THE PLAYERS\' PAGE': 'DIE SEITE DER SPIELER',
     'Nothing else leaves this PC, and only when you press Publish: every other event, the log, your own notes on places, places they haven\'t been to and the factions stay here.': 'Sonst verlässt nichts diesen PC, und auch das nur, wenn du Veröffentlichen drückst: alle anderen Ereignisse, das Protokoll, deine eigenen Notizen zu Orten, Orte, an denen sie nicht waren, und die Fraktionen bleiben hier.',
-    'NEWS': 'NEUES', 'Title': 'Titel', 'For': 'Für', 'Everyone': 'Alle', 'Text': 'Text', 'What you made or changed for this character, as the players may read it': 'Was du für diesen Charakter gemacht oder geändert hast, so wie die Spieler es lesen dürfen',
+    'NEWS': 'NEUES', 'For everyone': 'Für alle', 'What is for the whole party': 'Was für die ganze Party ist', 'What was made for this character': 'Was für diesen Charakter gemacht wurde', 'Every kind': 'Jede Art', 'Search the posts': 'Beiträge durchsuchen', 'Nothing fits.': 'Nichts passt.', 'Nothing here yet.': 'Hier ist noch nichts.', 'Kind (item, feat, rule …): the players can filter by it': 'Art (Gegenstand, Talent, Regel …): die Spieler können danach filtern', 'Mark': 'Markiert', 'Heading': 'Überschrift', '• List': '• Liste', '1. List': '1. Liste', 'Quote': 'Zitat', 'Line': 'Linie', 'Table': 'Tabelle', 'Link': 'Link', 'Bold': 'Fett', 'Italic': 'Kursiv', 'Highlighted': 'Hervorgehoben', 'A heading': 'Eine Überschrift', 'A list, a line each': 'Eine Liste, pro Zeile ein Punkt', 'A numbered list': 'Eine nummerierte Liste', 'A quote, set apart': 'Ein Zitat, abgesetzt', 'A dividing line': 'Eine Trennlinie', 'A table': 'Eine Tabelle', 'A link to a web page': 'Ein Link zu einer Webseite', 'As the players see it': 'So sehen es die Spieler', 'Title': 'Titel', 'For': 'Für', 'Everyone': 'Alle', 'Text': 'Text', 'What you made or changed for this character, as the players may read it': 'Was du für diesen Charakter gemacht oder geändert hast, so wie die Spieler es lesen dürfen',
     'Posts for the players about what you made for their characters: a homebrew item, a feat, a change to a background. Newest first on their page, and they can pick their character.': 'Beiträge für die Spieler über das, was du für ihre Charaktere gemacht hast: ein Homebrew-Gegenstand, ein Talent, eine Änderung am Hintergrund. Auf ihrer Seite die neusten zuerst, und sie können ihren Charakter wählen.', 'Posts for the players about what you made for their characters: a homebrew item, a feat, a change to a background. Newest first on their page, and they can pick their character. The characters to pick from are the ones under FACTIONS → THE PARTY.': 'Beiträge für die Spieler über das, was du für ihre Charaktere gemacht hast: ein Homebrew-Gegenstand, ein Talent, eine Änderung am Hintergrund. Auf ihrer Seite die neusten zuerst, und sie können ihren Charakter wählen. Die Charaktere zur Auswahl sind die unter FRAKTIONEN → DIE PARTY.',
     'Write a post': 'Beitrag schreiben', 'for': 'für', 'for everyone': 'für alle', 'THE JOURNEY': 'DIE REISE', 'Show in the calendar': 'Im Kalender zeigen',
     'No notes yet. Pick a day under CALENDAR and write what the party did: that is what the players read as their journey.': 'Noch keine Notizen. Wähle unter KALENDER einen Tag und schreib, was die Party getan hat: Das lesen die Spieler als ihre Reise.',
@@ -789,10 +805,10 @@ TablesideLang.set('de'); TablesideLang.watch(document);
       moonOffset: typeof v.moonOffset === 'number' && isFinite(v.moonOffset) ? v.moonOffset : 0,
       events: (Array.isArray(v.events) ? v.events : []).filter(e => e && typeof e === 'object').map(e => ({ day: Math.trunc(+e.day || 0), title: '' + (e.title || ''), note: '' + (e.note || ''), done: !!e.done })),
       journal: (Array.isArray(v.journal) ? v.journal : []).filter(n => n && typeof n === 'object' && entryText(n.text)).map(n => Object.assign({ day: Math.trunc(+n.day || 0), text: entryText(n.text) }, n.place ? { place: ('' + n.place).slice(0, 80) } : {})),
-      places: (Array.isArray(v.places) ? v.places : []).filter(p => p && typeof p === 'object' && ('' + (p.name || '')).trim()).map(p => ({
+      places: (Array.isArray(v.places) ? v.places : []).filter(p => p && typeof p === 'object' && ('' + (p.name || '')).trim()).map(p => Object.assign({
         name: ('' + p.name).trim().slice(0, 80), kind: ('' + (p.kind || '')).slice(0, 40), region: ('' + (p.region || '')).slice(0, 60), about: entryText(p.about),
         days: (Array.isArray(p.days) ? p.days : []).map(d => Math.trunc(+d)).filter(d => isFinite(d)).sort((a, b) => a - b),
-      })),
+      }, p.depth > 0 ? { depth: Math.min(20, Math.trunc(+p.depth)) } : {})),   // depth: how deep it lies inside other places
       madeAt: +v.madeAt || 0,
     };
   }
@@ -812,8 +828,9 @@ TablesideLang.set('de'); TablesideLang.watch(document);
 </script>
 <script>
 // The places of a campaign, for the PLACES tab: kept in the campaign in campaigns.json ("places"). A place is
-// { id, name, kind, region, about, secret, visits }: about is what the players may read, secret is the DM's
-// own notes and never leaves the PC, visits are the days of the story the party was there.
+// { id, name, kind, region, in, about, secret, visits }: about is what the players may read, secret is the DM's
+// own notes and never leaves the PC, visits are the days of the story the party was there, in is the id of the
+// place it lies in (a tavern in a town). A visit to a place is one to the places around it too.
 // What the players get of it is decided here (forPlayers). places.test.cjs checks this.
 (function (root) {
   'use strict';
@@ -828,14 +845,38 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   /** One place as it is kept; null without a name. */
   function clean(p) {
     if (!p || typeof p !== 'object' || !line(p.name, MAX.name)) return null;
-    return { id: line(p.id, 80) || newId(), name: line(p.name, MAX.name), kind: line(p.kind, MAX.kind), region: line(p.region, MAX.region), about: words(p.about), secret: words(p.secret), visits: days(p.visits) };
+    return { id: line(p.id, 80) || newId(), name: line(p.name, MAX.name), kind: line(p.kind, MAX.kind), region: line(p.region, MAX.region), in: line(p.in, 80), about: words(p.about), secret: words(p.secret), visits: days(p.visits) };
   }
 
   /** The places of a campaign, by region and name (places without a region first). */
   function list(campaign) {
     const seen = new Set();
-    return (campaign && Array.isArray(campaign.places) ? campaign.places : []).slice(0, MAX.places).map(clean)
+    const all = (campaign && Array.isArray(campaign.places) ? campaign.places : []).slice(0, MAX.places).map(clean)
       .filter(p => p && !seen.has(p.id) && seen.add(p.id)).sort((a, b) => by(a.region, b.region) || by(a.name, b.name));
+    // A place lies in one that is there, and never in itself by way of others
+    const byId = new Map(all.map(p => [p.id, p]));
+    const sound = p => { const met = new Set([p.id]); for (let up = p.in; up; up = byId.get(up).in) { if (!byId.has(up) || met.has(up)) return false; met.add(up); } return true; };
+    for (const p of all) if (!sound(p)) p.in = '';
+    return all;
+  }
+
+  /** The ids of the places inside a place, at any depth. */
+  function inside(places, id) {
+    const out = [];
+    const walk = at => { for (const p of places) if (p.in === at && p.id !== id && !out.includes(p.id)) { out.push(p.id); walk(p.id); } };
+    walk(id);
+    return out;
+  }
+
+  /**
+   * The places as they are shown ([places] is list's): each place followed by the ones inside it, as
+   * { place, depth, region }. region is the outermost place's, which is where the whole group is shown.
+   */
+  function tree(places) {
+    const out = [];
+    const walk = (p, depth, region) => { if (depth > 20) return; out.push({ place: p, depth, region }); for (const k of places.filter(x => x.in === p.id).sort((a, b) => by(a.name, b.name))) walk(k, depth + 1, region); };
+    for (const p of places) if (!p.in) walk(p, 0, p.region);
+    return out;
   }
 
   /** The places with one put in (in place of the one with its id) or added, and with one taken out. */
@@ -844,16 +885,22 @@ TablesideLang.set('de'); TablesideLang.watch(document);
     if (!p) return places;
     return (places.some(x => x.id === p.id) ? places.map(x => (x.id === p.id ? p : x)) : places.concat([p])).slice(0, MAX.places);
   }
-  const without = (places, id) => places.filter(p => p.id !== id);
+  /** Taking one out leaves what was inside it where that place was. */
+  const without = (places, id) => { const gone = places.find(p => p.id === id); return places.filter(p => p.id !== id).map(p => (p.in === id ? Object.assign({}, p, { in: gone.in || '' }) : p)); };
 
   /** The places with a visit to one of them on [day] added, or taken back when [on] is false. */
   const visited = (places, id, day, on) => places.map(p => (p.id !== id ? p : Object.assign({}, p, { visits: days(on === false ? p.visits.filter(d => d !== Math.trunc(day)) : p.visits.concat([day])) })));
 
   /**
    * The days the party was at a place: the visits noted on it, and the days of the notes for the players written
-   * about it ([journal]: the calendar's, each entry { day, place }).
+   * about it ([journal]: the calendar's, each entry { day, place }). With [places], the days at the places inside
+   * it count too: who was in the tavern was in the town.
    */
-  const visitsOf = (place, journal) => days(place.visits.concat((journal || []).filter(n => n && n.place === place.id).map(n => n.day)));
+  function visitsOf(place, journal, places) {
+    const ids = [place.id].concat(places ? inside(places, place.id) : []);
+    const noted = places ? places.filter(p => ids.includes(p.id)).reduce((all, p) => all.concat(p.visits), place.visits) : place.visits;
+    return days(noted.concat((journal || []).filter(n => n && ids.includes(n.place)).map(n => n.day)));
+  }
 
   /** Days as stretches, for showing them: [[3, 5], [9, 9]] for 3, 4, 5 and 9. */
   function stretches(list) {
@@ -868,24 +915,25 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   /**
    * What the players' page gets ([view] is playerView's of calendar.js, whose journal entries carry a place's id):
    * the same view with each entry's place as its name, and the places the party has been to — name, kind,
-   * region, the text for the players and the days. Never a place without a visit, never the DM's notes, no ids.
+   * region, the text for the players and the days, and how deep it lies inside others (depth). Never a place
+   * without a visit, never the DM's notes, no ids.
    */
   function forPlayers(view, places) {
     const byId = new Map(places.map(p => [p.id, p]));
     const journal = (view.journal || []).map(n => Object.assign({ day: n.day, text: n.text }, byId.has(n.place) ? { place: byId.get(n.place).name } : {}));
-    const been = places.map(p => ({ name: p.name, kind: p.kind, region: p.region, about: p.about, days: visitsOf(p, view.journal) })).filter(p => p.days.length);
+    const been = tree(places).map(t => Object.assign({ name: t.place.name, kind: t.place.kind, region: t.region, about: t.place.about, days: visitsOf(t.place, view.journal, places) }, t.depth ? { depth: t.depth } : {})).filter(p => p.days.length);
     return Object.assign({}, view, { journal, places: been });
   }
 
   /** The places as they go into the campaign: without what is empty. */
   const toCampaign = places => places.map(p => {
     const out = { id: p.id, name: p.name };
-    for (const k of ['kind', 'region', 'about', 'secret']) if (p[k]) out[k] = p[k];
+    for (const k of ['kind', 'region', 'in', 'about', 'secret']) if (p[k]) out[k] = p[k];
     if (p.visits.length) out.visits = p.visits;
     return out;
   });
 
-  const api = { MAX, clean, list, put, without, visited, visitsOf, stretches, regions, forPlayers, toCampaign };
+  const api = { MAX, clean, list, inside, tree, put, without, visited, visitsOf, stretches, regions, forPlayers, toCampaign };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.TablesidePlaces = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -894,12 +942,14 @@ TablesideLang.set('de'); TablesideLang.watch(document);
 <script>
 // News for the players: what the DM made for their characters (a homebrew item, a feat, a change to a
 // background), a post each, like a small blog. Kept in the campaign in campaigns.json ("news"). A post is
-// { id, title, who, text, at }: who is a character's id from the campaign's party, or '' for everyone; at is
-// when it was written. Everything here is written for the players. news.test.cjs checks this.
+// { id, title, who, kind, text, at }: who is a character's id from the campaign's party, or '' for everyone; kind
+// is his own word for what it is (item, feat, rule), which the players can filter by; at is
+// when it was written. Everything here is written for the players. The text is Markdown, as in his notes
+// (shown with notes.js); format is what the buttons over the text field do. news.test.cjs checks this.
 (function (root) {
   'use strict';
 
-  const MAX = { posts: 300, title: 100, text: 6000 };
+  const MAX = { posts: 300, title: 100, kind: 40, text: 6000 };
   const line = (v, max) => ('' + (v == null ? '' : v)).replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max);
   const words = v => ('' + (v == null ? '' : v)).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX.text);
   const newId = () => 'post-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
@@ -907,7 +957,7 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   /** One post as it is kept; null without a title or a text. */
   function clean(p) {
     if (!p || typeof p !== 'object' || !line(p.title, MAX.title) || !words(p.text)) return null;
-    return { id: line(p.id, 80) || newId(), title: line(p.title, MAX.title), who: line(p.who, 80), text: words(p.text), at: +p.at > 0 ? Math.trunc(+p.at) : 0 };
+    return { id: line(p.id, 80) || newId(), title: line(p.title, MAX.title), who: line(p.who, 80), kind: line(p.kind, MAX.kind), text: words(p.text), at: +p.at > 0 ? Math.trunc(+p.at) : 0 };
   }
 
   /** The posts of a campaign, newest first. */
@@ -930,15 +980,298 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   const nameOf = (post, party) => ((party || []).find(c => c && c.id === post.who) || {}).name || '';
 
   /** What the players' page gets: [view] with the posts as title, the character's name, text and when. No ids. */
-  const forPlayers = (view, posts, party) => Object.assign({}, view, { news: posts.map(p => ({ title: p.title, who: nameOf(p, party), text: p.text, at: p.at })) });
+  const forPlayers = (view, posts, party) => Object.assign({}, view, { news: posts.map(p => Object.assign({ title: p.title, who: nameOf(p, party), text: p.text, at: p.at }, p.kind ? { kind: p.kind } : {})) });
 
   /** What forPlayers made, read back by the players' page. */
   const fromPlayers = v => (v && Array.isArray(v.news) ? v.news : []).filter(p => p && typeof p === 'object' && line(p.title, MAX.title) && words(p.text))
-    .map(p => ({ title: line(p.title, MAX.title), who: line(p.who, 80), text: words(p.text), at: +p.at > 0 ? Math.trunc(+p.at) : 0 }));
+    .map(p => ({ title: line(p.title, MAX.title), who: line(p.who, 80), kind: line(p.kind, MAX.kind), text: words(p.text), at: +p.at > 0 ? Math.trunc(+p.at) : 0 }));
 
-  const api = { MAX, clean, list, put, without, nameOf, forPlayers, fromPlayers };
+  const by = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare;
+  /** The kinds in use, for suggesting them and for the players' filter. */
+  const kinds = posts => [...new Set(posts.map(p => p.kind).filter(Boolean))].sort(by);
+  /** The characters that have a post of their own, on the players' page (where who is a name). */
+  const names = posts => [...new Set(posts.map(p => p.who).filter(Boolean))].sort(by);
+
+  /**
+   * The posts the players' page shows for what is chosen there. A post written for one character shows only
+   * when that character is chosen ([who]: its name): without one chosen, only what is for everyone. [kind] and
+   * the words of [q] (each has to be in the title, the kind or the text) narrow it further.
+   */
+  function chosen(posts, pick) {
+    const who = (pick && pick.who) || '', kind = (pick && pick.kind) || '';
+    const q = ('' + ((pick && pick.q) || '')).toLowerCase().split(/\s+/).filter(Boolean);
+    return posts.filter(p => (p.who || '') === who && (!kind || p.kind === kind) && q.every(w => (p.title + '\n' + (p.kind || '') + '\n' + p.text).toLowerCase().includes(w)));
+  }
+
+  const WRAP = { bold: '**', italic: '*', mark: '==' };
+  const LINE = { head: [/^#{1,6}\s+/, '## '], list: [/^(?:[-*+]|\d+[.)])\s+/, '- '], num: [/^(?:[-*+]|\d+[.)])\s+/, ''], quote: [/^>\s?/, '> '] };
+  const IS = { head: /^#{1,6}\s+/, list: /^[-*+]\s+/, num: /^\d+[.)]\s+/, quote: /^>/ };
+
+  /**
+   * What a formatting button does to the text of a post, with the selection from [start] to [end]: the new
+   * { text, start, end }. bold, italic and mark go around the selection (and come off one that has them); head,
+   * list, num and quote go in front of its lines (and come off when every line has them); rule, table and link
+   * put their piece in.
+   */
+  function format(text, start, end, kind) {
+    text = '' + (text == null ? '' : text);
+    start = Math.max(0, Math.min(text.length, Math.trunc(+start) || 0));
+    end = Math.max(start, Math.min(text.length, Math.trunc(+end) || 0));
+    const put = (a, b, piece, from, to) => ({ text: text.slice(0, a) + piece + text.slice(b), start: from, end: to });
+    const sel = text.slice(start, end);
+    if (WRAP[kind]) {
+      const m = WRAP[kind], n = m.length;
+      const has = s => s.length >= 2 * n + 1 && s.startsWith(m) && s.endsWith(m) && (kind !== 'italic' || !s.startsWith('**') || s.startsWith('***'));
+      if (has(sel)) return put(start, end, sel.slice(n, -n), start, end - 2 * n);
+      if (has(text.slice(start - n, end + n)) && start >= n) return put(start - n, end + n, sel, start - n, end - n);
+      return put(start, end, m + sel + m, start + n, end + n);
+    }
+    if (LINE[kind]) {
+      const a = text.lastIndexOf('\n', start - 1) + 1;
+      let b = text.indexOf('\n', end > start && text[end - 1] === '\n' ? end - 1 : end);
+      if (b < 0) b = text.length;
+      const lines = text.slice(a, b).split('\n'), full = lines.filter(l => l.trim());
+      const on = full.length > 0 && full.every(l => IS[kind].test(l));
+      let n = 0;
+      const out = lines.map(l => (!l.trim() && lines.length > 1 ? l : on ? l.replace(LINE[kind][0], '') : (kind === 'num' ? ++n + '. ' : LINE[kind][1]) + l.replace(LINE[kind][0], ''))).join('\n');
+      return put(a, b, out, full.length ? a : a + out.length, a + out.length);
+    }
+    const gap = !text.slice(0, end).trim() ? '' : text.slice(0, end).endsWith('\n\n') ? '' : text[end - 1] === '\n' ? '\n' : '\n\n';
+    if (kind === 'rule') { const piece = gap + '---\n\n'; return put(end, end, piece, end + piece.length, end + piece.length); }
+    if (kind === 'table') { const piece = gap + '| … | … |\n| --- | --- |\n| … | … |\n\n'; return put(end, end, piece, end + gap.length + 2, end + gap.length + 3); }
+    if (kind === 'link') { const piece = '[' + sel + '](https://)'; return put(start, end, piece, start + piece.length - 1, start + piece.length - 1); }
+    return { text, start, end };
+  }
+
+  const api = { MAX, clean, list, put, without, nameOf, forPlayers, fromPlayers, kinds, names, chosen, format };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.TablesideNews = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// A note from the Obsidian vault as HTML, for the notes panel in Tableside's window. Read-only, and only what a
+// campaign note is made of: headings, lists, tables, callouts, wikilinks, embedded pictures. Everything in the
+// note is escaped: HTML written in a note shows as text and never runs. notes.test.cjs checks it.
+(function (root) {
+  'use strict';
+
+  const esc = s => ('' + (s == null ? '' : s)).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const PICTURE = /\.(png|jpe?g|webp|gif)$/i;
+  /** What a heading is found by when a link points at it. */
+  const headKey = s => ('' + s).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+  /**
+   * Finds the note or picture a wikilink means among the vault's files: by its path, or by its name alone
+   * (as Obsidian does). Returns the file's id, or null.
+   */
+  function resolver(ids) {
+    const byPath = new Map(), byName = new Map();
+    for (const id of ids) {
+      const low = id.toLowerCase(), note = low.endsWith('.md');
+      byPath.set(low, id);
+      if (note) byPath.set(low.slice(0, -3), id);
+      const name = low.slice(low.lastIndexOf('/') + 1);
+      for (const k of [name, note ? name.slice(0, -3) : null]) if (k && !byName.has(k)) byName.set(k, id);
+    }
+    return target => {
+      const t = ('' + (target || '')).trim().replace(/\\/g, '/').replace(/^\/+/, '').toLowerCase();
+      if (!t) return null;
+      return byPath.get(t) || byName.get(t) || byName.get(t.slice(t.lastIndexOf('/') + 1)) || null;
+    };
+  }
+
+  function wiki(inner, o) {
+    const bar = inner.indexOf('|');
+    const target = (bar < 0 ? inner : inner.slice(0, bar)).trim(), alias = bar < 0 ? '' : inner.slice(bar + 1).trim();
+    const hash = target.indexOf('#');
+    const name = (hash < 0 ? target : target.slice(0, hash)).trim(), head = hash < 0 ? '' : target.slice(hash + 1).trim();
+    const shown = alias || (name ? name.slice(name.lastIndexOf('/') + 1) + (head ? ' › ' + head : '') : head);
+    if (!name) return '<a data-head="' + esc(headKey(head)) + '">' + esc(shown) + '</a>';
+    const id = o.resolve(name);
+    if (!id) return '<span class="nolink" title="Not in the vault">' + esc(shown) + '</span>';
+    return '<a data-note="' + esc(id) + '"' + (head ? ' data-head="' + esc(headKey(head)) + '"' : '') + '>' + esc(shown) + '</a>';
+  }
+
+  function embed(inner, o) {
+    const bar = inner.indexOf('|');
+    const target = (bar < 0 ? inner : inner.slice(0, bar)).trim(), size = bar < 0 ? '' : inner.slice(bar + 1).trim();
+    if (!PICTURE.test(target)) return wiki(inner, o);
+    const id = o.resolve(target);
+    if (!id) return '<span class="nolink" title="Not in the vault">' + esc(target) + '</span>';
+    const width = /^\d{2,4}/.test(size) ? ' style="max-width:' + parseInt(size, 10) + 'px"' : '';
+    return '<img data-file="' + esc(id) + '" alt="' + esc(target.slice(target.lastIndexOf('/') + 1)) + '"' + width + '>';
+  }
+
+  /** The text of one line: links, pictures, bold and the like. */
+  function inline(text, o) {
+    const kept = [];
+    const hold = html => { kept.push(html); return '\u0000' + (kept.length - 1) + '\u0000'; };
+    let s = ('' + text).replace(/\u0000/g, '').replace(/%%.*?%%/g, '').replace(/\s\^[\w-]+\s*$/, '');
+    s = s.replace(/`([^`]+)`/g, (m, c) => hold('<code>' + esc(c) + '</code>'));
+    s = s.replace(/!\[\[([^\]\n]+)\]\]/g, (m, x) => hold(embed(x, o)));
+    s = s.replace(/\[\[([^\]\n]+)\]\]/g, (m, x) => hold(wiki(x, o)));
+    // A picture by Markdown's own way: one from the vault is shown; one from the web is only named (nothing is fetched from outside)
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, src) => hold(/^[a-z]+:/i.test(src) ? esc(alt || src) : embed(decodeURI(src), o)));
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, t, u) => hold('<a data-web="' + esc(u) + '" title="' + esc(u) + '">' + esc(t) + '</a>'));
+    s = esc(s);
+    s = s.replace(/\*\*(\S(?:.*?\S)?)\*\*/g, '<b>$1</b>').replace(/__(\S(?:.*?\S)?)__/g, '<b>$1</b>')
+      .replace(/\*(\S(?:.*?\S)?)\*/g, '<i>$1</i>').replace(/(^|[^\p{L}\p{N}])_(\S(?:.*?\S)?)_(?![\p{L}\p{N}])/gu, '$1<i>$2</i>')
+      .replace(/~~(\S(?:.*?\S)?)~~/g, '<s>$1</s>').replace(/==(\S(?:.*?\S)?)==/g, '<mark>$1</mark>');
+    return s.replace(/\u0000(\d+)\u0000/g, (m, i) => kept[+i]);
+  }
+
+  const LIST = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  const RULE = /^\s*(-{3,}|\*{3,}|_{3,})\s*$/;
+  const DIVIDER = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+  const HEADING = /^(#{1,6})\s+(.*?)\s*#*\s*$/;
+  const FENCE = /^\s*(```|~~~)/;
+  const indentOf = s => s.replace(/\t/g, '    ').length;
+
+  function cells(line) {
+    let s = line.trim();
+    if (s.startsWith('|')) s = s.slice(1);
+    if (s.endsWith('|') && !s.endsWith('\\|')) s = s.slice(0, -1);
+    // A bar inside a cell is written \| (the alias of a link in a table)
+    return s.split(/(?<!\\)\|/).map(c => c.replace(/\\\|/g, '|').trim());
+  }
+
+  function list(items) {
+    let h = '';
+    const open = [];
+    for (const it of items) {
+      while (open.length && it.indent < open[open.length - 1].indent) h += '</li></' + open.pop().tag + '>';
+      if (!open.length || it.indent > open[open.length - 1].indent) { const tag = it.ordered ? 'ol' : 'ul'; h += '<' + tag + '>'; open.push({ indent: it.indent, tag }); }
+      else h += '</li>';
+      h += '<li' + (it.task ? ' class="task"' : '') + '>' + it.html;
+    }
+    while (open.length) h += '</li></' + open.pop().tag + '>';
+    return h;
+  }
+
+  function blocks(lines, o) {
+    let h = '';
+    for (let i = 0; i < lines.length;) {
+      const line = lines[i];
+      if (!line.trim()) { i++; continue; }
+      if (FENCE.test(line)) {
+        const mark = line.trim().slice(0, 3), code = [];
+        for (i++; i < lines.length && !lines[i].trim().startsWith(mark); i++) code.push(lines[i]);
+        i++;
+        h += '<pre>' + esc(code.join('\n')) + '</pre>';
+        continue;
+      }
+      const head = HEADING.exec(line);
+      if (head) { h += '<h' + head[1].length + ' data-key="' + esc(headKey(head[2].replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g, '$1'))) + '">' + inline(head[2], o) + '</h' + head[1].length + '>'; i++; continue; }
+      if (RULE.test(line)) { h += '<hr>'; i++; continue; }
+      if (/^\s*>/.test(line)) {
+        const inner = [];
+        for (; i < lines.length && /^\s*>/.test(lines[i]); i++) inner.push(lines[i].replace(/^\s*>\s?/, ''));
+        const call = /^\[!([\w-]+)\][+-]?\s*(.*)$/.exec(inner[0] || '');
+        if (call) h += '<div class="callout" data-kind="' + esc(call[1].toLowerCase()) + '"><div class="calltitle">' + inline(call[2] || call[1][0].toUpperCase() + call[1].slice(1), o) + '</div>' + blocks(inner.slice(1), o) + '</div>';
+        else h += '<blockquote>' + blocks(inner, o) + '</blockquote>';
+        continue;
+      }
+      if (line.includes('|') && i + 1 < lines.length && lines[i + 1].includes('-') && DIVIDER.test(lines[i + 1])) {
+        const headCells = cells(line), rows = [];
+        for (i += 2; i < lines.length && lines[i].trim() && lines[i].includes('|'); i++) rows.push(cells(lines[i]));
+        h += '<div class="tablewrap"><table><thead><tr>' + headCells.map(c => '<th>' + inline(c, o) + '</th>').join('') + '</tr></thead><tbody>' +
+          rows.map(r => '<tr>' + headCells.map((x, n) => '<td>' + inline(r[n] || '', o) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+        continue;
+      }
+      if (LIST.test(line)) {
+        const items = [];
+        for (; i < lines.length; i++) {
+          const m = LIST.exec(lines[i]);
+          if (m) {
+            const task = /^\[([ xX])\]\s+(.*)$/.exec(m[3]);
+            items.push({ indent: indentOf(m[1]), ordered: /\d/.test(m[2]), task: !!task, html: task ? '<span class="box">' + (task[1] === ' ' ? '☐' : '☑') + '</span> ' + inline(task[2], o) : inline(m[3], o) });
+          } else if (lines[i].trim() && /^\s+/.test(lines[i]) && items.length) items[items.length - 1].html += '<br>' + inline(lines[i].trim(), o);   // a line that carries on the item above
+          else break;
+        }
+        h += list(items);
+        continue;
+      }
+      const para = [];
+      for (; i < lines.length && lines[i].trim() && !FENCE.test(lines[i]) && !HEADING.test(lines[i]) && !RULE.test(lines[i]) && !/^\s*>/.test(lines[i]) && !LIST.test(lines[i]) &&
+        !(para.length && lines[i].includes('|') && i + 1 < lines.length && DIVIDER.test(lines[i + 1]) && lines[i + 1].includes('-')); i++) para.push(inline(lines[i].trim(), o));
+      if (para.length) h += '<p>' + para.filter(Boolean).join('<br>') + '</p>';
+      else { h += '<p>' + inline(line.trim(), o) + '</p>'; i++; }
+    }
+    return h;
+  }
+
+  /**
+   * The note as HTML. [resolve] finds a link's file among the vault's (see resolver). Links come out as
+   * <a data-note="id">, pictures as <img data-file="id"> without a source: the page fills both in.
+   */
+  function html(text, resolve) {
+    let s = ('' + (text || '')).replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
+    s = s.replace(/^---\n[\s\S]*?\n---[ \t]*(\n|$)/, '');            // the properties at the top
+    s = s.replace(/%%[\s\S]*?%%/g, '');                              // comments
+    return blocks(s.split('\n'), { resolve: resolve || (() => null) });
+  }
+
+  /**
+   * A roll on a table, given its rows as lists of cell texts. A table whose first column counts up (1, 2, 3–4:
+   * a die table) gives one whole row, each as likely as the numbers it covers: { row }. Any other table (names
+   * by column) gives one cell from every column, each on its own: { cells: [row per column, -1 for an empty one] }.
+   */
+  function roll(rows, random) {
+    const rnd = random || Math.random, pick = n => Math.min(n - 1, Math.floor(rnd() * n));
+    if (!rows.length) return null;
+    const spans = rows.map(r => /^(\d+)(?:\s*[–—-]\s*(\d+))?$/.exec(('' + (r[0] || '')).replace(/\*/g, '').trim()));
+    if (rows.length > 1 && spans.every(Boolean)) {
+      const weights = spans.map(m => Math.max(1, m[2] ? +m[2] - +m[1] + 1 : 1));
+      let at = pick(weights.reduce((a, b) => a + b, 0));
+      for (let i = 0; i < rows.length; i++) { if (at < weights[i]) return { row: i }; at -= weights[i]; }
+    }
+    const columns = Math.max(...rows.map(r => r.length)), cells = [];
+    for (let c = 0; c < columns; c++) {
+      const filled = rows.map((r, i) => (('' + (r[c] || '')).trim() ? i : -1)).filter(i => i >= 0);
+      cells.push(filled.length ? filled[pick(filled.length)] : -1);
+    }
+    return { cells };
+  }
+
+  /**
+   * The vault's notes as its folders: { path, name, folders: [the same], notes: [{ id, title }], count } from the
+   * top down. Sorted as a file manager does ("2 x" before "10 x"); count is every note below a folder.
+   */
+  function tree(ids) {
+    const top = { path: '', name: '', folders: [], notes: [], count: 0 };
+    const byName = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare;
+    for (const id of ids) {
+      if (!/\.md$/i.test(id)) continue;
+      const parts = id.split('/');
+      let at = top;
+      at.count++;
+      for (let i = 0; i < parts.length - 1; i++) {
+        let next = at.folders.find(f => f.name === parts[i]);
+        if (!next) { next = { path: parts.slice(0, i + 1).join('/'), name: parts[i], folders: [], notes: [], count: 0 }; at.folders.push(next); }
+        at = next;
+        at.count++;
+      }
+      at.notes.push({ id, title: parts[parts.length - 1].replace(/\.md$/i, '') });
+    }
+    const sort = f => { f.folders.sort((a, b) => byName(a.name, b.name)); f.notes.sort((a, b) => byName(a.title, b.title)); f.folders.forEach(sort); };
+    sort(top);
+    return top;
+  }
+
+  /** The folder at [path] in a tree, or null. */
+  function find(top, path) {
+    let at = top;
+    for (const p of foldersOf(path + '/x')) { at = at.folders.find(f => f.path === p); if (!at) return null; }
+    return at;
+  }
+
+  /** The folders a note sits in, from the top down: "a/b/c.md" → ["a", "a/b"]. */
+  const foldersOf = id => { const parts = ('' + (id || '')).split('/').slice(0, -1); return parts.map((p, i) => parts.slice(0, i + 1).join('/')); };
+
+  const api = { html, resolver, headKey, roll, tree, find, foldersOf };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TablesideNotes = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
@@ -965,7 +1298,7 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   const ahead = v.events.filter(e => !e.done && e.day >= today), earlier = v.events.filter(e => e.done || e.day < today).reverse();
   const journey = v.journeyStart === null ? null : Math.max(1, today - v.journeyStart + 1);
   const PARTS = [['calendar', 'CALENDAR', true], ['journey', 'JOURNEY', v.journal.length > 0 || journey !== null], ['places', 'PLACES', v.places.length > 0], ['news', 'NEWS', news.length > 0]].filter(p => p[2]);
-  let part = 'calendar', view = C.monthOf(sys, today), pick = today, who = null;
+  let part = 'calendar', view = C.monthOf(sys, today), pick = today, who = '', kind = '', query = '';
 
   const entry = (n, dated) => '<div class="entry">' + (dated ? '<button class="link when" data-goto="' + n.day + '" title="Show this day">' + esc(C.format(sys, n.day)) + '</button>' : '') +
     (n.place ? '<span class="tag" data-raw>' + esc(n.place) + '</span>' : '') + '<div class="words" data-raw>' + esc(n.text) + '</div></div>';
@@ -1015,22 +1348,34 @@ TablesideLang.set('de'); TablesideLang.watch(document);
     return h;
   }
 
-  /** The places the party has been to, by region, each with the days. */
+  /** The places the party has been to, by region, each with the days; a place inside another sits under it, moved in. */
   function placesPart() {
     const regions = [...new Set(v.places.map(p => p.region))];
     return regions.map(region => '<h2' + (region ? ' data-raw' : '') + '>' + (region ? esc(region.toUpperCase()) : (regions.length > 1 ? 'ELSEWHERE' : 'PLACES')) + '</h2><div class="card">' + v.places.filter(p => p.region === region).map(p =>
-      '<div class="item"><div class="name" data-raw>' + esc(p.name) + '</div>' + (p.kind ? '<div class="dim small" data-raw>' + esc(p.kind) + '</div>' : '') +
+      '<div class="item"' + (p.depth ? ' style="margin-left:' + Math.min(p.depth, 6) * 22 + 'px"' : '') + '><div class="name" data-raw>' + esc(p.name) + '</div>' + (p.kind ? '<div class="dim small" data-raw>' + esc(p.kind) + '</div>' : '') +
       (p.about ? '<div class="words" data-raw>' + esc(p.about) + '</div>' : '') +
       '<div class="small" style="margin-top:8px"><span class="dim">You were here:</span> ' + TablesidePlaces.stretches(p.days).map(x => '<button class="link when" style="padding:0 6px 0 0" data-goto="' + x[0] + '" title="Show this day">' + esc(x[0] === x[1] ? C.format(sys, x[0]) : C.format(sys, x[0]) + ' – ' + C.format(sys, x[1])) + '</button>').join('') + '</div></div>').join('') + '</div>').join('');
   }
 
+  /** A post's text: Markdown as HTML (notes.js escapes everything in it), a web link as a link that opens apart. */
+  const rich = text => TablesideNotes.html(text).replace(/ title="Not in the vault"/g, '').replace(/<a data-web="(https?:[^"]*)" title="[^"]*"/g, '<a target="_blank" rel="noopener noreferrer" href="$1"');
+
   /** The news: what the DM made for the characters, newest first; a character can be picked. */
   function newsPart() {
-    const names = [...new Set(news.map(p => p.who).filter(Boolean))].sort();
-    const shown = news.filter(p => who === null || p.who === who || !p.who);
-    return (names.length > 1 ? '<div class="parts" style="margin-top:0"><button class="chip' + (who === null ? ' on' : '') + '" data-who="">All</button>' + names.map(n => '<button class="chip' + (who === n ? ' on' : '') + '" data-who="' + esc(n) + '" data-raw>' + esc(n) + '</button>').join('') + '</div>' : '') +
-      '<div class="card">' + shown.map(p => '<div class="item"><div class="name" data-raw>' + esc(p.title) + '</div><div class="dim small">' + (p.who ? '<span>for</span> <span data-raw>' + esc(p.who) + '</span>' : 'for everyone') +
-        (p.at ? ' · ' + esc(new Date(p.at).toLocaleDateString(document.documentElement.lang || undefined, { dateStyle: 'long' })) : '') + '</div><div class="words" data-raw>' + esc(p.text) + '</div></div>').join('') + '</div>';
+    const N = TablesideNews, names = N.names(news), mine = news.filter(p => (p.who || '') === who), kinds = N.kinds(mine);
+    if (kind && !kinds.includes(kind)) kind = '';
+    return (names.length ? '<div class="parts" style="margin:0 0 8px"><button class="chip' + (who === '' ? ' on' : '') + '" data-who="" title="What is for the whole party">For everyone</button>' + names.map(n => '<button class="chip' + (who === n ? ' on' : '') + '" data-who="' + esc(n) + '" title="What was made for this character" data-raw>' + esc(n) + '</button>').join('') + '</div>' : '') +
+      (kinds.length > 1 ? '<div class="parts" style="margin:0 0 8px"><button class="chip' + (kind === '' ? ' on' : '') + '" data-kind="">Every kind</button>' + kinds.map(k => '<button class="chip' + (kind === k ? ' on' : '') + '" data-kind="' + esc(k) + '" data-raw>' + esc(k) + '</button>').join('') + '</div>' : '') +
+      (mine.length > 3 || query ? '<input id="query" type="search" placeholder="Search the posts" value="' + esc(query) + '">' : '') +
+      '<div id="posts">' + postList() + '</div>';
+  }
+
+  /** The posts that fit what is chosen. */
+  function postList() {
+    const shown = TablesideNews.chosen(news, { who, kind, q: query });
+    if (!shown.length) return '<div class="card dim">' + (query || kind ? 'Nothing fits.' : 'Nothing here yet.') + '</div>';
+    return '<div class="card">' + shown.map(p => '<div class="item"><div class="name" data-raw>' + esc(p.title) + '</div><div class="dim small">' + (p.who ? '<span>for</span> <span data-raw>' + esc(p.who) + '</span>' : '<span>for everyone</span>') + (p.kind ? ' · <span data-raw>' + esc(p.kind) + '</span>' : '') +
+        (p.at ? ' · ' + esc(new Date(p.at).toLocaleDateString(document.documentElement.lang || undefined, { dateStyle: 'long' })) : '') + '</div><div class="rich" data-raw>' + rich(p.text) + '</div></div>').join('') + '</div>';
   }
 
   function render() {
@@ -1044,7 +1389,8 @@ TablesideLang.set('de'); TablesideLang.watch(document);
     if (!b) return;
     const d = b.dataset;
     if (d.part) { part = d.part; window.scrollTo(0, 0); }
-    else if (d.who !== undefined) who = d.who || null;
+    else if (d.who !== undefined) { who = d.who; kind = ''; }
+    else if (d.kind !== undefined) kind = d.kind;
     else if (d.nav) view = C.stepMonth(sys, view.year, view.part, +d.nav);
     else if (d.cell) pick = +d.cell;
     else if (d.goto) { part = 'calendar'; pick = +d.goto; view = C.monthOf(sys, pick); }
@@ -1053,6 +1399,9 @@ TablesideLang.set('de'); TablesideLang.watch(document);
     render();
     if (d.goto) document.querySelector('.picked').scrollIntoView({ block: 'center', behavior: 'smooth' });
   });
+
+  // Searching redraws only the posts, so the field keeps what is typed
+  document.addEventListener('input', ev => { if (ev.target.id === 'query') { query = ev.target.value; document.getElementById('posts').innerHTML = postList(); } });
 
   document.getElementById('campaign').textContent = v.campaign;
   document.getElementById('campaign').hidden = !v.campaign;
