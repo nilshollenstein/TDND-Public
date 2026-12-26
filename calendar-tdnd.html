@@ -48,6 +48,15 @@
   .feast { margin: 12px 0 4px; padding: 10px 14px; border-left: 3px solid var(--gold); border-radius: 4px 12px 12px 4px; background: rgba(var(--hi), .07); }
   .picked { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(var(--ac), .16); }
   .foot { text-align: center; margin-top: 28px; }
+  .parts { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 22px; }
+  .parts button, button.chip { border-radius: 999px; padding: 6px 16px; font: 600 12.5px var(--sans); letter-spacing: 1.2px; }
+  .parts button.on, button.chip.on { border-color: var(--gold); color: var(--light); background: rgba(var(--hi), .14); box-shadow: 0 0 14px rgba(var(--hi), .25); }
+  button.chip { letter-spacing: 0; font-weight: 400; font-size: 13.5px; }
+  .tag { display: inline-block; margin-left: 6px; padding: 0 9px; border-radius: 999px; border: 1px solid rgba(var(--ac), .35); color: var(--accent); font-size: 12.5px; }
+  .item { padding: 14px 0; border-top: 1px solid rgba(var(--ac), .09); }
+  .card > .item:first-child { border-top: none; padding-top: 0; } .item:last-child { padding-bottom: 0; }
+  .item .name { font: 600 19px var(--serif); color: var(--light); overflow-wrap: anywhere; }
+  .item .words { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin-top: 6px; }
   .gold { color: var(--gold); }
   .entry { padding: 10px 0; border-top: 1px solid rgba(var(--ac), .09); }
   .card > .entry:first-child { border-top: none; padding-top: 0; } .entry:last-child { padding-bottom: 0; }
@@ -59,10 +68,10 @@
 <body>
 <main>
   <h1 id="campaign" data-raw></h1>
-  <div class="sub">CALENDAR</div>
+  <div id="parts" class="parts"></div>
   <div id="app"></div>
 </main>
-<script>window.TABLESIDE_PLAYER = {"format":1,"campaign":"TDND","system":"harptos","day":545030,"journeyStart":null,"moonOffset":0,"events":[],"journal":[],"madeAt":1798300700327};</script>
+<script>window.TABLESIDE_PLAYER = {"format":1,"campaign":"TDND","system":"harptos","day":545030,"journeyStart":null,"moonOffset":0,"events":[],"journal":[],"madeAt":1798307181150,"places":[],"news":[]};</script>
 <script>
 // The window in another language. The page is written in English; this puts another language over it where it
 // shows: every text and every tooltip is looked up as it comes on screen (a list of texts, and rules for the ones
@@ -307,7 +316,7 @@
     'The repository is private, so GitHub wants a token before it shows a release. It is kept encrypted for your Windows user and is only ever sent to GitHub.': 'Das Repository ist privat, darum will GitHub ein Token, bevor es einen Release zeigt. Es wird für deinen Windows-Benutzer verschlüsselt aufbewahrt und nur an GitHub geschickt.',
     '. Tableside looks when it starts and every six hours, and installs only when you say so.': '. Tableside sieht beim Start und alle sechs Stunden nach und installiert nur, wenn du es sagst.',
     'Tableside\'s plugin isn\'t installed': 'Das Plugin von Tableside ist nicht installiert', 'Update the plugin': 'Plugin aktualisieren', 'Install the plugin': 'Plugin installieren', 'Install the plugin first': 'Zuerst das Plugin installieren',
-    'Its keys are under "Tableside" in the Stream Deck app: Scene, Recent scene, Stop scene, Scene screen, Start session, D&D link.': 'Seine Tasten sind in der Stream-Deck-App unter «Tableside»: Scene, Recent scene, Stop scene, Scene screen, Start session, D&D link.',
+    'Its keys are under "Tableside" in the Stream Deck app: Scene, Recent scene, Stop scene, Scene screen, Start session, Calendar days, Journey, D&D link.': 'Seine Tasten sind in der Stream-Deck-App unter «Tableside»: Scene, Recent scene, Stop scene, Scene screen, Start session, Calendar days, Journey, D&D link.',
     'It has the D&D keys. With Tableside closed a key says so, and pressing it starts Tableside.': 'Es hat die D&D-Tasten. Ist Tableside geschlossen, sagt eine Taste das, und ein Druck darauf startet Tableside.',
     'PROFILES WITH UPLINK\'S D&D KEYS': 'PROFILE MIT DEN D&D-TASTEN VON UPLINK',
     'Tableside can make a copy of such a profile in which those keys are Tableside\'s: every key stays where it is, with its settings, title and picture. The copy is added as a new profile; yours is not changed. Delete it yourself once the copy works.': 'Tableside kann eine Kopie eines solchen Profils machen, in der diese Tasten die von Tableside sind: jede Taste bleibt, wo sie ist, mit Einstellungen, Titel und Bild. Die Kopie kommt als neues Profil dazu; deines wird nicht verändert. Lösch es selbst, sobald die Kopie funktioniert.',
@@ -464,7 +473,7 @@
     '✎ a note for the players': '✎ eine Notiz für die Spieler', '✎ a note': '✎ eine Notiz', 'Change': 'Ändern',
     'Nothing else leaves this PC, and only when you press Publish: every other event, the log and your own notes stay here.': 'Sonst verlässt nichts diesen PC, und auch das nur, wenn du Veröffentlichen drückst: alle anderen Ereignisse, das Protokoll und deine eigenen Notizen bleiben hier.',
     'See what they see': 'Ansehen, was sie sehen', 'Publish': 'Veröffentlichen', 'To publish it, say under SETTINGS → PLAYERS\' PAGE where it goes.': 'Zum Veröffentlichen unter EINSTELLUNGEN → SEITE DER SPIELER angeben, wohin sie geht.',
-    'Copy the link': 'Link kopieren', 'WHAT THE PLAYERS SEE': 'WAS DIE SPIELER SEHEN', 'The players\' page': 'Die Seite der Spieler', 'PLAYERS\' PAGE': 'SEITE DER SPIELER',
+    'Copy the link': 'Link kopieren', 'The start page: it links every page (HTML or PDF) in the top folder of your repository, and is written anew with each Publish.': 'Die Startseite: Sie verlinkt jede Seite (HTML oder PDF) im obersten Ordner deines Repositories und wird bei jedem Veröffentlichen neu geschrieben.', 'WHAT THE PLAYERS SEE': 'WAS DIE SPIELER SEHEN', 'The players\' page': 'Die Seite der Spieler', 'PLAYERS\' PAGE': 'SEITE DER SPIELER',
     'The calendar as your players may see it, as a page in a GitHub repository of yours. Tableside puts the page there when you press Publish under CALENDAR; the players open it with a link and never reach this PC.': 'Der Kalender, wie deine Spieler ihn sehen dürfen, als Seite in einem deiner GitHub-Repositories. Tableside legt die Seite dort ab, wenn du unter KALENDER Veröffentlichen drückst; die Spieler öffnen sie mit einem Link und erreichen diesen PC nie.',
     'GitHub repository (owner/name)': 'GitHub-Repository (Besitzer/Name)', 'GitHub token (fine-grained, only that repository, Contents: read and write)': 'GitHub-Token (fine-grained, nur dieses Repository, Contents: read and write)',
     'The repository has to be public for a free GitHub account. After the first Publish, switch on its page once: on GitHub, in the repository under Settings → Pages, choose Deploy from a branch and the branch main. The token is kept encrypted for your Windows user and is only ever sent to GitHub.': 'Mit einem kostenlosen GitHub-Konto muss das Repository öffentlich sein. Nach dem ersten Veröffentlichen einmal seine Seite einschalten: auf GitHub im Repository unter Settings → Pages «Deploy from a branch» und den Branch main wählen. Das Token wird für deinen Windows-Benutzer verschlüsselt aufbewahrt und nur an GitHub geschickt.',
@@ -483,6 +492,36 @@
     [/^Published (.+)\. This is the link for your players; it stays the same\.$/, 'Veröffentlicht $1. Das ist der Link für deine Spieler; er bleibt gleich.'],
     [/^GitHub doesn't let this token write to (.+): it needs that repository and Contents: read and write$/, 'GitHub lässt dieses Token nicht in $1 schreiben: Es braucht dieses Repository und Contents: read and write'],
     [/^That didn't work \((\d+)\)\.$/, 'Das hat nicht geklappt ($1).'],
+  );
+
+  // ---- the PLACES and PLAYERS tabs, and the parts of the players' page
+  Object.assign(texts, {
+    'PLACES': 'ORTE', 'PLAYERS': 'SPIELER', 'CHANGE THE PLACE': 'ORT ÄNDERN', 'A NEW PLACE': 'EIN NEUER ORT',
+    'Kind (town, tavern, ruin …)': 'Art (Stadt, Taverne, Ruine …)', 'Region, or the place it is in': 'Region, oder der Ort, in dem er liegt',
+    'For the players: what they may read about it': 'Für die Spieler: was sie darüber lesen dürfen', 'Only for you: never leaves this PC': 'Nur für dich: verlässt diesen PC nie',
+    'Visits noted here (a click takes one back)': 'Hier notierte Besuche (ein Klick nimmt einen zurück)', 'The party wasn\'t here on this day': 'Die Party war an diesem Tag nicht hier',
+    'Delete this place': 'Diesen Ort löschen', 'No places yet.': 'Noch keine Orte.', 'Add a place': 'Ort hinzufügen', 'NO REGION': 'OHNE REGION',
+    'The players see a place on their page once the party has been there: its name, kind, region, the text for them and the days. Your own notes stay here.': 'Die Spieler sehen einen Ort auf ihrer Seite, sobald die Party dort war: Name, Art, Region, den Text für sie und die Tage. Deine eigenen Notizen bleiben hier.',
+    '◉ The players see it': '◉ Die Spieler sehen ihn', '○ Not visited yet: the players don\'t see it': '○ Noch nicht besucht: Die Spieler sehen ihn nicht',
+    'Takes back the visit noted for today': 'Nimmt den für heute notierten Besuch zurück', 'Notes that the party is here on the day the story is at': 'Notiert, dass die Party am heutigen Tag der Geschichte hier ist',
+    'Not here today': 'Heute nicht hier', 'The party is here today': 'Die Party ist heute hier', 'Been here:': 'War hier:', 'ONLY YOU': 'NUR DU',
+    'Where': 'Wo', 'No place': 'Kein Ort', 'The place this note is about: the players see that they were there on this day': 'Der Ort, um den es in dieser Notiz geht: Die Spieler sehen, dass sie an diesem Tag dort waren',
+    'The players\' page starts from the calendar, and this campaign has none yet. Set one up under CALENDAR.': 'Die Seite der Spieler geht vom Kalender aus, und diese Kampagne hat noch keinen. Richte unter KALENDER einen ein.',
+    'THE PLAYERS\' PAGE': 'DIE SEITE DER SPIELER',
+    'Nothing else leaves this PC, and only when you press Publish: every other event, the log, your own notes on places, places they haven\'t been to and the factions stay here.': 'Sonst verlässt nichts diesen PC, und auch das nur, wenn du Veröffentlichen drückst: alle anderen Ereignisse, das Protokoll, deine eigenen Notizen zu Orten, Orte, an denen sie nicht waren, und die Fraktionen bleiben hier.',
+    'NEWS': 'NEUES', 'Title': 'Titel', 'For': 'Für', 'Everyone': 'Alle', 'Text': 'Text', 'What you made or changed for this character, as the players may read it': 'Was du für diesen Charakter gemacht oder geändert hast, so wie die Spieler es lesen dürfen',
+    'Posts for the players about what you made for their characters: a homebrew item, a feat, a change to a background. Newest first on their page, and they can pick their character.': 'Beiträge für die Spieler über das, was du für ihre Charaktere gemacht hast: ein Homebrew-Gegenstand, ein Talent, eine Änderung am Hintergrund. Auf ihrer Seite die neusten zuerst, und sie können ihren Charakter wählen.', 'Posts for the players about what you made for their characters: a homebrew item, a feat, a change to a background. Newest first on their page, and they can pick their character. The characters to pick from are the ones under FACTIONS → THE PARTY.': 'Beiträge für die Spieler über das, was du für ihre Charaktere gemacht hast: ein Homebrew-Gegenstand, ein Talent, eine Änderung am Hintergrund. Auf ihrer Seite die neusten zuerst, und sie können ihren Charakter wählen. Die Charaktere zur Auswahl sind die unter FRAKTIONEN → DIE PARTY.',
+    'Write a post': 'Beitrag schreiben', 'for': 'für', 'for everyone': 'für alle', 'THE JOURNEY': 'DIE REISE', 'Show in the calendar': 'Im Kalender zeigen',
+    'No notes yet. Pick a day under CALENDAR and write what the party did: that is what the players read as their journey.': 'Noch keine Notizen. Wähle unter KALENDER einen Tag und schreib, was die Party getan hat: Das lesen die Spieler als ihre Reise.',
+    'PLACES THEY HAVE BEEN TO': 'ORTE, AN DENEN SIE WAREN',
+    'None yet. A place shows here once the party has been there: pick it on a note for the players, or press "The party is here today" under PLACES.': 'Noch keine. Ein Ort erscheint hier, sobald die Party dort war: Wähle ihn bei einer Notiz für die Spieler, oder drück unter ORTE «Die Party ist heute hier».',
+    // the players' page
+    'JOURNEY': 'REISE', 'ON THE ROAD': 'UNTERWEGS', 'Day': 'Tag', 'Since': 'Seit', 'THIS JOURNEY': 'DIESE REISE', 'Nothing written about it yet.': 'Dazu ist noch nichts geschrieben.',
+    'BEFORE': 'DAVOR', 'ELSEWHERE': 'ANDERSWO', 'You were here:': 'Ihr wart hier:', 'All': 'Alle',
+  });
+  rules.push(
+    [/^(\d+) places? in this campaign\.$/, m => (m[1] === '1' ? '1 Ort' : m[1] + ' Orte') + ' in dieser Kampagne.'],
+    [/^It has (\d+) events? of the calendar, (\d+) notes? of the journey, (\d+) places? and (\d+) posts?\.$/, m => 'Sie hat ' + (m[1] === '1' ? '1 Ereignis' : m[1] + ' Ereignisse') + ' aus dem Kalender, ' + (m[2] === '1' ? '1 Notiz' : m[2] + ' Notizen') + ' zur Reise, ' + (m[3] === '1' ? '1 Ort' : m[3] + ' Orte') + ' und ' + (m[4] === '1' ? '1 Beitrag' : m[4] + ' Beiträge') + '.'],
   );
 
   const pack = { texts, rules };
@@ -618,9 +657,9 @@ TablesideLang.set('de'); TablesideLang.watch(document);
         day: Math.trunc(+s.day || 0), delta: Math.trunc(+s.delta || 0), note: '' + (s.note || ''), at: +s.at || 0,
       })),
       // The journal: what he writes for the players about a day of the story (see playerView); everything in it is theirs to read
-      journal: (Array.isArray(c.journal) ? c.journal : []).filter(n => n && typeof n === 'object' && entryText(n.text)).slice(0, MAX_JOURNAL).map((n, i) => ({
+      journal: (Array.isArray(c.journal) ? c.journal : []).filter(n => n && typeof n === 'object' && entryText(n.text)).slice(0, MAX_JOURNAL).map((n, i) => Object.assign({
         id: n.id ? '' + n.id : 'note-' + i + '-' + Date.now(), day: Math.trunc(+n.day || 0), text: entryText(n.text),
-      })),
+      }, n.place ? { place: ('' + n.place).slice(0, 80) } : {})),   // place: the id of the place it is about (see places.js)
     };
   }
 
@@ -640,7 +679,7 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   /** The journal with an entry put in (in place of the one with its id) or added; an entry without text is taken out. In the order of the story. */
   function withEntry(c, entry) {
     const text = entryText(entry.text), rest = (c.journal || []).filter(n => n.id !== entry.id);
-    const journal = (text ? rest.concat([{ id: '' + entry.id, day: Math.trunc(+entry.day || 0), text }]) : rest).slice(-MAX_JOURNAL);
+    const journal = (text ? rest.concat([Object.assign({ id: '' + entry.id, day: Math.trunc(+entry.day || 0), text }, entry.place ? { place: ('' + entry.place).slice(0, 80) } : {})]) : rest).slice(-MAX_JOURNAL);
     return Object.assign({}, c, { journal: journal.map((n, i) => [n, i]).sort((a, b) => a[0].day - b[0].day || a[1] - b[1]).map(x => x[0]) });
   }
   const withoutEntry = (c, id) => Object.assign({}, c, { journal: (c.journal || []).filter(n => n.id !== id) });
@@ -736,7 +775,7 @@ TablesideLang.set('de'); TablesideLang.watch(document);
     return {
       format: 1, campaign: ('' + (name || '')).slice(0, 80), system: c.system, day: c.day, journeyStart: c.journeyStart, moonOffset: c.moonOffset,
       events: c.events.filter(e => e.shared === true).sort((a, b) => a.day - b.day).map(e => ({ day: e.day, title: e.title, note: e.note, done: !!e.done })),
-      journal: (c.journal || []).map(n => ({ day: n.day, text: n.text })),
+      journal: (c.journal || []).map(n => Object.assign({ day: n.day, text: n.text }, n.place ? { place: n.place } : {})),   // place: an id here; forPlayers in places.js makes it the place's name
       madeAt: now === undefined ? Date.now() : now,
     };
   }
@@ -749,7 +788,11 @@ TablesideLang.set('de'); TablesideLang.watch(document);
       journeyStart: typeof v.journeyStart === 'number' ? Math.trunc(v.journeyStart) : null,
       moonOffset: typeof v.moonOffset === 'number' && isFinite(v.moonOffset) ? v.moonOffset : 0,
       events: (Array.isArray(v.events) ? v.events : []).filter(e => e && typeof e === 'object').map(e => ({ day: Math.trunc(+e.day || 0), title: '' + (e.title || ''), note: '' + (e.note || ''), done: !!e.done })),
-      journal: (Array.isArray(v.journal) ? v.journal : []).filter(n => n && typeof n === 'object' && entryText(n.text)).map(n => ({ day: Math.trunc(+n.day || 0), text: entryText(n.text) })),
+      journal: (Array.isArray(v.journal) ? v.journal : []).filter(n => n && typeof n === 'object' && entryText(n.text)).map(n => Object.assign({ day: Math.trunc(+n.day || 0), text: entryText(n.text) }, n.place ? { place: ('' + n.place).slice(0, 80) } : {})),
+      places: (Array.isArray(v.places) ? v.places : []).filter(p => p && typeof p === 'object' && ('' + (p.name || '')).trim()).map(p => ({
+        name: ('' + p.name).trim().slice(0, 80), kind: ('' + (p.kind || '')).slice(0, 40), region: ('' + (p.region || '')).slice(0, 60), about: entryText(p.about),
+        days: (Array.isArray(p.days) ? p.days : []).map(d => Math.trunc(+d)).filter(d => isFinite(d)).sort((a, b) => a - b),
+      })),
       madeAt: +v.madeAt || 0,
     };
   }
@@ -768,9 +811,143 @@ TablesideLang.set('de'); TablesideLang.watch(document);
 
 </script>
 <script>
-// The players' page: the calendar of a campaign as the players may see it, in a file of its own that Tableside
-// publishes (see PlayerPage.cs). It shows what playerView in calendar.js put into the file and nothing else,
-// reads no address and sends nothing anywhere. Written in English; lang.js puts German over it.
+// The places of a campaign, for the PLACES tab: kept in the campaign in campaigns.json ("places"). A place is
+// { id, name, kind, region, about, secret, visits }: about is what the players may read, secret is the DM's
+// own notes and never leaves the PC, visits are the days of the story the party was there.
+// What the players get of it is decided here (forPlayers). places.test.cjs checks this.
+(function (root) {
+  'use strict';
+
+  const MAX = { places: 400, name: 80, kind: 40, region: 60, text: 3000, visits: 400 };
+  const line = (v, max) => ('' + (v == null ? '' : v)).replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max);
+  const words = v => ('' + (v == null ? '' : v)).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX.text);
+  const days = v => [...new Set((Array.isArray(v) ? v : []).filter(d => typeof d === 'number' && isFinite(d)).map(Math.trunc))].sort((a, b) => a - b).slice(-MAX.visits);
+  const by = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare;
+  const newId = () => 'place-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+
+  /** One place as it is kept; null without a name. */
+  function clean(p) {
+    if (!p || typeof p !== 'object' || !line(p.name, MAX.name)) return null;
+    return { id: line(p.id, 80) || newId(), name: line(p.name, MAX.name), kind: line(p.kind, MAX.kind), region: line(p.region, MAX.region), about: words(p.about), secret: words(p.secret), visits: days(p.visits) };
+  }
+
+  /** The places of a campaign, by region and name (places without a region first). */
+  function list(campaign) {
+    const seen = new Set();
+    return (campaign && Array.isArray(campaign.places) ? campaign.places : []).slice(0, MAX.places).map(clean)
+      .filter(p => p && !seen.has(p.id) && seen.add(p.id)).sort((a, b) => by(a.region, b.region) || by(a.name, b.name));
+  }
+
+  /** The places with one put in (in place of the one with its id) or added, and with one taken out. */
+  function put(places, place) {
+    const p = clean(place);
+    if (!p) return places;
+    return (places.some(x => x.id === p.id) ? places.map(x => (x.id === p.id ? p : x)) : places.concat([p])).slice(0, MAX.places);
+  }
+  const without = (places, id) => places.filter(p => p.id !== id);
+
+  /** The places with a visit to one of them on [day] added, or taken back when [on] is false. */
+  const visited = (places, id, day, on) => places.map(p => (p.id !== id ? p : Object.assign({}, p, { visits: days(on === false ? p.visits.filter(d => d !== Math.trunc(day)) : p.visits.concat([day])) })));
+
+  /**
+   * The days the party was at a place: the visits noted on it, and the days of the notes for the players written
+   * about it ([journal]: the calendar's, each entry { day, place }).
+   */
+  const visitsOf = (place, journal) => days(place.visits.concat((journal || []).filter(n => n && n.place === place.id).map(n => n.day)));
+
+  /** Days as stretches, for showing them: [[3, 5], [9, 9]] for 3, 4, 5 and 9. */
+  function stretches(list) {
+    const out = [];
+    for (const d of days(list)) { const last = out[out.length - 1]; if (last && d === last[1] + 1) last[1] = d; else out.push([d, d]); }
+    return out;
+  }
+
+  /** The regions in use, for suggesting them in the form. */
+  const regions = places => [...new Set(places.map(p => p.region).filter(Boolean))].sort(by);
+
+  /**
+   * What the players' page gets ([view] is playerView's of calendar.js, whose journal entries carry a place's id):
+   * the same view with each entry's place as its name, and the places the party has been to — name, kind,
+   * region, the text for the players and the days. Never a place without a visit, never the DM's notes, no ids.
+   */
+  function forPlayers(view, places) {
+    const byId = new Map(places.map(p => [p.id, p]));
+    const journal = (view.journal || []).map(n => Object.assign({ day: n.day, text: n.text }, byId.has(n.place) ? { place: byId.get(n.place).name } : {}));
+    const been = places.map(p => ({ name: p.name, kind: p.kind, region: p.region, about: p.about, days: visitsOf(p, view.journal) })).filter(p => p.days.length);
+    return Object.assign({}, view, { journal, places: been });
+  }
+
+  /** The places as they go into the campaign: without what is empty. */
+  const toCampaign = places => places.map(p => {
+    const out = { id: p.id, name: p.name };
+    for (const k of ['kind', 'region', 'about', 'secret']) if (p[k]) out[k] = p[k];
+    if (p.visits.length) out.visits = p.visits;
+    return out;
+  });
+
+  const api = { MAX, clean, list, put, without, visited, visitsOf, stretches, regions, forPlayers, toCampaign };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TablesidePlaces = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// News for the players: what the DM made for their characters (a homebrew item, a feat, a change to a
+// background), a post each, like a small blog. Kept in the campaign in campaigns.json ("news"). A post is
+// { id, title, who, text, at }: who is a character's id from the campaign's party, or '' for everyone; at is
+// when it was written. Everything here is written for the players. news.test.cjs checks this.
+(function (root) {
+  'use strict';
+
+  const MAX = { posts: 300, title: 100, text: 6000 };
+  const line = (v, max) => ('' + (v == null ? '' : v)).replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max);
+  const words = v => ('' + (v == null ? '' : v)).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX.text);
+  const newId = () => 'post-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+
+  /** One post as it is kept; null without a title or a text. */
+  function clean(p) {
+    if (!p || typeof p !== 'object' || !line(p.title, MAX.title) || !words(p.text)) return null;
+    return { id: line(p.id, 80) || newId(), title: line(p.title, MAX.title), who: line(p.who, 80), text: words(p.text), at: +p.at > 0 ? Math.trunc(+p.at) : 0 };
+  }
+
+  /** The posts of a campaign, newest first. */
+  function list(campaign) {
+    const seen = new Set();
+    return (campaign && Array.isArray(campaign.news) ? campaign.news : []).slice(0, MAX.posts).map(clean)
+      .filter(p => p && !seen.has(p.id) && seen.add(p.id)).sort((a, b) => b.at - a.at);
+  }
+
+  /** The posts with one put in (in place of the one with its id, keeping when it was written) or added as written [now]. */
+  function put(posts, post, now) {
+    const old = posts.find(x => x.id === post.id);
+    const p = clean(Object.assign({}, post, { at: old ? old.at : (now === undefined ? Date.now() : now) }));
+    if (!p) return posts;
+    return (old ? posts.map(x => (x.id === p.id ? p : x)) : [p].concat(posts)).slice(0, MAX.posts);
+  }
+  const without = (posts, id) => posts.filter(p => p.id !== id);
+
+  /** Whose a post is, as a name: a character of the party, or '' for everyone (also when that character has left). */
+  const nameOf = (post, party) => ((party || []).find(c => c && c.id === post.who) || {}).name || '';
+
+  /** What the players' page gets: [view] with the posts as title, the character's name, text and when. No ids. */
+  const forPlayers = (view, posts, party) => Object.assign({}, view, { news: posts.map(p => ({ title: p.title, who: nameOf(p, party), text: p.text, at: p.at })) });
+
+  /** What forPlayers made, read back by the players' page. */
+  const fromPlayers = v => (v && Array.isArray(v.news) ? v.news : []).filter(p => p && typeof p === 'object' && line(p.title, MAX.title) && words(p.text))
+    .map(p => ({ title: line(p.title, MAX.title), who: line(p.who, 80), text: words(p.text), at: +p.at > 0 ? Math.trunc(+p.at) : 0 }));
+
+  const api = { MAX, clean, list, put, without, nameOf, forPlayers, fromPlayers };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TablesideNews = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// The players' page: what the players of a campaign may see, in a file of its own that Tableside publishes
+// (see PlayerPage.cs). Four parts: the calendar, the journey (the notes written for them, in order), the places
+// they have been to and the news for their characters. It shows what the window put into the file (playerView
+// in calendar.js, forPlayers in places.js and news.js) and nothing else, reads no address and sends nothing
+// anywhere. Written in English; lang.js puts German over it.
 (function () {
   'use strict';
   const C = UplinkCalendar;
@@ -778,6 +955,7 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   const app = document.getElementById('app');
   const esc = s => ('' + (s == null ? '' : s)).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   if (!v) { app.innerHTML = '<div class="card dim">There is no calendar in this page.</div>'; return; }
+  const news = TablesideNews.fromPlayers(window.TABLESIDE_PLAYER);
 
   const sys = C.systemOf(v.system), today = v.day;
   const whenText = d => d === 0 ? 'today' : d === 1 ? 'tomorrow' : d > 1 ? 'in ' + d + ' days' : d === -1 ? 'yesterday' : (-d) + ' days ago';
@@ -785,16 +963,18 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   const festival = day => { const f = C.festivalOn(sys, day); return f && f.about ? f : null; };
   const festivalBox = (f, lead) => '<div class="feast"><span class="label">' + esc((lead || '') + f.name.toUpperCase()) + '</span><div class="small" style="margin-top:4px">' + esc(f.about) + '</div></div>';
   const ahead = v.events.filter(e => !e.done && e.day >= today), earlier = v.events.filter(e => e.done || e.day < today).reverse();
-  let view = C.monthOf(sys, today), pick = today;
-  const entry = (n, dated) => '<div class="entry">' + (dated ? '<button class="link when" data-goto="' + n.day + '" title="Show this day">' + esc(C.format(sys, n.day)) + '</button>' : '') + '<div class="words" data-raw>' + esc(n.text) + '</div></div>';
+  const journey = v.journeyStart === null ? null : Math.max(1, today - v.journeyStart + 1);
+  const PARTS = [['calendar', 'CALENDAR', true], ['journey', 'JOURNEY', v.journal.length > 0 || journey !== null], ['places', 'PLACES', v.places.length > 0], ['news', 'NEWS', news.length > 0]].filter(p => p[2]);
+  let part = 'calendar', view = C.monthOf(sys, today), pick = today, who = null;
 
+  const entry = (n, dated) => '<div class="entry">' + (dated ? '<button class="link when" data-goto="' + n.day + '" title="Show this day">' + esc(C.format(sys, n.day)) + '</button>' : '') +
+    (n.place ? '<span class="tag" data-raw>' + esc(n.place) + '</span>' : '') + '<div class="words" data-raw>' + esc(n.text) + '</div></div>';
   const eventRow = e => '<div class="line"><div class="grow"><div data-raw class="' + (!e.done && e.day === today ? 'accent' : e.done || e.day < today ? 'dim' : '') + '">' + esc(e.title) + '</div>' +
     '<div class="dim small"><span>' + esc(whenText(e.day - today)) + '</span> · ' + esc(C.format(sys, e.day)) + (e.note ? ' · <span data-raw>' + esc(e.note) + '</span>' : '') + '</div></div>' +
     '<button class="link" data-goto="' + e.day + '">Show</button></div>';
 
-  function render() {
-    const phase = phaseOf(today), journey = v.journeyStart === null ? null : Math.max(1, today - v.journeyStart + 1);
-    const month = C.monthView(sys, view.year, view.part), here = C.monthOf(sys, today);
+  function calendarPart() {
+    const phase = phaseOf(today), month = C.monthView(sys, view.year, view.part), here = C.monthOf(sys, today);
     let h = '<div class="card"><div class="label">TODAY IN THE STORY</div><div class="row"><div class="date grow">' + esc(C.format(sys, today)) + '</div><div class="moonpic" title="' + esc(C.MOON_NAMES[phase]) + '">' + C.MOON_PICTURES[phase] + '</div></div>' +
       '<div class="dim" style="margin-top:4px">' + esc(C.MOON_NAMES[phase]) + (journey ? ' · day ' + journey + ' of the journey' : '') + '</div>';
     if (festival(today)) h += festivalBox(festival(today), 'TODAY: ');
@@ -812,28 +992,62 @@ TablesideLang.set('de'); TablesideLang.watch(document);
       return '<button class="' + cls + '" data-cell="' + cell.day + '" title="' + esc(C.format(sys, cell.day)) + '">' + esc(cell.label) + (cell.festival ? ' ' + marks : '<span class="marks">' + marks + '</span>') + '</button>';
     }).join('') + '</div>';
     h += '<div class="dim small" style="margin-top:10px">● an event · ✎ a note · 🌕 full moon · 🌑 new moon · ⚑ the journey started · click a day to pick it</div>';
-    const onPick = v.events.filter(e => e.day === pick);
-    h += '<div class="picked"><div><b>' + esc(C.format(sys, pick)) + '</b> <span class="dim small">' + esc(whenText(pick - today)) + '</span></div>';
+    const onPick = v.events.filter(e => e.day === pick), notesOnPick = v.journal.filter(n => n.day === pick), placesOnPick = v.places.filter(p => p.days.includes(pick) && !notesOnPick.some(n => n.place === p.name));
+    h += '<div class="picked"><div><b>' + esc(C.format(sys, pick)) + '</b> <span class="dim small">' + esc(whenText(pick - today)) + '</span>' + placesOnPick.map(p => '<span class="tag" data-raw>' + esc(p.name) + '</span>').join('') + '</div>';
     if (festival(pick) && pick !== today) h += festivalBox(festival(pick));
-    const notesOnPick = v.journal.filter(n => n.day === pick);
     h += notesOnPick.map(n => entry(n)).join('') + onPick.map(eventRow).join('');
     if (!onPick.length && !notesOnPick.length) h += '<div class="dim small" style="margin-top:6px">Nothing noted for this day.</div>';
     h += '</div></div>';
 
     h += '<h2>COMING UP</h2><div class="card">' + (ahead.length ? ahead.map(eventRow).join('') : '<div class="dim small">Nothing you know of yet.</div>') + '</div>';
-    if (v.journal.length) h += '<h2>WHAT HAPPENED</h2><div class="card">' + v.journal.slice().reverse().map(n => entry(n, true)).join('') + '</div>';
     if (earlier.length) h += '<h2>EARLIER</h2><div class="card">' + earlier.map(eventRow).join('') + '</div>';
-    if (v.madeAt) h += '<div class="dim small foot"><span>As of</span> ' + esc(new Date(v.madeAt).toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'long', timeStyle: 'short' })) + '</div>';
-    app.innerHTML = h;
+    return h;
+  }
+
+  /** The journey: the notes for the players in order, the ones of the journey that runs on top. */
+  function journeyPart() {
+    const all = v.journal.slice().reverse(), now = journey === null ? [] : all.filter(n => n.day >= v.journeyStart), before = journey === null ? all : all.filter(n => n.day < v.journeyStart);
+    let h = '';
+    if (journey !== null) h += '<div class="card"><div class="label">ON THE ROAD</div><div class="date" style="margin-top:2px"><span>Day</span> ' + journey + '</div>' +
+      '<div class="dim" style="margin-top:4px"><span>Since</span> <button class="link" style="padding:0" data-goto="' + v.journeyStart + '">' + esc(C.format(sys, v.journeyStart)) + '</button></div></div>' +
+      '<h2>THIS JOURNEY</h2><div class="card">' + (now.length ? now.map(n => entry(n, true)).join('') : '<div class="dim small">Nothing written about it yet.</div>') + '</div>';
+    if (before.length) h += '<h2>' + (journey !== null ? 'BEFORE' : 'WHAT HAPPENED') + '</h2><div class="card">' + before.map(n => entry(n, true)).join('') + '</div>';
+    return h;
+  }
+
+  /** The places the party has been to, by region, each with the days. */
+  function placesPart() {
+    const regions = [...new Set(v.places.map(p => p.region))];
+    return regions.map(region => '<h2' + (region ? ' data-raw' : '') + '>' + (region ? esc(region.toUpperCase()) : (regions.length > 1 ? 'ELSEWHERE' : 'PLACES')) + '</h2><div class="card">' + v.places.filter(p => p.region === region).map(p =>
+      '<div class="item"><div class="name" data-raw>' + esc(p.name) + '</div>' + (p.kind ? '<div class="dim small" data-raw>' + esc(p.kind) + '</div>' : '') +
+      (p.about ? '<div class="words" data-raw>' + esc(p.about) + '</div>' : '') +
+      '<div class="small" style="margin-top:8px"><span class="dim">You were here:</span> ' + TablesidePlaces.stretches(p.days).map(x => '<button class="link when" style="padding:0 6px 0 0" data-goto="' + x[0] + '" title="Show this day">' + esc(x[0] === x[1] ? C.format(sys, x[0]) : C.format(sys, x[0]) + ' – ' + C.format(sys, x[1])) + '</button>').join('') + '</div></div>').join('') + '</div>').join('');
+  }
+
+  /** The news: what the DM made for the characters, newest first; a character can be picked. */
+  function newsPart() {
+    const names = [...new Set(news.map(p => p.who).filter(Boolean))].sort();
+    const shown = news.filter(p => who === null || p.who === who || !p.who);
+    return (names.length > 1 ? '<div class="parts" style="margin-top:0"><button class="chip' + (who === null ? ' on' : '') + '" data-who="">All</button>' + names.map(n => '<button class="chip' + (who === n ? ' on' : '') + '" data-who="' + esc(n) + '" data-raw>' + esc(n) + '</button>').join('') + '</div>' : '') +
+      '<div class="card">' + shown.map(p => '<div class="item"><div class="name" data-raw>' + esc(p.title) + '</div><div class="dim small">' + (p.who ? '<span>for</span> <span data-raw>' + esc(p.who) + '</span>' : 'for everyone') +
+        (p.at ? ' · ' + esc(new Date(p.at).toLocaleDateString(document.documentElement.lang || undefined, { dateStyle: 'long' })) : '') + '</div><div class="words" data-raw>' + esc(p.text) + '</div></div>').join('') + '</div>';
+  }
+
+  function render() {
+    document.getElementById('parts').innerHTML = PARTS.length > 1 ? PARTS.map(p => '<button data-part="' + p[0] + '" class="' + (p[0] === part ? 'on' : '') + '">' + p[1] + '</button>').join('') : '<span class="sub">CALENDAR</span>';
+    app.innerHTML = (part === 'journey' ? journeyPart() : part === 'places' ? placesPart() : part === 'news' ? newsPart() : calendarPart()) +
+      (v.madeAt ? '<div class="dim small foot"><span>As of</span> ' + esc(new Date(v.madeAt).toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'long', timeStyle: 'short' })) + '</div>' : '');
   }
 
   document.addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) return;
     const d = b.dataset;
-    if (d.nav) view = C.stepMonth(sys, view.year, view.part, +d.nav);
+    if (d.part) { part = d.part; window.scrollTo(0, 0); }
+    else if (d.who !== undefined) who = d.who || null;
+    else if (d.nav) view = C.stepMonth(sys, view.year, view.part, +d.nav);
     else if (d.cell) pick = +d.cell;
-    else if (d.goto) { pick = +d.goto; view = C.monthOf(sys, pick); }
+    else if (d.goto) { part = 'calendar'; pick = +d.goto; view = C.monthOf(sys, pick); }
     else if (d.today) { pick = today; view = C.monthOf(sys, today); }
     else return;
     render();
