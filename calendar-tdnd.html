@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>TDND · Kalender</title>
+<style>
+  :root {
+    --bg: #0a110e; --panel-1: rgba(20, 34, 26, .92); --panel-2: rgba(11, 20, 16, .92); --line: #263c30;
+    --text: #ece9d8; --dim: #9aa893; --hi: 243, 210, 124; --ac: 143, 214, 160;
+    --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    --gold: rgb(var(--hi)); --accent: rgb(var(--ac)); --light: #fbf1d3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--text); font: 15px/1.5 var(--sans); min-height: 100vh;
+    background: radial-gradient(900px 500px at 80% -10%, rgba(var(--hi), .13), transparent 70%), radial-gradient(700px 600px at 0% 100%, rgba(var(--ac), .09), transparent 70%), var(--bg); background-attachment: fixed; }
+  main { max-width: 760px; margin: 0 auto; padding: 26px 14px 50px; }
+  h1 { font: 600 30px/1.15 var(--serif); color: var(--light); margin: 0; text-shadow: 0 0 22px rgba(var(--hi), .4); overflow-wrap: anywhere; }
+  .sub { font: 600 12px var(--sans); letter-spacing: 1.8px; color: var(--gold); margin: 4px 0 22px; }
+  h2 { display: flex; align-items: center; gap: 12px; font: 600 15px/1.2 var(--serif); letter-spacing: 1.8px; color: var(--gold); margin: 28px 2px 10px; }
+  h2::before { content: '✦'; font-size: 11px; }
+  h2::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(var(--hi), .28), transparent); }
+  .card { background: linear-gradient(180deg, var(--panel-1), var(--panel-2)); border: 1px solid rgba(var(--hi), .2); border-radius: 16px; padding: 18px; }
+  .label { font: 600 12px var(--sans); letter-spacing: 1.8px; color: var(--gold); }
+  .date { font: 600 34px/1.15 var(--serif); color: var(--light); text-shadow: 0 0 22px rgba(var(--hi), .4); }
+  .title { text-align: center; font: 600 18px var(--serif); }
+  .moonpic { font-size: 34px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .grow { flex: 1; min-width: 0; }
+  .dim { color: var(--dim); } .small { font-size: 13px; } .accent { color: var(--accent); }
+  button { background: rgba(255, 255, 255, .035); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 15px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--gold); }
+  button.round { width: 38px; height: 38px; padding: 0; border-radius: 50%; flex: none; }
+  button.link { background: none; border-color: transparent; color: var(--accent); padding: 4px 8px; }
+  .line { display: flex; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid rgba(var(--ac), .09); overflow-wrap: anywhere; }
+  .card > .line:first-child { border-top: none; padding-top: 2px; } .line:last-child { padding-bottom: 2px; }
+  .grid { display: grid; gap: 6px; }
+  .cell { padding: 6px 2px; min-height: 54px; text-align: center; line-height: 1.2; }
+  .cell.past { color: var(--dim); }
+  .cell.today { background: rgba(var(--hi), .16); box-shadow: 0 0 16px rgba(var(--hi), .4); border-color: var(--gold); color: var(--light); font-weight: 700; }
+  .cell.picked { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .cell.festival { grid-column: 1 / -1; min-height: 0; padding: 8px; }
+  .cell .marks { display: block; min-height: 16px; font-size: 11px; }
+  .feast { margin: 12px 0 4px; padding: 10px 14px; border-left: 3px solid var(--gold); border-radius: 4px 12px 12px 4px; background: rgba(var(--hi), .07); }
+  .picked { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(var(--ac), .16); }
+  .foot { text-align: center; margin-top: 28px; }
+  .gold { color: var(--gold); }
+  .entry { padding: 10px 0; border-top: 1px solid rgba(var(--ac), .09); }
+  .card > .entry:first-child { border-top: none; padding-top: 0; } .entry:last-child { padding-bottom: 0; }
+  .entry .when { padding: 0; color: var(--gold); font: 600 13px var(--sans); letter-spacing: .6px; }
+  .entry .words { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin-top: 2px; }
+  @media (max-width: 520px) { .grid { gap: 3px; } .cell { min-height: 46px; font-size: 13px; padding: 5px 0; } .date { font-size: 27px; } .card { padding: 14px 10px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="campaign" data-raw></h1>
+  <div class="sub">CALENDAR</div>
+  <div id="app"></div>
+</main>
+<script>window.TABLESIDE_PLAYER = {"format":1,"campaign":"TDND","system":"harptos","day":545030,"journeyStart":null,"moonOffset":0,"events":[],"journal":[],"madeAt":1798300700327};</script>
+<script>
+// The window in another language. The page is written in English; this puts another language over it where it
+// shows: every text and every tooltip is looked up as it comes on screen (a list of texts, and rules for the ones
+// with a number or a name in them, in a file a language: de.js). What has no translation stays English.
+// What you wrote yourself (scenes, notes, names) is left alone: see SKIP. lang.test.cjs checks this.
+(function (root) {
+  'use strict';
+
+  const packs = {};            // language → { texts: { english: other }, rules: [[RegExp, replacement or function]] }
+  const made = new Set();      // what was put on screen translated (it is not looked up again)
+  const missing = new Set();   // what was looked up and not found, for finding gaps
+  let lang = 'en';
+
+  // Where your own words are: never translated, whatever they say
+  const SKIP = '[data-raw], .path, .notetitle, #notebody, .results .result, .facnote, .tree button[data-note], button[data-tool], button[data-book], button[data-campaign], button.folder, button.hit, .clip, textarea, script, style';
+  const ATTRS = ['title', 'placeholder'];
+
+  function register(name, pack) { packs[name] = { texts: pack.texts || {}, rules: pack.rules || [] }; }
+  function set(name) { lang = packs[name] ? name : 'en'; return lang; }
+  const current = () => lang;
+
+  /** One text as a whole: from the list, or by a rule. Null when there is neither. */
+  function whole(text) {
+    const pack = packs[lang];
+    if (Object.prototype.hasOwnProperty.call(pack.texts, text)) return pack.texts[text];
+    for (const [pattern, to] of pack.rules) {
+      const m = pattern.exec(text);
+      if (m) return typeof to === 'function' ? to(m, translate) : text.replace(pattern, to);
+    }
+    return null;
+  }
+
+  /**
+   * A text in the language set. Looked up as a whole; if that gives nothing, line by line, then part by part
+   * (parts are joined by " · "), so a text put together from pieces that each have a translation comes out whole.
+   * What isn't found stays as it is.
+   */
+  function translate(text) {
+    if (lang === 'en' || text == null) return text;
+    const s = '' + text, core = s.trim();
+    if (!core || made.has(core) || !/[A-Za-z]{2}/.test(core)) return s;
+    const lead = s.slice(0, s.indexOf(core)), tail = s.slice(s.indexOf(core) + core.length);
+    const done = out => { made.add(out); return lead + out + tail; };
+    const hit = whole(core);
+    if (hit !== null) return done(hit);
+    for (const by of ['\n\n', '\n', ' · ']) {
+      if (!core.includes(by)) continue;
+      const parts = core.split(by), turned = parts.map(p => translate(p));
+      if (turned.some((p, i) => p !== parts[i])) return done(turned.join(by));
+    }
+    missing.add(core);
+    return s;
+  }
+
+  /** Everything under [node] that shows: its texts and its tooltips, except where your own words are. */
+  function apply(node) {
+    if (lang === 'en' || !node) return;
+    if (node.nodeType === 3) {
+      if (node.parentElement && node.parentElement.closest(SKIP)) return;
+      const to = translate(node.nodeValue);
+      if (to !== node.nodeValue) node.nodeValue = to;
+      return;
+    }
+    if (node.nodeType !== 1 || node.closest(SKIP)) return;
+    for (const el of [node].concat([...node.querySelectorAll('[title], [placeholder]')])) {
+      if (el.closest(SKIP)) continue;
+      for (const a of ATTRS) if (el.hasAttribute && el.hasAttribute(a)) { const v = el.getAttribute(a), to = translate(v); if (to !== v) el.setAttribute(a, to); }
+    }
+    const walker = node.ownerDocument.createTreeWalker(node, 4);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    for (const t of texts) apply(t);
+  }
+
+  /** Keeps the page in the language: whatever comes on screen from now on is put through apply. */
+  function watch(doc) {
+    apply(doc.body);
+    new MutationObserver(changes => {
+      for (const c of changes) {
+        if (c.type === 'childList') c.addedNodes.forEach(apply);
+        else if (c.type === 'characterData') apply(c.target);
+        else if (c.type === 'attributes' && c.target.getAttribute(c.attributeName) !== null && !made.has((c.target.getAttribute(c.attributeName) || '').trim())) apply(c.target);
+      }
+    }).observe(doc.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+
+  const api = { register, set, current, translate, apply, watch, missing: () => [...missing], languages: () => ['en'].concat(Object.keys(packs)), SKIP };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TablesideLang = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// Deutsch. The window's texts in German (see lang.js): the list for texts as they are, the rules for those with a
+// number or a name in them. Swiss spelling (ss, no ß), as in his vault. A text that is missing here shows in
+// English; lang.test.cjs has a check that lists the page's texts without a translation.
+(function (root) {
+  'use strict';
+
+  const n = (count, one, many) => count + ' ' + (+count === 1 ? one : many);
+
+  const texts = {
+    // ---- tabs and what is always there
+    'SCENES': 'SZENEN', 'CALENDAR': 'KALENDER', 'CAMPAIGN': 'KAMPAGNE', 'FACTIONS': 'FRAKTIONEN', 'TOOLS': 'TOOLS', 'BEYOND': 'BEYOND', 'HUB': 'HUB', 'SETTINGS': 'EINSTELLUNGEN',
+    '+ New': '+ Neu', 'A new campaign': 'Eine neue Kampagne', 'Notes': 'Notizen', 'Notes ▸': 'Notizen ▸', '◂ Notes': '◂ Notizen', 'Your Obsidian notes, beside the scenes': 'Deine Obsidian-Notizen, neben den Szenen',
+    'Cancel': 'Abbrechen', 'Save': 'Speichern', 'Delete': 'Löschen', 'delete': 'löschen', 'Edit': 'Bearbeiten', 'Add': 'Hinzufügen', 'Remove': 'Entfernen', 'Keep': 'Behalten', 'Close': 'Schliessen', 'Open': 'Öffnen', 'Show': 'Zeigen', 'Stop': 'Stopp',
+    'On': 'An', 'Off': 'Aus', 'Create': 'Anlegen', 'Name': 'Name', 'Link': 'Link', 'Button': 'Knopf', 'Back': 'Zurück', 'Forward': 'Vorwärts', 'Import': 'Importieren', 'Really delete': 'Wirklich löschen', 'Saved.': 'Gespeichert.',
+    'This is Tableside\'s page. It works inside the Tableside window.': 'Das ist die Seite von Tableside. Sie funktioniert im Tableside-Fenster.',
+    'This page has no access. Close Tableside and start it again.': 'Diese Seite hat keinen Zugriff. Schliesse Tableside und starte es neu.',
+    'The campaigns file kept changing. Nothing was saved; try again.': 'Die Kampagnen-Datei hat sich laufend geändert. Nichts wurde gespeichert; versuch es nochmals.',
+
+    // ---- scenes
+    'Start session': 'Session starten', 'End session': 'Session beenden', 'Stop scene': 'Szene stoppen', 'New scene': 'Neue Szene', 'Search scenes': 'Szenen suchen',
+    'Open the pages again': 'Seiten nochmals öffnen', 'Opens the campaign\'s pages again': 'Öffnet die Seiten der Kampagne nochmals',
+    'Close all acts': 'Alle Akte schliessen', 'Open all acts': 'Alle Akte öffnen', 'Show these scenes': 'Diese Szenen zeigen', 'Hide these scenes': 'Diese Szenen ausblenden',
+    '★ FAVORITES': '★ FAVORITEN', 'NO ACT': 'KEIN AKT', 'Favorite': 'Favorit', 'Play on this PC': 'Auf diesem PC abspielen', 'no video': 'kein Video',
+    'NEW SCENE': 'NEUE SZENE', 'EDIT SCENE': 'SZENE BEARBEITEN', 'Act (groups the scenes; empty = none)': 'Akt (gruppiert die Szenen; leer = keiner)',
+    'Video (from this PC\'s scenes folder)': 'Video (aus dem Szenen-Ordner dieses PCs)', '(no video)': '(kein Video)',
+    'Sound: a link opened with the scene': 'Sound: ein Link, der mit der Szene geöffnet wird', 'Or a Tabletop Audio SoundPad': 'Oder ein SoundPad von Tabletop Audio', 'and its scene': 'und dessen Szene', 'Delete scene': 'Szene löschen',
+    'No scenes yet. A scene is a looping video from this PC\'s scenes folder, with the sound that goes with it.': 'Noch keine Szenen. Eine Szene ist ein Video in Endlosschleife aus dem Szenen-Ordner dieses PCs, mit dem passenden Sound.',
+    'Videos are read from': 'Videos werden gelesen aus', 'This act\'s notes from the vault': 'Die Notizen dieses Akts aus dem Vault',
+    'END THE SESSION': 'SESSION BEENDEN', 'Write the note and end': 'Notiz schreiben und beenden', 'End without a note': 'Ohne Notiz beenden', 'Writes a new note into': 'Schreibt eine neue Notiz in',
+    ': the days of the story this session covered, the events marked done, the scenes played, and what is still open. Notes that are there stay untouched.': ': die Tage der Geschichte, die diese Session abgedeckt hat, die erledigten Ereignisse, die gespielten Szenen und was noch offen ist. Bestehende Notizen bleiben unberührt.',
+    'The vault has no folder named Sessions, so no note can be written.': 'Der Vault hat keinen Ordner namens Sessions, darum kann keine Notiz geschrieben werden.',
+    'No vault is set (SETTINGS), so no note can be written.': 'Kein Vault gesetzt (EINSTELLUNGEN), darum kann keine Notiz geschrieben werden.',
+    'A scene needs a name.': 'Eine Szene braucht einen Namen.', 'This scene has no video.': 'Diese Szene hat kein Video.', 'That video isn\'t in this PC\'s scenes folder.': 'Dieses Video ist nicht im Szenen-Ordner dieses PCs.',
+    'The session is over.': 'Die Session ist vorbei.', 'The session is running. Nothing is set to open: add links under CAMPAIGN.': 'Die Session läuft. Es ist nichts zum Öffnen gesetzt: füge unter KAMPAGNE Links hinzu.',
+    'Waiting for the SoundPad…': 'Warte auf das SoundPad…', 'Opening Tabletop Audio for the sound…': 'Öffne Tabletop Audio für den Sound…',
+    'The SoundPad inside Tableside didn\'t come up (SETTINGS → Tabletop Audio → Show the SoundPad).': 'Das SoundPad in Tableside ist nicht gestartet (EINSTELLUNGEN → Tabletop Audio → SoundPad zeigen).',
+    'Tabletop Audio didn\'t connect. Is Tableside\'s script installed in the browser (SETTINGS → Tabletop Audio)?': 'Tabletop Audio hat sich nicht verbunden. Ist das Skript von Tableside im Browser installiert (EINSTELLUNGEN → Tabletop Audio)?',
+
+    // ---- notes panel
+    'NOTES': 'NOTIZEN', 'Search the vault': 'Vault durchsuchen', 'Folders': 'Ordner', 'Open in Obsidian': 'In Obsidian öffnen', 'Open this note in Obsidian, to edit it': 'Diese Notiz in Obsidian öffnen, um sie zu bearbeiten',
+    'Close the notes': 'Notizen schliessen', 'The note before': 'Die vorherige Notiz', 'The vault\'s folders, to pick a note from': 'Die Ordner des Vaults, um eine Notiz auszuwählen',
+    'Searching…': 'Suche…', 'Nothing in the vault has that.': 'Nichts im Vault enthält das.', 'Reading…': 'Lese…', 'That note is no longer in the vault.': 'Diese Notiz ist nicht mehr im Vault.',
+    'Pick': 'Wähle', 'on an act or a scene, search the vault above, or open': 'bei einem Akt oder einer Szene, durchsuche oben den Vault oder öffne',
+    'Pick from this table at random': 'Zufällig aus dieser Tabelle ziehen', '⚄ Roll': '⚄ Würfeln', 'Change this note': 'Diese Notiz ändern',
+    'Obsidian didn\'t open the note. Is it installed on this PC?': 'Obsidian hat die Notiz nicht geöffnet. Ist es auf diesem PC installiert?',
+
+    // ---- calendar
+    'TODAY IN THE STORY': 'HEUTE IN DER GESCHICHTE', 'Next day': 'Nächster Tag', 'Go back one day': 'Einen Tag zurück', 'Skip ahead by': 'Überspringe', 'days': 'Tage', 'Skip': 'Überspringen',
+    'YEAR': 'JAHR', 'MONTH': 'MONAT', 'COMING UP': 'STEHT AN', 'JOURNEY': 'REISE', 'MOON': 'MOND', 'CALENDAR OF THE WORLD': 'KALENDER DER WELT',
+    'The year before': 'Das Jahr davor', 'The year after': 'Das Jahr danach', 'The month before': 'Der Monat davor', 'The month after': 'Der Monat danach', 'Back to today': 'Zurück zu heute',
+    'The months in order, with the festival days that follow them': 'Die Monate der Reihe nach, mit den Festtagen danach', '● events in that month': '● Ereignisse in diesem Monat', 'click a month to see it below': 'klick einen Monat an, um ihn unten zu sehen',
+    '● an event': '● ein Ereignis', '🌕 full moon': '🌕 Vollmond', '🌑 new moon': '🌑 Neumond', '⚑ the journey started': '⚑ Reisebeginn', 'click a day to pick it': 'klick einen Tag an, um ihn auszuwählen',
+    'Make this day today': 'Diesen Tag zu heute machen', 'The story is now on this day': 'Die Geschichte ist jetzt an diesem Tag', 'Add an event on this day': 'Ereignis an diesem Tag hinzufügen', 'Add event': 'Ereignis hinzufügen',
+    'What happens on this day': 'Was an diesem Tag passiert', 'Note (optional)': 'Notiz (optional)', 'Mark done': 'Erledigt',
+    'Nothing planted. Pick a day in the month above and add an event: a festival, a deadline, the day the ship leaves.': 'Nichts geplant. Wähle oben im Monat einen Tag und füge ein Ereignis hinzu: ein Fest, eine Frist, den Tag, an dem das Schiff ablegt.',
+    'The party isn\'t travelling. Start a journey to count its days.': 'Die Party ist nicht auf Reisen. Starte eine Reise, um ihre Tage zu zählen.',
+    'Start a journey today': 'Heute eine Reise starten', 'Start a new journey today': 'Heute eine neue Reise starten', 'The journey is over': 'Die Reise ist vorbei',
+    'Make it a full moon today': 'Heute Vollmond machen', 'Shifts the moon so that it is full today': 'Verschiebt den Mond so, dass er heute voll ist',
+    'Another calendar starts over: the date and the events of this campaign are cleared.': 'Ein anderer Kalender fängt neu an: Datum und Ereignisse dieser Kampagne werden gelöscht.', 'Switch and start over': 'Wechseln und neu anfangen',
+    'This campaign has no calendar yet.': 'Diese Kampagne hat noch keinen Kalender.', 'Set up a calendar': 'Kalender einrichten',
+    'Harptos (Forgotten Realms)': 'Harptos (Forgotten Realms)', 'Earth-like': 'Wie auf der Erde',
+    'today': 'heute', 'tomorrow': 'morgen', 'yesterday': 'gestern',
+    'New moon': 'Neumond', 'Waxing crescent': 'Zunehmende Sichel', 'First quarter': 'Erstes Viertel', 'Waxing gibbous': 'Zunehmender Mond', 'Full moon': 'Vollmond', 'Waning gibbous': 'Abnehmender Mond', 'Last quarter': 'Letztes Viertel', 'Waning crescent': 'Abnehmende Sichel',
+    'The middle of winter, between Hammer and Alturiak. Nobles and rulers renew their alliances and plan the year to come; common folk call it Deadwinter Day and mark only that the cold is half over.': 'Die Mitte des Winters, zwischen Hammer und Alturiak. Adlige und Herrscher erneuern ihre Bündnisse und planen das kommende Jahr; das einfache Volk nennt ihn Totwintertag und merkt sich nur, dass die Kälte zur Hälfte vorbei ist.',
+    'The first day of spring, between Tarsakh and Mirtul. A day of rest and flowers: blooms raised indoors are worn, strewn on the fields or given to the gods, to ask for a good summer.': 'Der erste Frühlingstag, zwischen Tarsakh und Mirtul. Ein Tag der Ruhe und der Blumen: drinnen gezogene Blüten werden getragen, auf die Felder gestreut oder den Göttern geschenkt, als Bitte um einen guten Sommer.',
+    'The height of summer, between Flamerule and Eleasis. A night of feasting, music and love, when betrothals are announced. The gods are held to grant fair weather; bad weather that night is a dark omen.': 'Der Höhepunkt des Sommers, zwischen Flamerule und Eleasis. Eine Nacht des Feierns, der Musik und der Liebe, in der Verlobungen verkündet werden. Die Götter schenken gutes Wetter, heisst es; schlechtes Wetter in dieser Nacht ist ein düsteres Omen.',
+    'The day after Midsummer, once every four years. Rulers and their people meet in open council: pacts are sworn, treaties renewed, grievances heard, and tournaments and contests of magic are held.': 'Der Tag nach Midsummer, einmal alle vier Jahre. Herrscher und Volk treffen sich zum offenen Rat: Pakte werden geschworen, Verträge erneuert, Klagen angehört, dazu Turniere und Wettstreite der Magie.',
+    'The harvest feast, between Eleint and Marpenoth. Whole communities eat together from the year\'s yield. It is also the last call for travel: caravans and ships leave before roads and seas close for winter.': 'Das Erntefest, zwischen Eleint und Marpenoth. Ganze Gemeinden essen gemeinsam vom Ertrag des Jahres. Es ist auch die letzte Gelegenheit zu reisen: Karawanen und Schiffe brechen auf, bevor Strassen und Meere für den Winter schliessen.',
+    'The day of the dead, between Uktar and Nightal. Families visit their graves, speak the Ritual of Remembrance and tell the stories of their ancestors. Winter is held to begin in earnest from here.': 'Der Tag der Toten, zwischen Uktar und Nightal. Familien besuchen ihre Gräber, sprechen das Ritual des Gedenkens und erzählen die Geschichten ihrer Ahnen. Von hier an beginnt der Winter richtig.',
+
+    // ---- campaign
+    'NEW CAMPAIGN': 'NEUE KAMPAGNE', 'D&D Beyond campaign page': 'Kampagnenseite bei D&D Beyond', 'Maps (VTT)': 'Maps (VTT)', 'opened by Start session': 'wird mit Session starten geöffnet',
+    'Screen the scene videos play on': 'Bildschirm, auf dem die Szenen-Videos laufen', 'The second screen (automatic)': 'Der zweite Bildschirm (automatisch)',
+    'SOUND PAGES': 'SOUND-SEITEN', 'Tabletop Audio pages or any sound link of this campaign.': 'Seiten von Tabletop Audio oder ein beliebiger Sound-Link dieser Kampagne.', 'on start': 'beim Start',
+    'Delete this campaign…': 'Diese Kampagne löschen…', 'Yes, delete it': 'Ja, löschen', 'A campaign needs a name.': 'Eine Kampagne braucht einen Namen.', 'A sound page needs a link that starts with http.': 'Eine Sound-Seite braucht einen Link, der mit http beginnt.',
+    'DELETE': 'LÖSCHEN',
+
+    // ---- factions
+    'THE PARTY': 'DIE PARTY', 'STANDING': 'RUF', 'CHANGES': 'ÄNDERUNGEN', 'Faction': 'Fraktion', 'Party': 'Party', 'Party:': 'Party:',
+    'A character\'s name': 'Name eines Charakters', 'A faction\'s name': 'Name einer Fraktion', 'Add faction': 'Fraktion hinzufügen', 'Remove this character': 'Diesen Charakter entfernen', 'Remove, with their own standings': 'Entfernen, samt eigenem Ruf',
+    'Delete this faction': 'Diese Fraktion löschen', 'One down': 'Eine Stufe runter', 'One up': 'Eine Stufe rauf', 'Back to the party\'s standing': 'Zurück zum Ruf der Party',
+    'Click to write a note': 'Klicken, um eine Notiz zu schreiben', '(the party\'s standing: no own one)': '(Ruf der Party: kein eigener)', 'What they think of them, and why': 'Was sie von ihnen halten, und warum',
+    'Standing (−3 … +3)': 'Ruf (−3 … +3)', 'Attention (0 … 5)': 'Aufmerksamkeit (0 … 5)', '(attention)': '(Aufmerksamkeit)',
+    'Standing: −3 to +3, how much they like the party. Attention: 0 to 5, how much they have noticed it': 'Ruf: −3 bis +3, wie sehr sie die Party mögen. Aufmerksamkeit: 0 bis 5, wie sehr sie die Party bemerkt haben',
+    '− and + move a standing one step. A character in grey stands where the party does; a step gives them a standing of their own, × takes it back. Click a number to write a note for it (the party\'s, or that character\'s); an underlined number has one. Hover a number for what the level means at the table.': '− und + verschieben einen Ruf um eine Stufe. Ein Charakter in Grau steht dort, wo die Party steht; ein Schritt gibt ihm einen eigenen Ruf, × nimmt ihn zurück. Klick eine Zahl an, um eine Notiz dazu zu schreiben (für die Party oder für diesen Charakter); eine unterstrichene Zahl hat eine. Fahr über eine Zahl, um zu sehen, was die Stufe am Tisch bedeutet.',
+    'No factions yet. Add the ones of this campaign: each gets the party\'s standing with it, from −3 (enemy) to +3 (allied), and each character can have a standing of their own.': 'Noch keine Fraktionen. Füge die dieser Kampagne hinzu: jede bekommt den Ruf der Party bei ihr, von −3 (Feind) bis +3 (verbündet), und jeder Charakter kann einen eigenen Ruf haben.',
+    'Nothing has changed yet. Every step is noted here with the day of the story, and stays; ending a session writes the session\'s changes into its note.': 'Noch nichts hat sich geändert. Jeder Schritt wird hier mit dem Tag der Geschichte festgehalten und bleibt; beim Beenden einer Session kommen ihre Änderungen in die Notiz.',
+    'Why?': 'Warum?', 'Change reason': 'Grund ändern', 'Why? They put out the fire at the docks': 'Warum? Sie haben den Brand an den Docks gelöscht',
+    'Allied': 'Verbündet', 'Cooperative': 'Kooperativ', 'Friendly': 'Wohlwollend', 'Neutral': 'Neutral', 'Wary': 'Misstrauisch', 'Hostile': 'Feindselig', 'Enemy': 'Feind / Jagd',
+    'Unknown': 'Unbekannt', 'Noticed': 'Registriert', 'Watched': 'Beobachtet', 'Nuisance': 'Störfaktor', 'Target': 'Ziel', 'Priority': 'Priorität',
+    'Shares resources and secrets unasked, takes risks for the party, stands with it in the end': 'Teilt Ressourcen und Geheimnisse proaktiv; nimmt eigene Risiken für die Party auf sich; steht im Endspiel an ihrer Seite',
+    'Helps reliably when asked: access, favours, information; warns of danger': 'Hilft auf Anfrage zuverlässig: Zugang, Gefallen, Informationen; warnt die Party vor Gefahren',
+    'Listens, gives tips and small favours, but takes no risk for the party': 'Hört zu, gibt Tipps, kleine Gefallen – geht aber kein Risiko für die Party ein',
+    'Treats the party like anyone: normal prices, no privileges, no hostility': 'Standardbehandlung: normale Preise, keine Sonderrechte, keine Feindseligkeit',
+    'Curt; wants guarantees or a surcharge; has the party watched': 'Kurz angebunden; verlangt Sicherheiten oder Aufpreis; lässt die Party beobachten',
+    'Refuses all help and gets in the way: doors stay shut, rumours spread, the authorities hear of it': 'Verweigert jede Hilfe und behindert aktiv: Türen bleiben zu, Gerüchte werden gestreut, Behörden informiert',
+    'Hunts the party: bounties, attacks, violence': 'Aktive Verfolgung: Kopfgeld, Anschläge, Gewalt – die Fraktion handelt gegen die Party',
+    'Nothing: the party doesn\'t exist for them': 'Nichts – die Party existiert für sie nicht',
+    'Someone reports on strangers who ask questions': 'Ein Auge berichtet über Fremde, die Fragen stellen',
+    'The party has a shadow; cells are warned': 'Die Party hat einen Schatten; Zellen werden gewarnt',
+    'A bounty through go-betweens; routes and hideouts are changed': 'Kopfgeld über Mittelsmänner; Routen und Verstecke werden geändert',
+    'An agent is sent; targeted attacks': 'Ein Agent wird entsandt; gezielte Anschläge',
+    'The leadership deals with it in person, with everything it has': 'Die Führung befasst sich persönlich damit, mit allem, was sie hat',
+
+    // ---- tools
+    'NPC': 'NPC', '⚄ A new NPC': '⚄ Neuer NPC', '⚄ Generate': '⚄ Generieren', 'Edit the data…': 'Daten bearbeiten…', 'The tables behind the generators: add, change, import': 'Die Tabellen hinter den Generatoren: hinzufügen, ändern, importieren',
+    'A name and a species, right now. Which species, how often, and where their names come from: the NPC table under': 'Ein Name und eine Spezies, sofort. Welche Spezies, wie oft und woher ihre Namen kommen: die NPC-Tabelle unter',
+    'Which table to pick from': 'Aus welcher Tabelle gezogen wird', 'How many at once': 'Wie viele auf einmal', 'Click to copy': 'Klicken zum Kopieren', 'Click to copy the name': 'Klicken, um den Namen zu kopieren',
+    'Gives one of each. Pick parts to get only those, put together: a first name and a family name.': 'Gibt von jedem eines. Wähle Teile, um nur diese zusammengesetzt zu bekommen: einen Vornamen und einen Familiennamen.',
+    '＋ Note': '＋ Notiz', 'Note ›': 'Notiz ›', 'Opens the note in the notes panel': 'Öffnet die Notiz im Notizen-Bereich', 'The character\'s name': 'Name des Charakters', 'Who is it? The innkeeper of the Aal, owes Tasolf money': 'Wer ist das? Die Wirtin des Aals, schuldet Tasolf Geld', 'Make the note': 'Notiz anlegen',
+    'No generators yet. A generator gives you a name, an encounter, a piece of loot: it picks from a table you give it once. Tables with the same group become one generator with a dropdown to choose between them.': 'Noch keine Generatoren. Ein Generator gibt dir einen Namen, ein Encounter, ein Stück Beute: er zieht aus einer Tabelle, die du ihm einmal gibst. Tabellen derselben Gruppe werden zu einem Generator mit einer Auswahl.',
+    '+ New table': '+ Neue Tabelle', '‹ Generators': '‹ Generatoren', 'Back to the generators': 'Zurück zu den Generatoren',
+    'NEW TOOL': 'NEUE TABELLE', 'EDIT TOOL': 'TABELLE BEARBEITEN', 'IMPORT TOOLS': 'TABELLEN IMPORTIEREN', 'FROM YOUR VAULT': 'AUS DEINEM VAULT',
+    'Group (tables of one group make one generator)': 'Gruppe (Tabellen einer Gruppe ergeben einen Generator)', 'The table: a row a line, the cells apart by |': 'Die Tabelle: eine Zeile pro Reihe, die Zellen mit | getrennt', 'The first line names the columns': 'Die erste Zeile benennt die Spalten',
+    'Pasted from a spreadsheet or as a Markdown table works too; a plain line each makes a list. A first column of numbers (1, 2, 3–4) makes it a die table: a roll gives one row, as likely as the numbers it covers. Any other table gives one cell from each column.': 'Aus einer Tabellenkalkulation oder als Markdown-Tabelle eingefügt geht auch; je eine einfache Zeile ergibt eine Liste. Eine erste Spalte mit Zahlen (1, 2, 3–4) macht eine Würfeltabelle daraus: ein Wurf gibt eine Zeile, so wahrscheinlich wie die Zahlen, die sie abdeckt. Jede andere Tabelle gibt eine Zelle aus jeder Spalte.',
+    'JSON: one tool, a list of them, or { "tools": [...] }': 'JSON: eine Tabelle, eine Liste davon oder { "tools": [...] }', 'A list needs no columns: "rows": ["Do\'Urden", "DeVir", …].': 'Eine Liste braucht keine Spalten: "rows": ["Do\'Urden", "DeVir", …].',
+    'Copy as JSON': 'Als JSON kopieren', 'on a tool gives this form.': 'bei einer Tabelle ergibt diese Form.', 'Copies this tool, to keep or to import somewhere else': 'Kopiert diese Tabelle, zum Aufbewahren oder um sie woanders zu importieren',
+    'Bring in the tables from the vault': 'Tabellen aus dem Vault holen', ': every table in them becomes a tool, grouped by its folder. The notes stay as they are; a table that is a tool already is left out.': ': jede Tabelle darin wird zu einer Tabelle hier, gruppiert nach ihrem Ordner. Die Notizen bleiben, wie sie sind; was schon da ist, wird ausgelassen.',
+    'This is the table the': 'Das ist die Tabelle, mit der der Knopf', 'button works from. A row a species: its name, how common it is (40 is four times as likely as 10), and the table its first name and its family name come from, by that table\'s name.': 'arbeitet. Eine Zeile pro Spezies: ihr Name, wie häufig sie ist (40 ist viermal so wahrscheinlich wie 10) und aus welcher Tabelle ihr Vorname und ihr Familienname kommen, mit dem Namen dieser Tabelle.',
+    'takes one column,': 'nimmt eine Spalte,', 'one of those.': 'eine von diesen.',
+    'A tool needs a name.': 'Eine Tabelle braucht einen Namen.', 'The table is empty: type or paste a row a line.': 'Die Tabelle ist leer: tippe oder füge eine Zeile pro Reihe ein.', 'Copying didn\'t work here.': 'Kopieren hat hier nicht funktioniert.',
+    'Reading the notes…': 'Lese die Notizen…', 'No table in those notes.': 'Keine Tabelle in diesen Notizen.', 'The NPC table names no table of names that exists (Edit the data…).': 'Die NPC-Tabelle nennt keine Namenstabelle, die es gibt (Daten bearbeiten…).',
+    'The vault has a note named like that already: here it is.': 'Der Vault hat schon eine Notiz mit diesem Namen: hier ist sie.',
+
+    // ---- beyond and the SoundPad's page
+    'D&D Beyond': 'D&D Beyond', 'SoundPad': 'SoundPad', 'Campaign': 'Kampagne', 'Maps': 'Maps', 'Load the page again': 'Seite neu laden', 'Opening…': 'Öffne…',
+    'The campaign\'s page': 'Die Seite der Kampagne', 'The campaign\'s VTT page': 'Die VTT-Seite der Kampagne', 'Add a book, or remove one': 'Ein Buch hinzufügen oder entfernen', 'BOOKS': 'BÜCHER',
+    'A book is a page of D&D Beyond with a button of its own; the page open below is filled in. Its button remembers where you were in it.': 'Ein Buch ist eine Seite von D&D Beyond mit einem eigenen Knopf; die unten geöffnete Seite ist schon eingetragen. Der Knopf merkt sich, wo du darin warst.',
+    'A book needs a short name for its button and a link to a D&D Beyond page that isn\'t a book yet.': 'Ein Buch braucht einen kurzen Namen für seinen Knopf und einen Link zu einer Seite von D&D Beyond, die noch kein Buch ist.',
+    'This needs Tableside\'s window.': 'Das braucht das Fenster von Tableside.', 'Back to SETTINGS': 'Zurück zu EINSTELLUNGEN',
+    'The SoundPad plays from here, also while it is out of sight. A SoundPad opened from its link is kept by the page with its scenes, and what the page keeps is backed up by Tableside.': 'Das SoundPad spielt von hier aus, auch wenn es nicht zu sehen ist. Ein über seinen Link geöffnetes SoundPad behält die Seite samt seinen Szenen, und was die Seite behält, sichert Tableside.',
+
+    // ---- hub
+    'Asking…': 'Frage…', 'Pair this PC': 'Diesen PC koppeln', 'Paired:': 'Gekoppelt:', '· port': '· Port', 'Code for another PC': 'Code für einen weiteren PC', 'Stop syncing this PC?': 'Diesen PC nicht mehr abgleichen?', 'Yes, unpair': 'Ja, entkoppeln', 'Unpair…': 'Entkoppeln…',
+    'Good for 5 minutes. On the other PC: Tableside → HUB.': 'Gültig für 5 Minuten. Auf dem anderen PC: Tableside → HUB.',
+    'The hub\'s address (at home, or its VPN address)': 'Die Adresse des Hubs (zuhause, oder seine VPN-Adresse)', 'Code: from "tableside-hub pair" on the Pi, or from a PC that is already paired': 'Code: von «tableside-hub pair» auf dem Pi, oder von einem PC, der schon gekoppelt ist',
+    'The Tableside Hub is a small service on an always-on machine at home (a Raspberry Pi) that keeps your campaigns. Each PC paired with it brings its copy in step every half minute while Tableside is open, at home or through the VPN, so a change made here is on your other PC without doing anything. Without the hub in reach this PC simply works from its own copy.': 'Der Tableside Hub ist ein kleiner Dienst auf einem Gerät zuhause, das immer läuft (ein Raspberry Pi), und bewahrt deine Kampagnen auf. Jeder damit gekoppelte PC gleicht seine Kopie jede halbe Minute ab, solange Tableside offen ist, zuhause oder über das VPN; eine Änderung hier ist also ohne dein Zutun auf deinem anderen PC. Ist der Hub nicht erreichbar, arbeitet dieser PC einfach mit seiner eigenen Kopie.',
+    'SCENE VIDEOS': 'SZENEN-VIDEOS', 'Sync videos now': 'Videos jetzt abgleichen', 'Nothing to move.': 'Nichts zu übertragen.', 'Comparing this PC with the hub': 'Vergleiche diesen PC mit dem Hub', 'Sending': 'Sende', 'Fetching': 'Hole', 'Sent': 'Gesendet', ', fetched': ', geholt',
+    'The campaigns stay in step by themselves; the videos are big, so they move only when you say so. One pass sends the hub what this PC has and it lacks, and fetches what it has and this PC lacks. Do it on each PC and both have everything. Nothing is ever overwritten or deleted.': 'Die Kampagnen bleiben von selbst im Gleichschritt; die Videos sind gross, darum werden sie nur übertragen, wenn du es sagst. Ein Durchgang schickt dem Hub, was dieser PC hat und ihm fehlt, und holt, was er hat und diesem PC fehlt. Mach es auf jedem PC, und beide haben alles. Nichts wird je überschrieben oder gelöscht.',
+    'Paired. The campaigns are being brought in step.': 'Gekoppelt. Die Kampagnen werden abgeglichen.',
+
+    // ---- settings
+    'LOOK': 'AUSSEHEN', 'LANGUAGE': 'SPRACHE', 'UPDATES': 'UPDATES', 'STREAM DECK': 'STREAM DECK', 'SCENES FOLDER': 'SZENEN-ORDNER', 'OBSIDIAN VAULT': 'OBSIDIAN-VAULT', 'KEYS THAT WORK IN ANY PROGRAM': 'TASTEN, DIE IN JEDEM PROGRAMM GEHEN', 'TABLETOP AUDIO': 'TABLETOP AUDIO', 'ABOUT': 'ÜBER',
+    'Forest': 'Wald', 'Forge': 'Schmiede', 'Hextech': 'Hextech', 'Battlefield': 'Schlachtfeld', 'Academy': 'Akademie',
+    'The window\'s own texts. What you wrote yourself stays as you wrote it.': 'Die eigenen Texte des Fensters. Was du selbst geschrieben hast, bleibt, wie du es geschrieben hast.',
+    'WHAT CHANGED': 'WAS SICH GEÄNDERT HAT', 'new': 'neu', 'Tableside was updated: see what changed': 'Tableside wurde aktualisiert: sieh nach, was sich geändert hat',
+    'Looking…': 'Suche…', 'Update now': 'Jetzt aktualisieren', 'Look now': 'Jetzt nachsehen', 'A GitHub token is set.': 'Ein GitHub-Token ist gesetzt.', 'Change it': 'Ändern', 'Remove it': 'Entfernen',
+    'GitHub token (fine-grained, only the repository tableside, Contents: read-only)': 'GitHub-Token (fine-grained, nur das Repository tableside, Contents: read-only)',
+    'The repository is private, so GitHub wants a token before it shows a release. It is kept encrypted for your Windows user and is only ever sent to GitHub.': 'Das Repository ist privat, darum will GitHub ein Token, bevor es einen Release zeigt. Es wird für deinen Windows-Benutzer verschlüsselt aufbewahrt und nur an GitHub geschickt.',
+    '. Tableside looks when it starts and every six hours, and installs only when you say so.': '. Tableside sieht beim Start und alle sechs Stunden nach und installiert nur, wenn du es sagst.',
+    'Tableside\'s plugin isn\'t installed': 'Das Plugin von Tableside ist nicht installiert', 'Update the plugin': 'Plugin aktualisieren', 'Install the plugin': 'Plugin installieren', 'Install the plugin first': 'Zuerst das Plugin installieren',
+    'Its keys are under "Tableside" in the Stream Deck app: Scene, Recent scene, Stop scene, Scene screen, Start session, D&D link.': 'Seine Tasten sind in der Stream-Deck-App unter «Tableside»: Scene, Recent scene, Stop scene, Scene screen, Start session, D&D link.',
+    'It has the D&D keys. With Tableside closed a key says so, and pressing it starts Tableside.': 'Es hat die D&D-Tasten. Ist Tableside geschlossen, sagt eine Taste das, und ein Druck darauf startet Tableside.',
+    'PROFILES WITH UPLINK\'S D&D KEYS': 'PROFILE MIT DEN D&D-TASTEN VON UPLINK',
+    'Tableside can make a copy of such a profile in which those keys are Tableside\'s: every key stays where it is, with its settings, title and picture. The copy is added as a new profile; yours is not changed. Delete it yourself once the copy works.': 'Tableside kann eine Kopie eines solchen Profils machen, in der diese Tasten die von Tableside sind: jede Taste bleibt, wo sie ist, mit Einstellungen, Titel und Bild. Die Kopie kommt als neues Profil dazu; deines wird nicht verändert. Lösch es selbst, sobald die Kopie funktioniert.',
+    'The plugin was handed to the Stream Deck app: confirm the installation there.': 'Das Plugin wurde der Stream-Deck-App übergeben: bestätige dort die Installation.',
+    'Open the folder': 'Ordner öffnen', 'Choose another folder…': 'Anderen Ordner wählen…', 'Choose a vault…': 'Vault wählen…', 'Find it by itself': 'Selbst finden',
+    'No vault found. Tableside looks for the Obsidian vault your scenes folder is in; choose it here if it is somewhere else.': 'Kein Vault gefunden. Tableside sucht den Obsidian-Vault, in dem dein Szenen-Ordner liegt; wähle ihn hier, wenn er woanders ist.',
+    'under SCENES). Tableside only reads the vault.': 'unter SZENEN). Tableside liest den Vault nur.',
+    'A started scene brings up its notes': 'Eine gestartete Szene holt ihre Notizen', 'The scene\'s own note if it has one, otherwise its act\'s. Also for a scene started from the Stream Deck.': 'Die eigene Notiz der Szene, wenn sie eine hat, sonst die ihres Akts. Auch für eine Szene, die vom Stream Deck gestartet wurde.',
+    'Not while Tableside runs without its window.': 'Nicht, solange Tableside ohne Fenster läuft.', 'stops the scene': 'stoppt die Szene', 'brings this window to the front': 'holt dieses Fenster nach vorn',
+    'Another program holds this key right now (Uplink\'s agent does while its D&D mode is on). Tableside takes it as soon as it is free.': 'Ein anderes Programm hält diese Taste gerade (der Agent von Uplink, solange dessen D&D-Modus an ist). Tableside nimmt sie, sobald sie frei ist.',
+    'Always on while Tableside is open: a scene on the only screen covers everything else.': 'Immer an, solange Tableside offen ist: eine Szene auf dem einzigen Bildschirm verdeckt alles andere.',
+    'Another program holds this key right now.': 'Ein anderes Programm hält diese Taste gerade.',
+    'Inside Tableside': 'In Tableside', 'The SoundPad page runs in Tableside itself, out of sight: no browser tab and no browser script. Scenes switch it as before, and the sound comes from Tableside.': 'Die SoundPad-Seite läuft in Tableside selbst, unsichtbar: kein Browser-Tab und kein Browser-Skript. Szenen schalten sie wie bisher, und der Sound kommt aus Tableside.',
+    'The SoundPad is starting…': 'Das SoundPad startet…', 'Show the SoundPad': 'SoundPad zeigen', 'YOUR SOUNDPAD LINKS': 'DEINE SOUNDPAD-LINKS', 'Add these links': 'Diese Links hinzufügen',
+    'Kept here, so a SoundPad can be loaded again whatever happens to the page\'s own storage.': 'Hier aufbewahrt, damit ein SoundPad wieder geladen werden kann, egal was mit dem Speicher der Seite passiert.',
+    'loads one into the SoundPad, which keeps it with its scenes under the name it was shared with.': 'lädt eines ins SoundPad, das es samt seinen Szenen unter dem Namen behält, unter dem es geteilt wurde.',
+    'What you save in the SoundPad page is backed up next to Tableside\'s settings and put back if the page ever loses it. With this on, a SoundPad tab in your browser is left alone: close it, or two would play.': 'Was du in der SoundPad-Seite speicherst, wird neben den Einstellungen von Tableside gesichert und zurückgelegt, falls die Seite es je verliert. Ist das an, wird ein SoundPad-Tab in deinem Browser in Ruhe gelassen: schliess ihn, sonst spielen zwei.',
+    'A SoundPad tab is connected.': 'Ein SoundPad-Tab ist verbunden.', 'No SoundPad tab is connected.': 'Kein SoundPad-Tab ist verbunden.',
+    'A scene can switch a saved custom SoundPad on tabletopaudio.com. In a browser tab that needs a small script (Tampermonkey), which talks to Tableside while it is open.': 'Eine Szene kann ein gespeichertes eigenes SoundPad auf tabletopaudio.com schalten. In einem Browser-Tab braucht das ein kleines Skript (Tampermonkey), das mit Tableside spricht, solange es offen ist.',
+    'Install the browser script…': 'Browser-Skript installieren…',
+    'No SoundPad link in that: a link looks like https://ttaud.io/… or https://tabletopaudio.com/custom_sp…': 'Kein SoundPad-Link darin: ein Link sieht aus wie https://ttaud.io/… oder https://tabletopaudio.com/custom_sp…',
+    'In the Start menu: Windows\' search finds Tableside.': 'Im Startmenü: die Windows-Suche findet Tableside.', 'Not in the Start menu, so Windows\' search doesn\'t find Tableside.': 'Nicht im Startmenü, darum findet die Windows-Suche Tableside nicht.',
+    'The Start menu entry starts another copy of Tableside.': 'Der Eintrag im Startmenü startet eine andere Kopie von Tableside.', 'Add to the Start menu': 'Ins Startmenü', 'Point it here': 'Hierher zeigen lassen',
+    ': the scenes folder, the recently played scenes and the hotkey setting. Uplink\'s own files were only read.': ': der Szenen-Ordner, die zuletzt gespielten Szenen und die Tasten-Einstellung. Die Dateien von Uplink wurden nur gelesen.',
+  };
+
+  // ---- what the program itself answers (errors and states that reach the window as they are)
+  Object.assign(texts, {
+    'no vault': 'kein Vault', 'outside the vault': 'ausserhalb des Vaults', 'the note\'s name isn\'t one the vault can keep': 'diesen Notiznamen kann der Vault nicht behalten', 'the vault has no folder named Sessions': 'der Vault hat keinen Ordner namens Sessions',
+    'that name can\'t be a note\'s name': 'dieser Name kann kein Notizname sein', 'the character needs a name': 'der Charakter braucht einen Namen', 'the vault has no folder named NPCs': 'der Vault hat keinen Ordner namens NPCs',
+    'Install Tableside\'s plugin in the Stream Deck app first': 'Installiere zuerst das Plugin von Tableside in der Stream-Deck-App', 'That profile isn\'t on this PC (any more)': 'Dieses Profil ist nicht (mehr) auf diesem PC',
+    'The Stream Deck app isn\'t installed on this PC': 'Die Stream-Deck-App ist auf diesem PC nicht installiert', 'This profile has no D&D keys of Uplink\'s to bring over': 'Dieses Profil hat keine D&D-Tasten von Uplink zum Übernehmen',
+    'This build of Tableside carries no plugin': 'Diese Version von Tableside bringt kein Plugin mit',
+    'Tableside may not write into its own folder: move it out of Program Files': 'Tableside darf nicht in seinen eigenen Ordner schreiben: verschieb es aus Program Files heraus',
+    'Tableside doesn\'t know where its own file is': 'Tableside weiss nicht, wo seine eigene Datei liegt',
+    'A scene is playing: stop it first, the update restarts Tableside': 'Eine Szene läuft: stoppe sie zuerst, das Update startet Tableside neu', 'A scene started meanwhile: update when it is stopped': 'Inzwischen läuft eine Szene: aktualisiere, wenn sie gestoppt ist',
+    'Set a GitHub token first': 'Setze zuerst ein GitHub-Token', 'Still looking for updates: try again in a moment': 'Sehe noch nach Updates: versuch es gleich nochmals',
+    'GitHub can\'t be reached from this PC': 'GitHub ist von diesem PC aus nicht erreichbar', 'GitHub turned the token down (expired?)': 'GitHub hat das Token abgelehnt (abgelaufen?)',
+    'GitHub\'s answer isn\'t a release Tableside understands': 'Die Antwort von GitHub ist kein Release, den Tableside versteht', 'No release found, or the token may not read Tableside\'s repo': 'Kein Release gefunden, oder das Token darf das Repository von Tableside nicht lesen',
+    'The release points to a download somewhere else: not followed': 'Der Release zeigt auf einen Download anderswo: nicht gefolgt', 'What was downloaded isn\'t a program': 'Was heruntergeladen wurde, ist kein Programm',
+    'Obsidian didn\'t open that note': 'Obsidian hat diese Notiz nicht geöffnet', 'Tableside has no window to ask in': 'Tableside hat kein Fenster, in dem es fragen kann', 'Tableside has no window': 'Tableside hat kein Fenster',
+    'Tabletop Audio isn\'t open': 'Tabletop Audio ist nicht offen', 'campaigns.json changed on the PC meanwhile': 'campaigns.json hat sich inzwischen auf dem PC geändert', 'not a link for this view': 'kein Link für diese Ansicht', 'only http(s) links': 'nur http(s)-Links',
+    'the hub isn\'t reachable': 'der Hub ist nicht erreichbar', 'The hub isn\'t reachable from here': 'Der Hub ist von hier aus nicht erreichbar', 'This PC isn\'t paired with a hub': 'Dieser PC ist mit keinem Hub gekoppelt',
+    'This PC is no longer paired with the hub': 'Dieser PC ist nicht mehr mit dem Hub gekoppelt', 'this PC is no longer paired with the hub': 'dieser PC ist nicht mehr mit dem Hub gekoppelt',
+    'not an address a hub can have (its number at home or in the VPN)': 'keine Adresse, die ein Hub haben kann (seine Nummer zuhause oder im VPN)', 'the hub didn\'t answer as expected': 'der Hub hat nicht wie erwartet geantwortet',
+    'the hub doesn\'t answer from this PC': 'der Hub antwortet von diesem PC aus nicht', 'there\'s no Tableside Hub at this address and port': 'an dieser Adresse und diesem Port ist kein Tableside Hub', 'the hub\'s answer couldn\'t be used': 'die Antwort des Hubs war nicht brauchbar',
+    'Tableside has a hub of its own now. Install it on the Pi (README, The hub) and pair this PC with a code from it.': 'Tableside hat jetzt einen eigenen Hub. Installiere ihn auf dem Pi (README, The hub) und kopple diesen PC mit einem Code von dort.',
+    'The hub on the Pi is too old to keep videos: update it first (README, The hub)': 'Der Hub auf dem Pi ist zu alt für Videos: aktualisiere ihn zuerst (README, The hub)',
+    'The connection to the hub broke off. What was moved stays; press Sync again for the rest.': 'Die Verbindung zum Hub ist abgebrochen. Was übertragen wurde, bleibt; drück nochmals auf Abgleichen für den Rest.',
+    'Comparing this PC with the hub…': 'Vergleiche diesen PC mit dem Hub…', 'not synced yet': 'noch nicht abgeglichen',
+    'Stopped. What was moved stays; the rest goes next time.': 'Gestoppt. Was übertragen wurde, bleibt; der Rest geht beim nächsten Mal.',
+  });
+  const answers = [
+    [/^That isn't JSON: (.*)$/, 'Das ist kein JSON: $1'],
+    // the videos on the hub
+    [/^(\d+) videos? to go, (.+)$/, m => 'noch ' + n(m[1], 'Video', 'Videos') + ', ' + m[2]],
+    [/^(?:Sent (\d+) videos?, fetched (\d+) videos?\. |Nothing to move\. )This PC and the hub have the same (\d+) videos?(, apart from the ones below)?\.$/, m => (m[1] !== undefined ? n(m[1], 'Video', 'Videos') + ' gesendet, ' + m[2] + ' geholt. ' : 'Nichts zu übertragen. ') + 'Dieser PC und der Hub haben dieselben ' + n(m[3], 'Video', 'Videos') + (m[4] ? ', bis auf die unten' : '') + '.'],
+    [/^(.*) \(Sent (\d+), fetched (\d+)\.\)$/, (m, t) => t(m[1]) + ' (' + m[2] + ' gesendet, ' + m[3] + ' geholt.)'],
+    [/^Left alone, because this PC and the hub each have another video under the same name \((\d+)\):$/, 'In Ruhe gelassen, weil dieser PC und der Hub je ein anderes Video unter demselben Namen haben ($1):'],
+    [/^Not sent, the hub has no room for them \((\d+)\):$/, 'Nicht gesendet, der Hub hat keinen Platz dafür ($1):'],
+    [/^in step since (.+)$/, 'im Gleichschritt seit $1'],
+    [/^No tool in that\. A tool looks like (.*)\.$/, 'Keine Tabelle darin. Eine Tabelle sieht so aus: $1.'],
+    [/^[Tt]he hub answered (\d+)( for (.+))?$/, m => 'Der Hub hat mit ' + m[1] + ' geantwortet' + (m[3] ? ' (' + m[3] + ')' : '')],
+    [/^GitHub answered (\d+)$/, 'GitHub hat mit $1 geantwortet'],
+    [/^Release (\S+) has no (\S+)$/, 'Release $1 hat kein $2'],
+    [/^that is Uplink's hub: Tableside has one of its own \(port (\d+)\)$/, 'das ist der Hub von Uplink: Tableside hat einen eigenen (Port $1)'],
+    [/^campaigns\.json on this PC can't be read: (.*)$/, 'campaigns.json auf diesem PC kann nicht gelesen werden: $1'],
+    [/^a note named (.+) is already there$/, 'eine Notiz namens $1 gibt es schon'],
+  ];
+
+  const level = '(Allied|Cooperative|Friendly|Neutral|Wary|Hostile|Enemy|Unknown|Noticed|Watched|Nuisance|Target|Priority)';
+  const rules = [
+    // ---- scenes
+    [/^opens (\d+) pages? in the browser$/, m => 'öffnet ' + n(m[1], 'Seite', 'Seiten') + ' im Browser'],
+    [/^video missing on this PC: (.*)$/, 'Video fehlt auf diesem PC: $1'],
+    [/^\((\d+) found\)\.$/, '($1 gefunden).'],
+    [/^● running since (\S+)$/, '● läuft seit $1'],
+    [/^(\d+) scenes?$/, m => n(m[1], 'Szene', 'Szenen')],
+    [/^Notes \((\d+)\)$/, 'Notizen ($1)'],
+    [/^, from your (.+)$/, (m, t) => ', aus deiner ' + m[1].replace(/: the days of the story.*$/, '') + (m[1].includes(': the days') ? t(m[1].slice(m[1].indexOf(': the days'))) : '')],
+    [/^Opened (\d+) pages?\. The session is running\.$/, m => n(m[1], 'Seite', 'Seiten') + ' geöffnet. Die Session läuft.'],
+    [/^The scene didn't start \((\d+)\)\.$/, 'Die Szene ist nicht gestartet ($1).'],
+    [/^The session is over\. Its note is in the vault: (.*)$/, 'Die Session ist vorbei. Ihre Notiz ist im Vault: $1'],
+    [/^The note wasn't written: (.*)\. The session is still running\.$/, 'Die Notiz wurde nicht geschrieben: $1. Die Session läuft noch.'],
+    [/^The notes of (.+)$/, 'Die Notizen von $1'],
+    [/^(.+): click to start it over$/, '$1: klicken, um von vorn zu beginnen'],
+    [/^(.+): back to where you were$/, '$1: zurück dorthin, wo du warst'],
+    // ---- calendar
+    [/^in (\d+) days$/, 'in $1 Tagen'], [/^(\d+) days ago$/, 'vor $1 Tagen'],
+    [/^day (\d+) of the journey$/, 'Tag $1 der Reise'],
+    [/^Skip a (\w+) \((\d+) days\)$/, m => (m[1] === 'tenday' ? 'Einen Tenday' : 'Eine Woche') + ' überspringen (' + m[2] + ' Tage)'],
+    [/^(.+) today$/, (m, t) => t(m[1]) + ' heute'],
+    [/^TODAY: (.+)$/, 'HEUTE: $1'],
+    [/^(.+) is (today|tomorrow|in \d+ days)\.$/, (m, t) => m[1] + ' ist ' + t(m[2]) + '.'],
+    [/^(.+): (\d+) days(?:, then (.+))?$/, m => m[1] + ': ' + m[2] + ' Tage' + (m[3] ? ', danach ' + m[3] : '')],
+    [/^The party has been travelling for (\d+) days? \(since (.+)\)\.$/, m => 'Die Party ist seit ' + n(m[1], 'Tag', 'Tagen') + ' auf Reisen (seit ' + m[2] + ').'],
+    // ---- campaign
+    [/^Delete "(.+)" with its (\d+) scenes? and its calendar\? The videos stay\.$/, m => '«' + m[1] + '» mit ' + n(m[2], 'Szene', 'Szenen') + ' und dem Kalender löschen? Die Videos bleiben.'],
+    [/^(.+) \(not on this PC: the second screen is used\)$/, '$1 (nicht an diesem PC: der zweite Bildschirm wird genutzt)'],
+    [/^(\d+: \d+×\d+) \(main\)$/, '$1 (Haupt)'],
+    // ---- factions
+    [new RegExp('^' + level + ' \\(attention\\)$'), (m, t) => t(m[1]) + ' (Aufmerksamkeit)'],
+    [new RegExp('^' + level + ': (.+?)( \\(the party\'s standing: no own one\\))?$'), (m, t) => t(m[1]) + ': ' + t(m[2]) + (m[3] ? ' ' + t(m[3].trim()) : '')],
+    [/^Note: (.*)$/, 'Notiz: $1'],
+    [new RegExp('^(.+): (\\S+) → (\\S+) \\(' + level + ' → ' + level + '\\)$'), (m, t) => m[1] + ': ' + m[2] + ' → ' + m[3] + ' (' + t(m[4]) + ' → ' + t(m[5]) + ')'],
+    // ---- tools
+    [/^Gives (.+), put together\.$/, 'Gibt $1, zusammengesetzt.'], [/^Gives (.+)\.$/, 'Gibt $1.'],
+    [/^(\d+) rows?$/, m => n(m[1], 'Zeile', 'Zeilen')],
+    [/^The (\d+) notes? in$/, m => (m[1] === '1' ? 'Die Notiz in' : 'Die ' + m[1] + ' Notizen in')],
+    [/^Keep this character: makes a note in the vault, in (.+)$/, 'Diesen Charakter behalten: legt eine Notiz im Vault an, in $1'],
+    [/^(\d+) tools? added\.$/, m => n(m[1], 'Tabelle', 'Tabellen') + ' hinzugefügt.'],
+    [/^(\d+) tables? from (\d+) notes? are tools now( \((\d+) were already\))?\.$/, m => n(m[1], 'Tabelle', 'Tabellen') + ' aus ' + n(m[2], 'Notiz', 'Notizen') + ' sind jetzt hier' + (m[4] ? ' (' + m[4] + ' waren schon da)' : '') + '.'],
+    [/^All (\d+) tables of those notes are tools already\.$/, 'Alle $1 Tabellen dieser Notizen sind schon hier.'],
+    [/^Copied "(.+)" as JSON\.$/, '«$1» als JSON kopiert.'], [/^Copied: (.*)$/, 'Kopiert: $1'],
+    [/^The note is in the vault: (.*)$/, 'Die Notiz ist im Vault: $1'], [/^The note wasn't made: (.*)\.$/, 'Die Notiz wurde nicht angelegt: $1.'],
+    [/^(.+), (weiblich|männlich)$/, '$1, $2'],
+    // ---- beyond, sound
+    [/^Loads this SoundPad: (.*)$/, 'Lädt dieses SoundPad: $1'],
+    [/^The SoundPad is running, with (\d+) SoundPads? saved in it\.$/, m => 'Das SoundPad läuft, mit ' + n(m[1], 'gespeicherten SoundPad', 'gespeicherten SoundPads') + '.'],
+    // ---- hub
+    [/^Pairing failed \((\d+)\)\.$/, 'Koppeln fehlgeschlagen ($1).'], [/^No code \((\d+)\)\.$/, 'Kein Code ($1).'], [/^The sync didn't start \((\d+)\)\.$/, 'Der Abgleich ist nicht gestartet ($1).'],
+    // ---- settings
+    [/^(\d+) videos?\. The campaigns are campaigns\.json in the same folder, so another folder is another set of campaigns\.$/, m => n(m[1], 'Video', 'Videos') + '. Die Kampagnen sind campaigns.json im selben Ordner; ein anderer Ordner ist also ein anderer Satz Kampagnen.'],
+    [/^(\d+) notes?\. (Found by itself: your scenes folder is inside it\.|Chosen here\.) Acts and scenes show the notes named like them \($/, m => n(m[1], 'Notiz', 'Notizen') + '. ' + (m[2].startsWith('Found') ? 'Selbst gefunden: dein Szenen-Ordner liegt darin.' : 'Hier gewählt.') + ' Akte und Szenen zeigen die Notizen, die wie sie heissen ('],
+    [/^The chosen folder isn't there: (.*)$/, 'Der gewählte Ordner ist nicht da: $1'],
+    [/^Tableside (\d[\d.]*)$/, 'Tableside $1'],
+    [/^Tableside (\d[\d.]*)\. It can't look for updates yet: it needs a GitHub token\.$/, 'Tableside $1. Es kann noch nicht nach Updates sehen: es braucht ein GitHub-Token.'],
+    [/^Tableside (\d[\d.]*) is the newest version\.$/, 'Tableside $1 ist die neuste Version.'],
+    [/^Version (\d[\d.]*) is out\. You have (\d[\d.]*)\.$/, 'Version $1 ist da. Du hast $2.'],
+    [/^Downloading (\d[\d.]*)$/, 'Lade $1 herunter'], [/^Installing (\d[\d.]*): Tableside restarts in a moment\.$/, 'Installiere $1: Tableside startet gleich neu.'],
+    [/^Looked at (.+)$/, 'Nachgesehen um $1'],
+    [/^Show the (\d+) versions before$/, 'Die $1 Versionen davor zeigen'],
+    [/^Tableside's plugin (\d[\d.]*) is installed$/, 'Das Plugin von Tableside $1 ist installiert'],
+    [/^This Tableside carries version (\d[\d.]*)\.$/, 'Dieses Tableside bringt Version $1 mit.'],
+    [/^With Tableside's keys: (.*)$/, 'Mit den Tasten von Tableside: $1'],
+    [/^Make "(.+) \(Tableside\)"$/, '«$1 (Tableside)» erstellen'],
+    [/^"(.+)" was handed to the Stream Deck app with (\d+) keys now Tableside's\. Confirm it there if it asks\.$/, '«$1» wurde der Stream-Deck-App übergeben, mit $2 Tasten, die jetzt die von Tableside sind. Bestätige es dort, falls sie fragt.'],
+    [/^The (plugin wasn't installed|profile wasn't brought over|folder wasn't changed|vault wasn't changed|Start menu entry wasn't changed|links weren't kept|update didn't start|pin wasn't kept) \((\d+)\)\.$/, m => ({ 'plugin wasn\'t installed': 'Das Plugin wurde nicht installiert', 'profile wasn\'t brought over': 'Das Profil wurde nicht übernommen', 'folder wasn\'t changed': 'Der Ordner wurde nicht geändert', 'vault wasn\'t changed': 'Der Vault wurde nicht geändert', 'Start menu entry wasn\'t changed': 'Der Startmenü-Eintrag wurde nicht geändert', 'links weren\'t kept': 'Die Links wurden nicht behalten', 'update didn\'t start': 'Das Update ist nicht gestartet', 'pin wasn\'t kept': 'Die Markierung wurde nicht behalten' })[m[1]] + ' (' + m[2] + ').'],
+    [/^Started from Uplink's settings(?: on (.+))?$/, m => 'Mit den Einstellungen von Uplink gestartet' + (m[1] ? ' am ' + m[1] : '')],
+    [/^Tableside answered (\d+)\.$/, 'Tableside hat mit $1 geantwortet.'], [/^Not saved \(Tableside answered (\d+)\)\.$/, 'Nicht gespeichert (Tableside hat mit $1 geantwortet).'],
+    [/^campaigns\.json can't be read: (.*)$/, 'campaigns.json kann nicht gelesen werden: $1'],
+    [/^That didn't open \((\d+)\)\.$/, 'Das liess sich nicht öffnen ($1).'],
+  ];
+
+  rules.push(...answers);
+
+  // ---- for the players: the mark on events, the journal, the players' page and where it is published
+  Object.assign(texts, {
+    'The players see this on their page. Click to keep it to yourself.': 'Die Spieler sehen das auf ihrer Seite. Klicken, um es für dich zu behalten.',
+    'Only you see this. Click to show it on the players\' page.': 'Das siehst nur du. Klicken, um es auf der Seite der Spieler zu zeigen.',
+    '◉ Players': '◉ Spieler', '○ Only you': '○ Nur du', 'The players may see this': 'Die Spieler dürfen das sehen',
+    'Write a note for the players': 'Notiz für die Spieler schreiben', 'What the party did: the players read it on their page': 'Was die Party getan hat: Die Spieler lesen es auf ihrer Seite',
+    'FOR THE PLAYERS': 'FÜR DIE SPIELER', 'What the party did on this day, as the players may read it': 'Was die Party an diesem Tag getan hat, so wie die Spieler es lesen dürfen',
+    '✎ a note for the players': '✎ eine Notiz für die Spieler', '✎ a note': '✎ eine Notiz', 'Change': 'Ändern',
+    'Nothing else leaves this PC, and only when you press Publish: every other event, the log and your own notes stay here.': 'Sonst verlässt nichts diesen PC, und auch das nur, wenn du Veröffentlichen drückst: alle anderen Ereignisse, das Protokoll und deine eigenen Notizen bleiben hier.',
+    'See what they see': 'Ansehen, was sie sehen', 'Publish': 'Veröffentlichen', 'To publish it, say under SETTINGS → PLAYERS\' PAGE where it goes.': 'Zum Veröffentlichen unter EINSTELLUNGEN → SEITE DER SPIELER angeben, wohin sie geht.',
+    'Copy the link': 'Link kopieren', 'WHAT THE PLAYERS SEE': 'WAS DIE SPIELER SEHEN', 'The players\' page': 'Die Seite der Spieler', 'PLAYERS\' PAGE': 'SEITE DER SPIELER',
+    'The calendar as your players may see it, as a page in a GitHub repository of yours. Tableside puts the page there when you press Publish under CALENDAR; the players open it with a link and never reach this PC.': 'Der Kalender, wie deine Spieler ihn sehen dürfen, als Seite in einem deiner GitHub-Repositories. Tableside legt die Seite dort ab, wenn du unter KALENDER Veröffentlichen drückst; die Spieler öffnen sie mit einem Link und erreichen diesen PC nie.',
+    'GitHub repository (owner/name)': 'GitHub-Repository (Besitzer/Name)', 'GitHub token (fine-grained, only that repository, Contents: read and write)': 'GitHub-Token (fine-grained, nur dieses Repository, Contents: read and write)',
+    'The repository has to be public for a free GitHub account. After the first Publish, switch on its page once: on GitHub, in the repository under Settings → Pages, choose Deploy from a branch and the branch main. The token is kept encrypted for your Windows user and is only ever sent to GitHub.': 'Mit einem kostenlosen GitHub-Konto muss das Repository öffentlich sein. Nach dem ersten Veröffentlichen einmal seine Seite einschalten: auf GitHub im Repository unter Settings → Pages «Deploy from a branch» und den Branch main wählen. Das Token wird für deinen Windows-Benutzer verschlüsselt aufbewahrt und nur an GitHub geschickt.',
+    'Published. GitHub needs a minute or two until the page shows it.': 'Veröffentlicht. GitHub braucht ein, zwei Minuten, bis die Seite es zeigt.',
+    'Say under SETTINGS which GitHub repository the players\' page goes to': 'Gib unter EINSTELLUNGEN an, in welches GitHub-Repository die Seite der Spieler geht',
+    'Set a GitHub token for the players\' page under SETTINGS': 'Setze unter EINSTELLUNGEN ein GitHub-Token für die Seite der Spieler',
+    'The file changed on GitHub meanwhile: try again': 'Die Datei hat sich auf GitHub inzwischen geändert: versuch es noch einmal',
+    'That isn\'t a GitHub repository: write it as owner/name': 'Das ist kein GitHub-Repository: schreib es als Besitzer/Name',
+    'No calendar to publish': 'Kein Kalender zum Veröffentlichen', 'This calendar can\'t be made into a page (too large?)': 'Aus diesem Kalender lässt sich keine Seite machen (zu gross?)',
+    // the players' page itself
+    'EARLIER': 'FRÜHER', 'WHAT HAPPENED': 'WAS GESCHAH', 'Nothing noted for this day.': 'Für diesen Tag ist nichts notiert.', 'Nothing you know of yet.': 'Noch nichts, wovon ihr wisst.',
+    'As of': 'Stand', 'Show this day': 'Diesen Tag zeigen', 'There is no calendar in this page.': 'In dieser Seite ist kein Kalender.',
+  });
+  rules.push(
+    [/^The players' page shows the date, the moon and the festivals, (\d+) events? marked for the players and (\d+) notes? written for them\.$/, m => 'Die Seite der Spieler zeigt das Datum, den Mond und die Festtage, ' + (m[1] === '1' ? '1 für die Spieler markiertes Ereignis' : m[1] + ' für die Spieler markierte Ereignisse') + ' und ' + (m[2] === '1' ? '1 für sie geschriebene Notiz' : m[2] + ' für sie geschriebene Notizen') + '.'],
+    [/^Published (.+)\. This is the link for your players; it stays the same\.$/, 'Veröffentlicht $1. Das ist der Link für deine Spieler; er bleibt gleich.'],
+    [/^GitHub doesn't let this token write to (.+): it needs that repository and Contents: read and write$/, 'GitHub lässt dieses Token nicht in $1 schreiben: Es braucht dieses Repository und Contents: read and write'],
+    [/^That didn't work \((\d+)\)\.$/, 'Das hat nicht geklappt ($1).'],
+  );
+
+  const pack = { texts, rules };
+  if (typeof module !== 'undefined' && module.exports) module.exports = pack;
+  if (root.TablesideLang) root.TablesideLang.register('de', pack);
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+TablesideLang.set('de'); TablesideLang.watch(document);
+</script>
+<script>
+// The in-world calendar of a campaign, for the page in Tableside's window.
+// A date is one number, the days since day 1 of year 0. The logic came from Uplink's phone app (DndCalendar.kt
+// there) and reads the same data in campaigns.json; calendar.test.cjs checks it.
+(function (root) {
+  'use strict';
+
+  const part = (name, days, festival, leapOnly) => ({ name, days, festival: !!festival, leapOnly: !!leapOnly });
+
+  // What the festival days of the Calendar of Harptos are, for whoever runs the table: a line or two each
+  const FESTIVALS = {
+    'Midwinter': 'The middle of winter, between Hammer and Alturiak. Nobles and rulers renew their alliances and plan the year to come; common folk call it Deadwinter Day and mark only that the cold is half over.',
+    'Greengrass': 'The first day of spring, between Tarsakh and Mirtul. A day of rest and flowers: blooms raised indoors are worn, strewn on the fields or given to the gods, to ask for a good summer.',
+    'Midsummer': 'The height of summer, between Flamerule and Eleasis. A night of feasting, music and love, when betrothals are announced. The gods are held to grant fair weather; bad weather that night is a dark omen.',
+    'Shieldmeet': 'The day after Midsummer, once every four years. Rulers and their people meet in open council: pacts are sworn, treaties renewed, grievances heard, and tournaments and contests of magic are held.',
+    'Highharvestide': 'The harvest feast, between Eleint and Marpenoth. Whole communities eat together from the year\'s yield. It is also the last call for travel: caravans and ships leave before roads and seas close for winter.',
+    'Feast of the Moon': 'The day of the dead, between Uktar and Nightal. Families visit their graves, speak the Ritual of Remembrance and tell the stories of their ancestors. Winter is held to begin in earnest from here.',
+  };
+
+  const SYSTEMS = {
+    harptos: {
+      id: 'harptos', name: 'Harptos (Forgotten Realms)', weekLength: 10, weekName: 'tenday', leap: 'every4',
+      moonCycle: 30.4375, fullMoonAt: 1372 * 365 + 343, era: 'DR', startYear: 1492,
+      parts: [
+        part('Hammer', 30), part('Midwinter', 1, true), part('Alturiak', 30), part('Ches', 30), part('Tarsakh', 30), part('Greengrass', 1, true),
+        part('Mirtul', 30), part('Kythorn', 30), part('Flamerule', 30), part('Midsummer', 1, true), part('Shieldmeet', 1, true, true),
+        part('Eleasis', 30), part('Eleint', 30), part('Highharvestide', 1, true), part('Marpenoth', 30), part('Uktar', 30),
+        part('Feast of the Moon', 1, true), part('Nightal', 30),
+      ],
+    },
+    earth: {
+      id: 'earth', name: 'Earth-like', weekLength: 7, weekName: 'week', leap: 'gregorian',
+      moonCycle: 29.530588, fullMoonAt: 0, era: '', startYear: 1,
+      parts: [
+        part('January', 31), part('February', 28), part('Leap day', 1, true, true), part('March', 31), part('April', 30), part('May', 31),
+        part('June', 30), part('July', 31), part('August', 31), part('September', 30), part('October', 31), part('November', 30), part('December', 31),
+      ],
+    },
+  };
+  const MAX_LOG = 40, MAX_JOURNAL = 500, MAX_ENTRY = 3000;
+  const entryText = t => ('' + (t == null ? '' : t)).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX_ENTRY);
+  const MOON_NAMES = ['New moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'];
+  const MOON_PICTURES = ['\u{1F311}', '\u{1F312}', '\u{1F313}', '\u{1F314}', '\u{1F315}', '\u{1F316}', '\u{1F317}', '\u{1F318}'];
+
+  const mod = (a, n) => ((a % n) + n) % n;
+  const systemOf = id => SYSTEMS[id] || SYSTEMS.harptos;
+
+  function isLeap(sys, year) {
+    if (sys.leap === 'every4') return mod(year, 4) === 0;
+    if (sys.leap === 'gregorian') return mod(year, 4) === 0 && (mod(year, 100) !== 0 || mod(year, 400) === 0);
+    return false;
+  }
+  const partsOf = (sys, year) => isLeap(sys, year) ? sys.parts : sys.parts.filter(p => !p.leapOnly);
+  const yearLength = (sys, year) => partsOf(sys, year).reduce((n, p) => n + p.days, 0);
+
+  function yearStart(sys, year) {
+    let d = 0;
+    if (year >= 0) for (let y = 0; y < year; y++) d += yearLength(sys, y);
+    else for (let y = year; y < 0; y++) d -= yearLength(sys, y);
+    return d;
+  }
+
+  function dateOf(sys, day) {
+    const shortest = sys.parts.filter(p => !p.leapOnly).reduce((n, p) => n + p.days, 0);
+    let year = Math.floor(day / (shortest + 1));
+    let start = yearStart(sys, year);
+    while (day < start) { year--; start -= yearLength(sys, year); }
+    while (day >= start + yearLength(sys, year)) { start += yearLength(sys, year); year++; }
+    let left = day - start;
+    const list = partsOf(sys, year);
+    for (let i = 0; i < list.length; i++) {
+      if (left < list[i].days) return { year, part: i, day: left + 1 };
+      left -= list[i].days;
+    }
+    return { year, part: list.length - 1, day: list[list.length - 1].days };
+  }
+
+  function dayOf(sys, year, partIndex, dayInPart) {
+    const list = partsOf(sys, year);
+    const p = Math.min(Math.max(partIndex, 0), list.length - 1);
+    const before = list.slice(0, p).reduce((n, x) => n + x.days, 0);
+    return yearStart(sys, year) + before + (Math.min(Math.max(dayInPart, 1), list[p].days) - 1);
+  }
+
+  function format(sys, day) {
+    const d = dateOf(sys, day);
+    const p = partsOf(sys, d.year)[d.part];
+    const year = sys.era ? d.year + ' ' + sys.era : '' + d.year;
+    return p.festival && p.days === 1 ? p.name + ', ' + year : d.day + ' ' + p.name + ' ' + year;
+  }
+
+  // 0 = new moon, 0.5 = full moon
+  const moon = (sys, day, offset) => mod((day - sys.fullMoonAt + (offset || 0)) / sys.moonCycle + 0.5, 1);
+  const moonPhase = fraction => mod(Math.round(fraction * 8), 8);
+  function offsetForFullMoonOn(sys, day) {
+    const o = -((day - sys.fullMoonAt) % sys.moonCycle);
+    return o <= -sys.moonCycle / 2 ? o + sys.moonCycle : o > sys.moonCycle / 2 ? o - sys.moonCycle : o;
+  }
+
+  // ---- a campaign's calendar (the "calendar" object inside a campaign in campaigns.json)
+
+  const start = sys => ({ system: sys.id, day: yearStart(sys, sys.startYear), journeyStart: null, moonOffset: 0, events: [], log: [], journal: [] });
+
+  /** The festival a day is, if it is one: { name, about } (about is empty for a day without a description); otherwise null. */
+  function festivalOn(sys, day) {
+    const d = dateOf(sys, day), p = partsOf(sys, d.year)[d.part];
+    return p && p.festival && p.days === 1 ? { name: p.name, about: FESTIVALS[p.name] || '' } : null;
+  }
+
+  /** A calendar read from the file, with everything the page relies on in place; null when there is none. */
+  function normal(c) {
+    if (!c || typeof c.day !== 'number') return null;
+    return {
+      system: systemOf(c.system).id, day: Math.trunc(c.day),
+      journeyStart: typeof c.journeyStart === 'number' ? Math.trunc(c.journeyStart) : null,
+      moonOffset: typeof c.moonOffset === 'number' && isFinite(c.moonOffset) ? c.moonOffset : 0,
+      events: (Array.isArray(c.events) ? c.events : []).filter(e => e && typeof e === 'object').map((e, i) => Object.assign({
+        id: e.id ? '' + e.id : 'event-' + i + '-' + Date.now(), day: Math.trunc(+e.day || 0), title: '' + (e.title || ''), note: '' + (e.note || ''), done: !!e.done,
+      }, +e.doneAt > 0 ? { doneAt: +e.doneAt } : {},     // doneAt: when it was marked done (the session note lists what a session settled)
+        e.shared === true ? { shared: true } : {})),      // shared: the players may see it (see playerView)
+      log: (Array.isArray(c.log) ? c.log : []).filter(s => s && typeof s === 'object').slice(0, MAX_LOG).map(s => ({
+        day: Math.trunc(+s.day || 0), delta: Math.trunc(+s.delta || 0), note: '' + (s.note || ''), at: +s.at || 0,
+      })),
+      // The journal: what he writes for the players about a day of the story (see playerView); everything in it is theirs to read
+      journal: (Array.isArray(c.journal) ? c.journal : []).filter(n => n && typeof n === 'object' && entryText(n.text)).slice(0, MAX_JOURNAL).map((n, i) => ({
+        id: n.id ? '' + n.id : 'note-' + i + '-' + Date.now(), day: Math.trunc(+n.day || 0), text: entryText(n.text),
+      })),
+    };
+  }
+
+  function moved(c, delta, note, now) {
+    note = (note || '').trim();
+    if (delta === 0 && !note) return c;
+    const day = c.day + delta;
+    return Object.assign({}, c, { day, log: [{ day, delta, note, at: now === undefined ? Date.now() : now }].concat(c.log).slice(0, MAX_LOG) });
+  }
+  const setTo = (c, day, now) => moved(c, day - c.day, '', now);
+  const journeyDay = c => c.journeyStart === null ? null : Math.max(1, c.day - c.journeyStart + 1);
+  const upcoming = c => c.events.filter(e => !e.done && e.day >= c.day).sort((a, b) => a.day - b.day);
+  const overdue = c => c.events.filter(e => !e.done && e.day < c.day).sort((a, b) => a.day - b.day);
+  const withEvent = (c, e) => Object.assign({}, c, { events: c.events.some(x => x.id === e.id) ? c.events.map(x => x.id === e.id ? e : x) : c.events.concat([e]) });
+  const withoutEvent = (c, id) => Object.assign({}, c, { events: c.events.filter(e => e.id !== id) });
+  const switchedTo = (c, sys) => sys.id === c.system ? c : start(sys);
+  /** The journal with an entry put in (in place of the one with its id) or added; an entry without text is taken out. In the order of the story. */
+  function withEntry(c, entry) {
+    const text = entryText(entry.text), rest = (c.journal || []).filter(n => n.id !== entry.id);
+    const journal = (text ? rest.concat([{ id: '' + entry.id, day: Math.trunc(+entry.day || 0), text }]) : rest).slice(-MAX_JOURNAL);
+    return Object.assign({}, c, { journal: journal.map((n, i) => [n, i]).sort((a, b) => a[0].day - b[0].day || a[1] - b[1]).map(x => x[0]) });
+  }
+  const withoutEntry = (c, id) => Object.assign({}, c, { journal: (c.journal || []).filter(n => n.id !== id) });
+
+  // ---- a month at a time, for the page's overview (the app has no such view)
+
+  const isMonth = p => !(p.festival && p.days === 1);
+
+  /** The month to show for [day]: its own, or for a festival day between months the month before it. */
+  function monthOf(sys, day) {
+    const d = dateOf(sys, day);
+    const list = partsOf(sys, d.year);
+    let p = d.part;
+    while (p > 0 && !isMonth(list[p])) p--;
+    if (!isMonth(list[p])) p = list.findIndex(isMonth);
+    return { year: d.year, part: p };
+  }
+
+  /** The month before ([by] -1) or after (+1) the one at [part] of [year], across the turn of the year. */
+  function stepMonth(sys, year, part, by) {
+    let list = partsOf(sys, year), p = part;
+    for (;;) {
+      p += by;
+      if (p < 0) { year--; list = partsOf(sys, year); p = list.length - 1; }
+      else if (p >= list.length) { year++; list = partsOf(sys, year); p = 0; }
+      if (isMonth(list[p])) return { year, part: p };
+    }
+  }
+
+  /**
+   * One month as cells: its days, then the festival days that follow it before the next month (Midwinter after
+   * Hammer). Each cell: { day: the day number, label: what to print, festival: its name or null }.
+   */
+  function monthView(sys, year, part) {
+    const list = partsOf(sys, year);
+    const first = dayOf(sys, year, part, 1);
+    const cells = [];
+    for (let i = 0; i < list[part].days; i++) cells.push({ day: first + i, label: '' + (i + 1), festival: null });
+    let next = first + list[part].days;
+    for (let p = part + 1; p < list.length && !isMonth(list[p]); p++) { cells.push({ day: next, label: list[p].name, festival: list[p].name }); next++; }
+    return { title: list[part].name + ' ' + (sys.era ? year + ' ' + sys.era : year), year, part, cells, columns: sys.weekLength };
+  }
+
+  /**
+   * The months of a year in order, for the overview: { part, number, name, first, last, days, festivals }.
+   * A month reaches to its last festival day, as in monthView; [number] counts the months from 1.
+   */
+  function yearView(sys, year) {
+    const list = partsOf(sys, year), months = [];
+    let day = yearStart(sys, year);
+    list.forEach((p, i) => {
+      if (isMonth(p)) months.push({ part: i, number: months.length + 1, name: p.name, first: day, last: day + p.days - 1, days: p.days, festivals: [] });
+      else if (months.length) { const m = months[months.length - 1]; m.festivals.push(p.name); m.last = day + p.days - 1; }
+      day += p.days;
+    });
+    return { title: sys.era ? year + ' ' + sys.era : '' + year, year, months };
+  }
+
+  /**
+   * What a session leaves for its note, as lines of text: { happened, open }. [c] is the calendar now (or null),
+   * [session] says when the session began ({ startedAt, startDay }), [scenes] are the names of the scenes played,
+   * in order. Happened: the days of the story it covered, the events marked done meanwhile, the notes written
+   * to the days, the scenes. Open: every event still waiting. In German with [lang] 'de'.
+   */
+  function sessionLines(c, session, scenes, lang) {
+    const de = lang === 'de', happened = [], open = [];
+    const days = n => Math.abs(n) + (de ? (Math.abs(n) === 1 ? ' Tag' : ' Tage') : (Math.abs(n) === 1 ? ' day' : ' days'));
+    if (c) {
+      const sys = systemOf(c.system), from = typeof session.startDay === 'number' ? session.startDay : c.day, passed = c.day - from;
+      happened.push((de ? 'Im Spiel: ' : 'In the story: ') + (passed === 0 ? format(sys, c.day)
+        : format(sys, from) + (de ? ' bis ' : ' to ') + format(sys, c.day) + ' (' + days(passed) + (passed < 0 ? (de ? ' zurück' : ' back') : (de ? ' vergangen' : ' passed')) + ')'));
+      if (c.journeyStart !== null) happened.push(de ? 'Reise: Tag ' + journeyDay(c) : 'Journey: day ' + journeyDay(c));
+      for (const e of c.events.filter(e => e.done && (e.doneAt || 0) >= session.startedAt).sort((a, b) => a.day - b.day || a.doneAt - b.doneAt))
+        happened.push((de ? 'Erledigt: ' : 'Done: ') + '**' + e.title + '** (' + format(sys, e.day) + ')' + (e.note ? ' – ' + e.note : ''));
+      for (const s of c.log.filter(s => s.note && s.at >= session.startedAt).sort((a, b) => a.at - b.at)) happened.push(format(sys, s.day) + ': ' + s.note);
+      for (const e of overdue(c).concat(upcoming(c))) {
+        const d = e.day - c.day;
+        const when = d === 0 ? (de ? 'heute' : 'today') : d > 0 ? (de ? 'in ' + days(d).replace('Tage', 'Tagen') : 'in ' + days(d)) : (de ? 'überfällig seit ' + days(d).replace('Tage', 'Tagen') : days(d) + ' overdue');
+        open.push('**' + e.title + '** (' + format(sys, e.day) + ', ' + when + ')' + (e.note ? ' – ' + e.note : ''));
+      }
+    }
+    const played = (scenes || []).filter((s, i, all) => s && s !== all[i - 1]);
+    if (played.length) happened.push((de ? 'Szenen: ' : 'Scenes: ') + played.join(' → '));
+    return { happened, open };
+  }
+
+  /**
+   * What the players' page gets, and nothing else: the day of the story, the moon, the journey, and the events
+   * marked for the players (shared), each with its day, title, note and whether it is done, and the journal
+   * written for them. No log, no ids, no event that isn't marked. [name] is the campaign's, [now] when it was made.
+   */
+  function playerView(c, name, now) {
+    return {
+      format: 1, campaign: ('' + (name || '')).slice(0, 80), system: c.system, day: c.day, journeyStart: c.journeyStart, moonOffset: c.moonOffset,
+      events: c.events.filter(e => e.shared === true).sort((a, b) => a.day - b.day).map(e => ({ day: e.day, title: e.title, note: e.note, done: !!e.done })),
+      journal: (c.journal || []).map(n => ({ day: n.day, text: n.text })),
+      madeAt: now === undefined ? Date.now() : now,
+    };
+  }
+
+  /** What playerView made, read back by the players' page: only what is known there, in the types it relies on. Null when it is none. */
+  function fromPlayerView(v) {
+    if (!v || typeof v !== 'object' || typeof v.day !== 'number') return null;
+    return {
+      campaign: '' + (v.campaign || ''), system: systemOf(v.system).id, day: Math.trunc(v.day),
+      journeyStart: typeof v.journeyStart === 'number' ? Math.trunc(v.journeyStart) : null,
+      moonOffset: typeof v.moonOffset === 'number' && isFinite(v.moonOffset) ? v.moonOffset : 0,
+      events: (Array.isArray(v.events) ? v.events : []).filter(e => e && typeof e === 'object').map(e => ({ day: Math.trunc(+e.day || 0), title: '' + (e.title || ''), note: '' + (e.note || ''), done: !!e.done })),
+      journal: (Array.isArray(v.journal) ? v.journal : []).filter(n => n && typeof n === 'object' && entryText(n.text)).map(n => ({ day: Math.trunc(+n.day || 0), text: entryText(n.text) })),
+      madeAt: +v.madeAt || 0,
+    };
+  }
+
+  /** What goes into the file: the same fields the app writes, with the date in words. */
+  const toFile = c => Object.assign({ system: c.system, day: c.day, journeyStart: c.journeyStart, moonOffset: c.moonOffset, date: format(systemOf(c.system), c.day), events: c.events, log: c.log }, c.journal && c.journal.length ? { journal: c.journal } : {});
+
+  const api = {
+    SYSTEMS, MAX_LOG, MOON_NAMES, MOON_PICTURES, systemOf, isLeap, partsOf, yearLength, yearStart, dateOf, dayOf, format, moon, moonPhase,
+    offsetForFullMoonOn, start, normal, moved, setTo, journeyDay, upcoming, overdue, withEvent, withoutEvent, switchedTo, toFile,
+    monthOf, stepMonth, monthView, yearView, sessionLines, FESTIVALS, festivalOn, playerView, fromPlayerView, withEntry, withoutEntry, MAX_ENTRY,
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.UplinkCalendar = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// The players' page: the calendar of a campaign as the players may see it, in a file of its own that Tableside
+// publishes (see PlayerPage.cs). It shows what playerView in calendar.js put into the file and nothing else,
+// reads no address and sends nothing anywhere. Written in English; lang.js puts German over it.
+(function () {
+  'use strict';
+  const C = UplinkCalendar;
+  const v = C.fromPlayerView(window.TABLESIDE_PLAYER);
+  const app = document.getElementById('app');
+  const esc = s => ('' + (s == null ? '' : s)).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  if (!v) { app.innerHTML = '<div class="card dim">There is no calendar in this page.</div>'; return; }
+
+  const sys = C.systemOf(v.system), today = v.day;
+  const whenText = d => d === 0 ? 'today' : d === 1 ? 'tomorrow' : d > 1 ? 'in ' + d + ' days' : d === -1 ? 'yesterday' : (-d) + ' days ago';
+  const phaseOf = day => C.moonPhase(C.moon(sys, day, v.moonOffset));
+  const festival = day => { const f = C.festivalOn(sys, day); return f && f.about ? f : null; };
+  const festivalBox = (f, lead) => '<div class="feast"><span class="label">' + esc((lead || '') + f.name.toUpperCase()) + '</span><div class="small" style="margin-top:4px">' + esc(f.about) + '</div></div>';
+  const ahead = v.events.filter(e => !e.done && e.day >= today), earlier = v.events.filter(e => e.done || e.day < today).reverse();
+  let view = C.monthOf(sys, today), pick = today;
+  const entry = (n, dated) => '<div class="entry">' + (dated ? '<button class="link when" data-goto="' + n.day + '" title="Show this day">' + esc(C.format(sys, n.day)) + '</button>' : '') + '<div class="words" data-raw>' + esc(n.text) + '</div></div>';
+
+  const eventRow = e => '<div class="line"><div class="grow"><div data-raw class="' + (!e.done && e.day === today ? 'accent' : e.done || e.day < today ? 'dim' : '') + '">' + esc(e.title) + '</div>' +
+    '<div class="dim small"><span>' + esc(whenText(e.day - today)) + '</span> · ' + esc(C.format(sys, e.day)) + (e.note ? ' · <span data-raw>' + esc(e.note) + '</span>' : '') + '</div></div>' +
+    '<button class="link" data-goto="' + e.day + '">Show</button></div>';
+
+  function render() {
+    const phase = phaseOf(today), journey = v.journeyStart === null ? null : Math.max(1, today - v.journeyStart + 1);
+    const month = C.monthView(sys, view.year, view.part), here = C.monthOf(sys, today);
+    let h = '<div class="card"><div class="label">TODAY IN THE STORY</div><div class="row"><div class="date grow">' + esc(C.format(sys, today)) + '</div><div class="moonpic" title="' + esc(C.MOON_NAMES[phase]) + '">' + C.MOON_PICTURES[phase] + '</div></div>' +
+      '<div class="dim" style="margin-top:4px">' + esc(C.MOON_NAMES[phase]) + (journey ? ' · day ' + journey + ' of the journey' : '') + '</div>';
+    if (festival(today)) h += festivalBox(festival(today), 'TODAY: ');
+    else for (let n = 1; n <= sys.weekLength; n++) if (festival(today + n)) { h += '<div class="dim small" style="margin-top:10px"><span class="accent">✦</span> ' + esc(festival(today + n).name) + ' is ' + whenText(n) + '.</div>'; break; }
+    h += '</div>';
+
+    h += '<h2>MONTH</h2><div class="card"><div class="row" style="margin-bottom:12px"><button class="round" data-nav="-1" title="The month before">‹</button><div class="grow title">' + esc(month.title) + '</div>' +
+      '<button class="round" data-nav="1" title="The month after">›</button>' + (here.year === view.year && here.part === view.part && pick === today ? '' : '<button data-today="1">Back to today</button>') + '</div>';
+    h += '<div class="grid" style="grid-template-columns:repeat(' + month.columns + ',1fr)">' + month.cells.map(cell => {
+      const events = v.events.filter(e => e.day === cell.day);
+      const p = phaseOf(cell.day), moon = (p === 4 || p === 0) && phaseOf(cell.day - 1) !== p ? C.MOON_PICTURES[p] : '';
+      const noted = v.journal.some(n => n.day === cell.day);
+      const marks = (noted ? '<span class="gold">✎</span> ' : '') + (events.length ? '<span class="accent">' + (events.length > 1 ? events.length + ' ●' : '●') + '</span> ' : '') + moon + (v.journeyStart === cell.day ? ' ⚑' : '');
+      const cls = 'cell' + (cell.festival ? ' festival' : '') + (cell.day === today ? ' today' : cell.day < today ? ' past' : '') + (cell.day === pick ? ' picked' : '');
+      return '<button class="' + cls + '" data-cell="' + cell.day + '" title="' + esc(C.format(sys, cell.day)) + '">' + esc(cell.label) + (cell.festival ? ' ' + marks : '<span class="marks">' + marks + '</span>') + '</button>';
+    }).join('') + '</div>';
+    h += '<div class="dim small" style="margin-top:10px">● an event · ✎ a note · 🌕 full moon · 🌑 new moon · ⚑ the journey started · click a day to pick it</div>';
+    const onPick = v.events.filter(e => e.day === pick);
+    h += '<div class="picked"><div><b>' + esc(C.format(sys, pick)) + '</b> <span class="dim small">' + esc(whenText(pick - today)) + '</span></div>';
+    if (festival(pick) && pick !== today) h += festivalBox(festival(pick));
+    const notesOnPick = v.journal.filter(n => n.day === pick);
+    h += notesOnPick.map(n => entry(n)).join('') + onPick.map(eventRow).join('');
+    if (!onPick.length && !notesOnPick.length) h += '<div class="dim small" style="margin-top:6px">Nothing noted for this day.</div>';
+    h += '</div></div>';
+
+    h += '<h2>COMING UP</h2><div class="card">' + (ahead.length ? ahead.map(eventRow).join('') : '<div class="dim small">Nothing you know of yet.</div>') + '</div>';
+    if (v.journal.length) h += '<h2>WHAT HAPPENED</h2><div class="card">' + v.journal.slice().reverse().map(n => entry(n, true)).join('') + '</div>';
+    if (earlier.length) h += '<h2>EARLIER</h2><div class="card">' + earlier.map(eventRow).join('') + '</div>';
+    if (v.madeAt) h += '<div class="dim small foot"><span>As of</span> ' + esc(new Date(v.madeAt).toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'long', timeStyle: 'short' })) + '</div>';
+    app.innerHTML = h;
+  }
+
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    const d = b.dataset;
+    if (d.nav) view = C.stepMonth(sys, view.year, view.part, +d.nav);
+    else if (d.cell) pick = +d.cell;
+    else if (d.goto) { pick = +d.goto; view = C.monthOf(sys, pick); }
+    else if (d.today) { pick = today; view = C.monthOf(sys, today); }
+    else return;
+    render();
+    if (d.goto) document.querySelector('.picked').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  });
+
+  document.getElementById('campaign').textContent = v.campaign;
+  document.getElementById('campaign').hidden = !v.campaign;
+  render();
+})();
+
+</script>
+</body>
+</html>
