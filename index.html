@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <meta name="generator" content="Tableside start page">
@@ -16,7 +16,35 @@
     --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     --gold: rgb(var(--hi)); --accent: rgb(var(--ac)); --light: #fbf1d3;
   }
+  /* The looks the DM picks as the story goes (see pagestyle.js). Chromatic: black and crimson with Tiamat's five colours */
+  :root[data-style="chromatic"] {
+    --bg: #0b0606; --panel-1: rgba(34, 14, 13, .93); --panel-2: rgba(17, 8, 8, .94); --line: #47201d;
+    --text: #f1e6d6; --dim: #b89c8a; --hi: 226, 180, 96; --ac: 222, 70, 56; --light: #fff1d8;
+  }
+  /* Bound: bone, blood and black, with the strings the dragon hangs on */
+  :root[data-style="bound"] {
+    --bg: #0b0807; --panel-1: rgba(30, 21, 16, .94); --panel-2: rgba(14, 10, 8, .95); --line: #3f2c20;
+    --text: #f0e5d0; --dim: #a9957d; --hi: 230, 202, 156; --ac: 186, 40, 44; --light: #fdf2dc;
+  }
   * { box-sizing: border-box; }
+  /* Five colours across the top: red, blue, green, black, white */
+  :root[data-style="chromatic"] body::before { content: ''; position: fixed; z-index: 3; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, #b3271f 0 20%, #2f6db3 20% 40%, #5d8a3c 40% 60%, #3d2f55 60% 80%, #ece4d0 80% 100%); box-shadow: 0 0 18px rgba(179, 39, 31, .55); }
+  :root[data-style="chromatic"] .card { border-color: rgba(222, 70, 56, .28); box-shadow: inset 0 1px 0 rgba(226, 180, 96, .08); }
+  :root[data-style="chromatic"] h2::before { content: '◆'; color: #de4638; }
+  /* Thin red strings hanging down from the top */
+  :root[data-style="bound"] body::before { content: ''; position: fixed; z-index: 0; top: 0; left: 0; right: 0; height: 46vh; pointer-events: none;
+    background: repeating-linear-gradient(90deg, transparent 0 112px, rgba(170, 30, 34, .34) 112px 113px, transparent 113px 171px, rgba(170, 30, 34, .2) 171px 172px);
+    -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+  :root[data-style="bound"] .card { border-color: rgba(230, 202, 156, .26); border-top-color: rgba(186, 40, 44, .55); }
+  :root[data-style="bound"] h2::before { content: '✦'; color: #ba282c; }
+  :root[data-style] .rich h2::before { content: none; }
+  /* The look's emblem: beside the title, and large and faint behind the page */
+  .head { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
+  #emblem { width: 84px; height: 84px; object-fit: contain; flex: none; filter: drop-shadow(0 0 16px rgba(var(--ac), .45)); cursor: zoom-in; }
+  #emblem.big { position: fixed; z-index: 9; inset: 0; width: 100vw; height: 100vh; padding: 5vh 5vw; background: rgba(0, 0, 0, .9); cursor: zoom-out; }
+  #mark { position: fixed; z-index: 0; right: -6vw; bottom: -8vh; width: min(78vw, 620px); height: min(78vw, 620px); background: center / contain no-repeat; opacity: .07; pointer-events: none; }
+  main { position: relative; z-index: 1; }
   body { margin: 0; color: var(--text); font: 15px/1.5 var(--sans); min-height: 100vh;
     background: radial-gradient(900px 500px at 80% -10%, rgba(var(--hi), .13), transparent 70%), radial-gradient(700px 600px at 0% 100%, rgba(var(--ac), .09), transparent 70%), var(--bg); background-attachment: fixed; }
   main { max-width: 760px; margin: 0 auto; padding: 26px 14px 50px; }
@@ -53,6 +81,8 @@
   .parts button, button.chip { border-radius: 999px; padding: 6px 16px; font: 600 12.5px var(--sans); letter-spacing: 1.2px; }
   .parts button.on, button.chip.on { border-color: var(--gold); color: var(--light); background: rgba(var(--hi), .14); box-shadow: 0 0 14px rgba(var(--hi), .25); }
   button.chip { letter-spacing: 0; font-weight: 400; font-size: 13.5px; }
+  .item.faced { min-height: 104px; } img.face { float: right; width: 96px; height: 96px; object-fit: cover; border-radius: 14px; margin: 0 0 8px 14px; box-shadow: 0 0 0 1px rgba(var(--hi), .35); cursor: zoom-in; }
+  img.face.big { float: none; display: block; width: 100%; height: auto; max-width: 420px; margin: 0 auto 12px; cursor: zoom-out; }
   a.more { display: block; padding: 12px 4px; color: var(--light, #fff8dc); font: 600 17px var(--serif); text-decoration: none; border-top: 1px solid rgba(var(--ac), .09); } a.more:first-child { border-top: 0; } a.more:hover { color: var(--gold); }
   #query { display: block; width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(var(--hi), .25); background: rgba(0, 0, 0, .25); color: inherit; font: 14px var(--sans); outline: none; }
   #query:focus { border-color: var(--gold); }
@@ -60,6 +90,12 @@
   .item { padding: 14px 0; border-top: 1px solid rgba(var(--ac), .09); }
   .card > .item:first-child { border-top: none; padding-top: 0; } .item:last-child { padding-bottom: 0; }
   .item .name { font: 600 19px var(--serif); color: var(--light); overflow-wrap: anywhere; }
+  .rail { position: relative; padding-left: 30px; } .rail::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; border-radius: 2px; background: linear-gradient(180deg, transparent, rgba(var(--hi), .6) 26px, rgba(var(--hi), .6) calc(100% - 26px), transparent); }
+  .node { position: relative; padding: 6px 0 12px; margin-top: calc(var(--gap, 1) * 9px); } .node::before { content: ''; position: absolute; left: -28px; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); box-shadow: 0 0 10px rgba(var(--hi), .45); }
+  .node.mark { padding: 8px 0; font: 600 12px var(--sans); letter-spacing: 1.8px; color: var(--gold); } .node.mark::before { left: -27px; top: 10px; width: 12px; height: 12px; border: 0; border-radius: 2px; transform: rotate(45deg); background: var(--gold); }
+  .node.mark.now { color: var(--accent); } .node.mark.now::before { background: var(--accent); box-shadow: 0 0 12px rgba(var(--ac), .7); }
+  .later { margin-top: calc(var(--gap, 1) * 9px); font-size: 12.5px; font-style: italic; color: var(--dim); } .later + .node { margin-top: 0; }
+  .node .name { font: 600 17px var(--serif); color: var(--gold); overflow-wrap: anywhere; } .node::before { background: var(--gold); }
   .item .words { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; margin-top: 6px; }
   .rich { overflow-wrap: anywhere; line-height: 1.55; margin-top: 6px; } .rich > :first-child { margin-top: 0; } .rich > :last-child { margin-bottom: 0; }
   .rich h1, .rich h2, .rich h3, .rich h4, .rich h5, .rich h6 { font-family: var(--serif); font-weight: 600; color: var(--gold); margin: 16px 0 6px; line-height: 1.25; letter-spacing: .3px; text-transform: none; }
@@ -84,13 +120,14 @@
 </style>
 </head>
 <body>
+<div id="mark" hidden></div>
 <main>
-  <h1 id="campaign" data-raw></h1>
+  <div class="head"><img id="emblem" alt="" hidden><h1 id="campaign" data-raw></h1></div>
   <div id="parts" class="parts"></div>
   <div id="app"></div>
 </main>
 <script>window.TABLESIDE_MORE = [];</script>
-<script>window.TABLESIDE_PLAYER = {"format":1,"campaign":"TDND","system":"harptos","day":545030,"journeyStart":null,"moonOffset":0,"events":[],"journal":[],"madeAt":1798328724363,"places":[],"news":[{"title":"Charakterf\u00E4hgikeiten","who":"","text":"Ich habe f\u00FCr jeden eurer Charaktere, zu denen ich eine Custom-F\u00E4higkeit habe einen Beitrag eingef\u00FCgt. Dort wird alles nochmals auf Deutsch erkl\u00E4rt und es wird euch gesagt wo ihr es in DNDBeyond findet","at":1798311066835,"kind":"News"},{"title":"Der Vollstrecker","who":"Tharvok","text":"**Bonusaktion \u00B7 1\u00D7 pro Long Rest** (beide Varianten teilen sich diese eine Anwendung)\n\n1. **Drohung:** Jede Kreatur deiner Wahl in 30 ft, die dich sieht, macht einen Weisheits-Rettungswurf. Bei Misserfolg ist sie **Frightened** bis zum Ende deines n\u00E4chsten Zuges.\n2. **Ruf:** Ausserhalb des Kampfes hast du 1 Stunde lang Vorteil auf Einsch\u00FCchtern (Intimidation).\n\n**Gut zu wissen:** Wirkt nicht gegen Kreaturen, die gegen Frightened immun sind (viele Untote, Konstrukte). Den DC zeigt dir D\u0026D Beyond an.\n\n**Auf D\u0026D Beyond:** Actions \u2192 Bonus Action \u2192 Enforcer\u0027s Menace und Features \u0026 Traits \u2192 Feats \u2192 Enforcer\u0027s Menace","at":1798310357184,"kind":"Charakterspezifisches Talent"},{"title":"Instinkt des Wolfs","who":"Ylva","text":"**Reaktion \u00B7 1\u00D7 pro Long Rest**\n\nWenn du Schaden erleidest, halbierst du ihn. So halbierter Schaden kann nicht weiter reduziert werden.\n\n**Gut zu wissen:** In der Rage halbierst du Wucht-, Stich- und Hiebschaden ohnehin, dort bringt der Instinkt nichts zus\u00E4tzlich. Er lohnt sich bei Schaden, den die Rage nicht abdeckt (Feuer, K\u00E4lte, Gift, Zauber, Odem), und bei Treffern ausserhalb der Rage.\n\n**Auf D\u0026D Beyond:** Actions \u2192 Reaction \u2192 Instinct of the Wolf und Features \u0026 Traits \u2192 Feats \u2192 Instinct of the Wolf","at":1798309823498,"kind":"Charakterspezifisches Talent"},{"title":"Alkoholwolke","who":"Varrik","text":"**Aktion \u00B7 1\u00D7 pro Long Rest**\n\nDu spr\u00FChst einen Nebel in einem 15-ft-Kegel aus. Er bleibt bis zum Beginn deines n\u00E4chsten Zuges in der Luft.\n\n- Jede Kreatur im Kegel macht einen Konstitutions-Rettungswurf gegen deinen Spell Save DC. Bei Misserfolg ist sie 1 Minute lang **Poisoned** und darf den Wurf am Ende jedes ihrer Z\u00FCge wiederholen.\n- **Entz\u00FCndung:** Trifft Feuer den Nebel, explodiert er. Jede Kreatur darin nimmt 2W6 Feuerschaden, mit einem Geschicklichkeits-Rettungswurf die H\u00E4lfte. Danach ist der Nebel weg.\n\n**Gut zu wissen:** Wirkt nicht gegen Kreaturen, die gegen Gift immun sind. Du selbst bist nicht betroffen. Den DC zeigt dir D\u0026D Beyond an, den Explosionsschaden w\u00FCrfelst du von Hand.\n\n**Auf D\u0026D Beyond:** Actions \u2192 Action \u2192 Alcohol Cloud und Features \u0026 Traits \u2192 Feats \u2192 Alcohol Cloud","at":1798309378235,"kind":"Charakterspezifisches Talent"},{"title":"Goldener Ausbruch","who":"Brandral","text":"**Wird vom Dungeon Master ausgel\u00F6st \u00B7 h\u00E4lt 1 Minute (10 Runden)**\n\n1. Speed \u002B10 ft (2 Felder)\n2. Einmal pro Zug \u002B1W6 Feuerschaden bei einem Waffentreffer\n3. Du bist immun gegen **Frightened**\n\n**Auf D\u0026D Beyond:** Den Schaden w\u00FCrfelst du unter Actions \u2192 Other. F\u00FCr die anderen Effekte r\u00FCstest du das Item **Golden Surge** unter Inventory \u2192 Equipment aus, solange der Ausbruch l\u00E4uft, und legst es danach wieder ab (das ist aus technischen Gr\u00FCnden n\u00F6tig).","at":1798308698010,"kind":"Charakterspezifisches Talent"},{"title":"Weitsicht","who":"Feronia","text":"1. **Visionen** (vom Dungeon Master ausgel\u00F6st): Du erh\u00E4ltst Einblicke in die Zukunft, aber nur Bruchst\u00FCcke. Was du siehst, ist nur eine m\u00F6gliche Zukunft.\n2. **Warnung** (Reaktion \u00B7 1\u00D7 pro Long Rest): M\u00FCssen du und Verb\u00FCndete in 60 ft, die dich h\u00F6ren k\u00F6nnen, einen Rettungswurf machen, warnst du sie. Alle haben Vorteil auf diesen Rettungswurf.\n\n**Gut zu wissen:** Die Warnung hilft nur bei Rettungsw\u00FCrfen (Odem, Fl\u00E4chenzauber, Gift), nicht gegen normale Angriffe.\n\n**Auf D\u0026D Beyond:** Features \u0026 Traits \u2192 Feats \u2192 Farsight und Actions \u2192 Reaction \u2192 Farsight: Warning","at":1798308490046,"kind":"Charakterspezifisches Talent"}],"glossary":[]};</script>
+<script>window.TABLESIDE_PLAYER = {"format":1,"campaign":"TDND","system":"harptos","day":545030,"journeyStart":null,"moonOffset":0,"events":[],"journal":[],"madeAt":1798565627126,"places":[],"news":[{"title":"Charakterf\u00E4hgikeiten","who":"","text":"Ich habe f\u00FCr jeden eurer Charaktere, zu denen ich eine Custom-F\u00E4higkeit habe einen Beitrag eingef\u00FCgt. Dort wird alles nochmals auf Deutsch erkl\u00E4rt und es wird euch gesagt wo ihr es in DNDBeyond findet","at":1798311066835,"kind":"News"},{"title":"Der Vollstrecker","who":"Tharvok","text":"**Bonusaktion \u00B7 1\u00D7 pro Long Rest** (beide Varianten teilen sich diese eine Anwendung)\n\n1. **Drohung:** Jede Kreatur deiner Wahl in 30 ft, die dich sieht, macht einen Weisheits-Rettungswurf. Bei Misserfolg ist sie **Frightened** bis zum Ende deines n\u00E4chsten Zuges.\n2. **Ruf:** Ausserhalb des Kampfes hast du 1 Stunde lang Vorteil auf Einsch\u00FCchtern (Intimidation).\n\n**Gut zu wissen:** Wirkt nicht gegen Kreaturen, die gegen Frightened immun sind (viele Untote, Konstrukte). Den DC zeigt dir D\u0026D Beyond an.\n\n**Auf D\u0026D Beyond:** Actions \u2192 Bonus Action \u2192 Enforcer\u0027s Menace und Features \u0026 Traits \u2192 Feats \u2192 Enforcer\u0027s Menace","at":1798310357184,"kind":"Charakterspezifisches Talent"},{"title":"Instinkt des Wolfs","who":"Ylva","text":"**Reaktion \u00B7 1\u00D7 pro Long Rest**\n\nWenn du Schaden erleidest, halbierst du ihn. So halbierter Schaden kann nicht weiter reduziert werden.\n\n**Gut zu wissen:** In der Rage halbierst du Wucht-, Stich- und Hiebschaden ohnehin, dort bringt der Instinkt nichts zus\u00E4tzlich. Er lohnt sich bei Schaden, den die Rage nicht abdeckt (Feuer, K\u00E4lte, Gift, Zauber, Odem), und bei Treffern ausserhalb der Rage.\n\n**Auf D\u0026D Beyond:** Actions \u2192 Reaction \u2192 Instinct of the Wolf und Features \u0026 Traits \u2192 Feats \u2192 Instinct of the Wolf","at":1798309823498,"kind":"Charakterspezifisches Talent"},{"title":"Alkoholwolke","who":"Varrik","text":"**Aktion \u00B7 1\u00D7 pro Long Rest**\n\nDu spr\u00FChst einen Nebel in einem 15-ft-Kegel aus. Er bleibt bis zum Beginn deines n\u00E4chsten Zuges in der Luft.\n\n- Jede Kreatur im Kegel macht einen Konstitutions-Rettungswurf gegen deinen Spell Save DC. Bei Misserfolg ist sie 1 Minute lang **Poisoned** und darf den Wurf am Ende jedes ihrer Z\u00FCge wiederholen.\n- **Entz\u00FCndung:** Trifft Feuer den Nebel, explodiert er. Jede Kreatur darin nimmt 2d6 Feuerschaden, mit einem Geschicklichkeits-Rettungswurf die H\u00E4lfte. Danach ist der Nebel weg.\n\n**Gut zu wissen:** Wirkt nicht gegen Kreaturen, die gegen Gift immun sind. Du selbst bist nicht betroffen. Den DC zeigt dir D\u0026D Beyond an, den Explosionsschaden w\u00FCrfelst du von Hand.\n\n**Auf D\u0026D Beyond:** Actions \u2192 Action \u2192 Alcohol Cloud und Features \u0026 Traits \u2192 Feats \u2192 Alcohol Cloud","at":1798309378235,"kind":"Charakterspezifisches Talent"},{"title":"Goldener Ausbruch","who":"Brandral","text":"**Wird vom Dungeon Master ausgel\u00F6st \u00B7 h\u00E4lt 1 Minute (10 Runden)**\n\n1. Speed \u002B10 ft (2 Felder)\n2. Einmal pro Zug \u002B1d6 Feuerschaden bei einem Waffentreffer\n3. Du bist immun gegen **Frightened**\n\n**Auf D\u0026D Beyond:** Den Schaden w\u00FCrfelst du unter Actions \u2192 Other. F\u00FCr die anderen Effekte r\u00FCstest du das Item **Golden Surge** unter Inventory \u2192 Equipment aus, solange der Ausbruch l\u00E4uft, und legst es danach wieder ab (das ist aus technischen Gr\u00FCnden n\u00F6tig).","at":1798308698010,"kind":"Charakterspezifisches Talent"},{"title":"Weitsicht","who":"Feronia","text":"1. **Visionen** (vom Dungeon Master ausgel\u00F6st): Du erh\u00E4ltst Einblicke in die Zukunft, aber nur Bruchst\u00FCcke. Was du siehst, ist nur eine m\u00F6gliche Zukunft.\n2. **Warnung** (Reaktion \u00B7 1\u00D7 pro Long Rest): M\u00FCssen du und Verb\u00FCndete in 60 ft, die dich h\u00F6ren k\u00F6nnen, einen Rettungswurf machen, warnst du sie. Alle haben Vorteil auf diesen Rettungswurf.\n\n**Gut zu wissen:** Die Warnung hilft nur bei Rettungsw\u00FCrfen (Odem, Fl\u00E4chenzauber, Gift), nicht gegen normale Angriffe.\n\n**Auf D\u0026D Beyond:** Features \u0026 Traits \u2192 Feats \u2192 Farsight und Actions \u2192 Reaction \u2192 Farsight: Warning","at":1798308490046,"kind":"Charakterspezifisches Talent"}],"glossary":[{"term":"Ability Check","text":"Du versuchst aktiv etwas: klettern, l\u00FCgen, eine Spur finden.\n\nd20 \u002B Modifier (\u002B Proficiency Bonus, wenn du im Skill ge\u00FCbt bist) gegen einen **DC**.\n\n**Gut zu wissen:** Eine 20 ist hier kein automatischer Erfolg, eine 1 kein automatischer Fehlschlag.","group":"Grundlagen"},{"term":"Ability Score / Modifier","text":"Der **Score** ist der grosse Wert (z. B. Strength 16), der **Modifier** das, was du zum Wurf z\u00E4hlst (hier \u002B3). Gew\u00FCrfelt wird fast immer mit dem Modifier.","group":"Grundlagen"},{"term":"AC (Armor Class)","text":"Wie schwer du zu treffen bist. Ein Angriff trifft, wenn der Attack Roll mindestens so hoch ist wie die AC. Sie verringert keinen Schaden.","group":"Grundlagen"},{"term":"Action","text":"Deine Haupthandlung, eine pro Zug. Die wichtigsten: Attack, Magic (zaubern), Dash, Disengage, Dodge, Help, Hide, Ready, Search, Utilize (Gegenstand benutzen).","group":"Kampf"},{"term":"Advantage / Disadvantage","text":"**Advantage:** Du w\u00FCrfelst 2d20 und nimmst den h\u00F6heren.\n**Disadvantage:** Du w\u00FCrfelst 2d20 und nimmst den tieferen.\n\n**Gut zu wissen:** Mehrere Advantages bringen nichts zus\u00E4tzlich. Hast du beides, hebt es sich auf und du w\u00FCrfelst normal, egal wie viele Quellen es auf jeder Seite gibt.","group":"Grundlagen"},{"term":"Attack Action / Extra Attack","text":"Die **Attack Action** ist die Handlung, ein **Attack** der einzelne Angriff darin. Mit **Extra Attack** machst du mit einer Attack Action zwei Angriffe statt einem.\n\nDu darfst dich zwischen den Angriffen bewegen.","group":"Kampf"},{"term":"Attack Roll","text":"Der Wurf, ob dein Angriff trifft: d20 \u002B Modifier \u002B Proficiency Bonus gegen die **AC** des Ziels. Gleich hoch reicht.\n\nEine gew\u00FCrfelte 20 trifft immer und ist ein **Critical Hit**, eine gew\u00FCrfelte 1 verfehlt immer.","group":"Grundlagen"},{"term":"Attunement","text":"Manche magischen Gegenst\u00E4nde wirken erst, wenn du dich auf sie einstimmst: ein Short Rest, in dem du dich nur damit besch\u00E4ftigst.\n\nDu kannst auf **h\u00F6chstens 3** Gegenst\u00E4nde gleichzeitig eingestimmt sein, es sei denn, du hast von einer Quelle mehr Slots.","group":"Charakter \u0026 Rast"},{"term":"Blinded","text":"Du siehst nichts. Checks, die das Sehen brauchen, misslingen automatisch. Deine Angriffe haben Disadvantage, Angriffe gegen dich Advantage.","group":"Conditions"},{"term":"Bloodied","text":"Du hast noch die H\u00E4lfte deiner Hit Points oder weniger. Das allein bewirkt nichts, aber manche F\u00E4higkeiten beziehen sich darauf.","group":"Kampf"},{"term":"Bonus Action","text":"Eine zus\u00E4tzliche kleine Handlung, h\u00F6chstens eine pro Zug. Du hast sie nur, wenn eine F\u00E4higkeit, ein Zauber oder ein Gegenstand ausdr\u00FCcklich \u00ABBonus Action\u00BB sagt.\n\nEinen Healing Potion trinken oder jemandem geben ist eine Bonus Action.","group":"Kampf"},{"term":"Bright Light / Dim Light / Darkness","text":"- **Bright Light:** Du siehst normal.\n- **Dim Light:** Disadvantage auf Perception Checks, die das Sehen brauchen.\n- **Darkness:** Du bist beim Blick dorthin praktisch **Blinded**.","group":"Grundlagen"},{"term":"Cantrip","text":"Ein kleiner Zauber, den du beliebig oft wirken kannst. Er braucht keinen Spell Slot. Schadens-Cantrips werden mit deinem Charakterlevel st\u00E4rker.","group":"Zauber"},{"term":"Charmed","text":"Du kannst den, der dich bezaubert hat, nicht angreifen und nicht als Ziel f\u00FCr sch\u00E4dliche F\u00E4higkeiten oder Zauber w\u00E4hlen. Er hat Advantage auf soziale Checks dir gegen\u00FCber.\n\n**Gut zu wissen:** Du bist nicht automatisch unter seiner Kontrolle. Das ist nur so, wenn der Effekt es sagt.","group":"Conditions"},{"term":"Components (V, S, M)","text":"Was du zum Zaubern brauchst:\n\n- **V (Verbal):** Du musst sprechen k\u00F6nnen, und man h\u00F6rt es.\n- **S (Somatic):** Du brauchst eine freie Hand.\n- **M (Material):** Du brauchst das Material oder einen Spellcasting Focus. Steht ein Preis dabei, musst du genau dieses Material haben.","group":"Zauber"},{"term":"Concentration","text":"Manche Zauber halten nur, solange du dich konzentrierst. **Immer nur einer gleichzeitig:** Ein neuer beendet den alten.\n\nNimmst du Schaden, machst du einen Constitution Save: **DC 10 oder der halbe Schaden**, je nachdem was h\u00F6her ist (h\u00F6chstens 30). Bei Misserfolg endet der Zauber. Er endet auch, wenn du **Incapacitated** wirst oder stirbst.\n\n**Gut zu wissen:** Bewegen, angreifen und andere Zauber ohne Concentration sind erlaubt.","group":"Zauber"},{"term":"Cover","text":"Deckung zwischen dir und dem Angreifer:\n\n- **Half Cover:** \u002B2 auf AC und Dexterity Saves\n- **Three-Quarters Cover:** \u002B5 auf AC und Dexterity Saves\n- **Total Cover:** Du kannst nicht direkt als Ziel gew\u00E4hlt werden.","group":"Kampf"},{"term":"Critical Hit","text":"Eine gew\u00FCrfelte 20 beim Attack Roll. Du w\u00FCrfelst **alle Schadensw\u00FCrfel doppelt** (auch z. B. Sneak Attack), der Modifier z\u00E4hlt nur einmal.\n\nManche F\u00E4higkeiten treffen schon ab 19 kritisch, z. B. die des Champion.","group":"Kampf"},{"term":"D20 Test","text":"Sammelbegriff f\u00FCr die drei W\u00FCrfe mit dem d20: **Ability Check**, **Saving Throw** und **Attack Roll**. Steht irgendwo \u00ABD20 Test\u00BB, gilt es f\u00FCr alle drei.","group":"Grundlagen"},{"term":"Darkvision","text":"In deiner Reichweite siehst du in Dim Light wie in Bright Light und in Darkness wie in Dim Light, dort aber nur Graut\u00F6ne.\n\n**Gut zu wissen:** In v\u00F6lliger Dunkelheit hast du also trotzdem Disadvantage auf Perception. Magische Dunkelheit durchdringt Darkvision oft nicht.","group":"Grundlagen"},{"term":"Dash","text":"Action: Du bekommst in diesem Zug nochmals deinen Speed als Bewegung dazu. Mit 30 ft kommst du also 60 ft weit.","group":"Kampf"},{"term":"DC (Difficulty Class)","text":"Die Zahl, die du mit einem Check oder Save erreichen musst. Gleich hoch reicht.","group":"Grundlagen"},{"term":"Death Saving Throw","text":"Bei 0 HP w\u00FCrfelst du zu Beginn jedes deiner Z\u00FCge einen d20 ohne Modifier:\n\n- **10 oder mehr:** Erfolg\n- **9 oder weniger:** Fehlschlag\n- **20:** Du hast sofort wieder 1 HP\n- **1:** z\u00E4hlt als zwei Fehlschl\u00E4ge\n\nBei 3 Erfolgen bist du stabil, bei 3 Fehlschl\u00E4gen tot. Schaden bei 0 HP ist ein Fehlschlag, ein Critical Hit sind zwei. Jede Heilung bringt dich zur\u00FCck.","group":"Kampf"},{"term":"Difficult Terrain","text":"Ger\u00F6ll, Sumpf, Gestr\u00FCpp: Jeder Fuss kostet einen zus\u00E4tzlichen. Du kommst also nur halb so weit.","group":"Kampf"},{"term":"Disengage","text":"Action: Deine Bewegung l\u00F6st bis zum Ende deines Zuges keine **Opportunity Attacks** aus. Damit kommst du sicher aus dem Nahkampf.","group":"Kampf"},{"term":"Dodge","text":"Action: Bis zum Beginn deines n\u00E4chsten Zuges haben Angriffe gegen dich Disadvantage (wenn du den Angreifer siehst) und du hast Advantage auf Dexterity Saves.\n\nEndet, wenn du **Incapacitated** wirst oder dein Speed 0 ist.","group":"Kampf"},{"term":"Exhaustion","text":"Ersch\u00F6pfung in Stufen, die sich addieren. **Pro Stufe:** \u22122 auf alle D20 Tests und \u22125 ft Speed. Bei Stufe 6 stirbst du.\n\nEin Long Rest nimmt eine Stufe weg.","group":"Conditions"},{"term":"Feat","text":"Ein besonderes Talent deines Charakters, zus\u00E4tzlich zu den F\u00E4higkeiten deiner Klasse. Auf D\u0026D Beyond unter Features \u0026 Traits \u2192 Feats.","group":"Charakter \u0026 Rast"},{"term":"Feet (ft)","text":"Distanzen stehen in Fuss. **5 ft = 1 Feld = ca. 1,5 m.** Ein Speed von 30 ft sind also 6 Felder.","group":"Grundlagen"},{"term":"Finesse","text":"Bei dieser Waffe w\u00E4hlst du, ob du Strength oder Dexterity nimmst, f\u00FCr Angriff und Schaden gleich.","group":"Kampf"},{"term":"Frightened","text":"Solange du die Quelle deiner Angst siehst, hast du Disadvantage auf Ability Checks und Angriffe. Du kannst dich ihr nicht freiwillig n\u00E4hern.\n\n**Gut zu wissen:** Du musst nicht fliehen und darfst sie weiterhin angreifen.","group":"Conditions"},{"term":"Grappled","text":"Jemand h\u00E4lt dich fest: Dein Speed ist 0, und du hast Disadvantage auf Angriffe gegen alle ausser den, der dich h\u00E4lt.\n\n**Selbst jemanden packen:** Du machst es statt eines Angriffs deiner Attack Action und brauchst eine freie Hand. Das Ziel darf h\u00F6chstens eine Gr\u00F6sse gr\u00F6sser sein als du. Es macht einen Strength oder Dexterity Save (es w\u00E4hlt) gegen deinen DC:\n\n**DC = 8 \u002B Strength Modifier \u002B Proficiency Bonus**\n\nDen Proficiency Bonus z\u00E4hlst du **immer** dazu, egal welche Klasse du hast. Er h\u00E4ngt nur von deinem Level ab. Beispiel: Level 3 mit Strength 16 ergibt 8 \u002B 3 \u002B 2 = DC 13.\n\n**Monk:** Du darfst f\u00FCr den DC Dexterity statt Strength nehmen.\n\n**Befreien:** Action, Athletics oder Acrobatics Check gegen denselben DC. Es endet auch, wenn der Haltende Incapacitated wird oder ihr auseinandergebracht werdet.","group":"Conditions"},{"term":"Help","text":"Action, zwei M\u00F6glichkeiten:\n\n- **Bei einer Aufgabe:** Du bist im passenden Skill oder Tool ge\u00FCbt, und ein Verb\u00FCndeter hat Advantage auf seinen n\u00E4chsten Check damit.\n- **Im Kampf:** Du lenkst einen Gegner in 5 ft ab. Der n\u00E4chste Angriff eines Verb\u00FCndeten gegen ihn hat Advantage.\n\nBeides verf\u00E4llt zu Beginn deines n\u00E4chsten Zuges.","group":"Kampf"},{"term":"Heroic Inspiration","text":"Eine Belohnung, die du aufsparst: Du darfst **einen beliebigen W\u00FCrfel** direkt nach dem Wurf neu w\u00FCrfeln und musst das neue Ergebnis nehmen.\n\nDu kannst immer nur eine haben.\nWird vom Dungeon Master vergeben.","group":"Grundlagen"},{"term":"Hide","text":"Action: Stealth Check gegen **DC 15**. Du musst daf\u00FCr ausser Sicht der Gegner sein, etwa hinter guter Deckung oder in Darkness.\n\nBei Erfolg bist du **Invisible**, solange du versteckt bleibst. Dein Ergebnis ist der DC, um dich mit Perception zu finden.\n\n**Endet**, wenn du angreifst, einen Zauber mit Verbal-Komponente sprichst, lauter als ein Fl\u00FCstern bist oder gefunden wirst.","group":"Kampf"},{"term":"Hit Dice / Hit Points","text":"**Hit Points (HP)** sind deine Lebenspunkte. **Hit Dice** sind W\u00FCrfel, mit denen du dich beim Short Rest heilst: Pro W\u00FCrfel bekommst du das Ergebnis \u002B Constitution Modifier zur\u00FCck. Du hast so viele, wie du Level hast.","group":"Charakter \u0026 Rast"},{"term":"Incapacitated","text":"Du kannst **keine Action, Bonus Action oder Reaction** machen und nicht sprechen. Deine Concentration endet sofort.\n\n**Gut zu wissen:** Incapacitated allein nimmt dir die Bewegung nicht. Der Zustand steckt auch in Stunned, Paralyzed, Petrified und Unconscious.","group":"Conditions"},{"term":"Initiative","text":"Der Wurf zu Beginn des Kampfes, der die Reihenfolge bestimmt. Wer am h\u00F6chsten w\u00FCrfelt, ist zuerst dran, und die Reihenfolge bleibt den ganzen Kampf gleich.\n\nd20 \u002B dein **Initiative-Bonus**. Der steht auf D\u0026D Beyond als eigener Wert: normalerweise dein Dexterity Modifier, dazu kommen Boni aus Feats oder Klassenf\u00E4higkeiten.\n\n**Gut zu wissen:** Nimm immer den Wert bei Initiative, nicht einen Dexterity Skill oder Dexterity Save. Manche Charaktere haben zus\u00E4tzlich Advantage auf diesen Wurf.","group":"Kampf"},{"term":"Invisible","text":"Deine Angriffe haben Advantage, Angriffe gegen dich Disadvantage, und du hast Advantage auf Initiative. Effekte, die dich sehen m\u00FCssen, treffen dich nicht. Wer dich trotzdem sehen kann, f\u00FCr den gilt das nicht.\n\n**Gut zu wissen:** Unsichtbar heisst nicht unauffindbar. Man kann dich h\u00F6ren und dein Feld angreifen.","group":"Conditions"},{"term":"Light / Two-Weapon Fighting","text":"Greifst du mit einer **Light**-Waffe an, darfst du im selben Zug als Bonus Action mit einer *anderen* Light-Waffe nochmals angreifen. Zum Schaden dieses Zusatzangriffs z\u00E4hlst du den Modifier normalerweise nicht dazu.","group":"Kampf"},{"term":"Long Rest","text":"Mindestens 8 Stunden, davon 6 Stunden Schlaf. Danach hast du alle Hit Points, alle Hit Dice und in der Regel alle Spell Slots zur\u00FCck und eine Stufe Exhaustion weniger.\n\nBis zum n\u00E4chsten Long Rest m\u00FCssen 16 Stunden vergehen.","group":"Charakter \u0026 Rast"},{"term":"Movement / Speed","text":"So weit kommst du in deinem Zug. Du darfst die Bewegung aufteilen: ein St\u00FCck laufen, angreifen, weiterlaufen.","group":"Kampf"},{"term":"Opportunity Attack","text":"Verl\u00E4sst ein Gegner, den du siehst, deine Reichweite, darfst du ihn mit deiner **Reaction** einmal im Nahkampf angreifen. Umgekehrt gilt das auch f\u00FCr dich.\n\n**Nicht ausgel\u00F6st** durch Disengage, Teleportation oder wenn jemand weggestossen wird. Um einen Gegner herumlaufen und in Reichweite bleiben ist auch in Ordnung.","group":"Kampf"},{"term":"Paralyzed","text":"Du bist **Incapacitated** und dein Speed ist 0. Strength und Dexterity Saves misslingen automatisch. Angriffe gegen dich haben Advantage, und jeder Treffer aus 5 ft N\u00E4he ist ein **Critical Hit**.","group":"Conditions"},{"term":"Passive Perception","text":"Was du bemerkst, ohne aktiv zu suchen: 10 \u002B dein Bonus auf Perception. Der DM vergleicht den Wert im Stillen, du w\u00FCrfelst nicht.\n\nAktiv suchst du mit der Search Action und einem Wurf.","group":"Grundlagen"},{"term":"Poisoned","text":"Du hast Disadvantage auf Angriffe und Ability Checks. Saving Throws sind nicht betroffen.\n\n**Nicht verwechseln:** Poison Damage ist Schaden und macht dich nicht automatisch Poisoned.","group":"Conditions"},{"term":"Prepared Spells","text":"Die Zauber, die du gerade wirken kannst. Druid und Cleric k\u00F6nnen ihre Liste nach jedem Long Rest \u00E4ndern.\n\nEin vorbereiteter Zauber ist nach dem Wirken nicht weg: Du kannst ihn wiederholen, solange du Slots hast.","group":"Zauber"},{"term":"Proficiency Bonus","text":"Dein Bonus auf alles, worin du ge\u00FCbt bist (proficient): Skills, Saves, Waffen, Zauber. \u002B2 auf Level 1\u20134, \u002B3 auf Level 5\u20138, \u002B4 auf Level 9\u201312, danach weiter steigend.\n\n**Expertise** in einem Skill heisst: Der Bonus z\u00E4hlt dort doppelt.","group":"Grundlagen"},{"term":"Prone","text":"Du liegst am Boden. Du kannst nur kriechen (jeder Fuss kostet einen zus\u00E4tzlichen) oder f\u00FCr die **H\u00E4lfte deines Speed** aufstehen.\n\nDeine Angriffe haben Disadvantage. Angriffe gegen dich haben **aus 5 ft N\u00E4he Advantage**, von weiter weg Disadvantage.","group":"Conditions"},{"term":"Range (Normal / Long)","text":"Bei Fernwaffen stehen zwei Zahlen, z. B. 80/320. Bis zur ersten schiesst du normal, bis zur zweiten mit Disadvantage, weiter gar nicht.\n\nAuch mit einem Gegner in 5 ft neben dir, der dich sieht, hast du beim Fernangriff Disadvantage.","group":"Kampf"},{"term":"Reaction","text":"Eine sofortige Antwort auf einen Ausl\u00F6ser, auch wenn du nicht am Zug bist (z. B. Opportunity Attack, Shield).\n\nDu hast **eine**. Sie kommt zu Beginn deines eigenen Zuges zur\u00FCck.","group":"Kampf"},{"term":"Ready","text":"Action: Du bereitest etwas f\u00FCr sp\u00E4ter vor: \u00AB**Wenn** der Goblin durch die T\u00FCr kommt, schiesse ich.\u00BB Tritt der Ausl\u00F6ser ein, darfst du es mit deiner **Reaction** tun.\n\n**Bei Zaubern:** Der Spell Slot ist sofort weg und du musst dich bis dahin konzentrieren (**Concentration**).","group":"Kampf"},{"term":"Resistance / Vulnerability / Immunity","text":"F\u00FCr eine bestimmte Schadensart:\n\n- **Resistance:** halber Schaden (abgerundet)\n- **Vulnerability:** doppelter Schaden\n- **Immunity:** kein Schaden\n\nMehrere Resistances gegen dieselbe Art z\u00E4hlen nur einmal.","group":"Kampf"},{"term":"Restrained","text":"Du bist gefesselt oder verstrickt: Speed 0, Disadvantage auf deine Angriffe und auf Dexterity Saves. Angriffe gegen dich haben Advantage.\n\n**Unterschied zu Grappled:** Restrained ist die deutlich schlimmere Version.","group":"Conditions"},{"term":"Ritual","text":"Ein Zauber mit dem Zusatz \u00ABRitual\u00BB l\u00E4sst sich ohne Spell Slot wirken, wenn du ihn vorbereitet hast. Er dauert dann 10 Minuten l\u00E4nger, passt also nicht in einen Kampf.","group":"Zauber"},{"term":"Round / Turn","text":"Ein **Turn** ist dein eigener Zug. Eine **Round** ist um, wenn alle einmal dran waren, und dauert etwa 6 Sekunden. 1 Minute = 10 Rounds.\n\n**Wichtig bei F\u00E4higkeiten:** \u00ABOnce per turn\u00BB kann auch im Zug von jemand anderem gelten, z. B. bei einem Opportunity Attack.","group":"Kampf"},{"term":"Saving Throw","text":"Dir passiert etwas und du wehrst dich dagegen: Gift, Feuerball, Gedankenkontrolle.\n\nd20 \u002B Modifier (\u002B Proficiency Bonus, wenn du in diesem Save ge\u00FCbt bist) gegen den **DC** des Effekts.\n\n**Nicht verwechseln:** Beim Check handelst du, beim Save reagierst du. Ein Bonus auf das eine hilft beim anderen nicht.","group":"Grundlagen"},{"term":"Short Rest","text":"Mindestens 1 Stunde Pause. Du kannst **Hit Dice** ausgeben, um dich zu heilen, und manche F\u00E4higkeiten kommen zur\u00FCck.","group":"Charakter \u0026 Rast"},{"term":"Sneak Attack","text":"Zusatzschaden des Rogue, **einmal pro Turn**, mit einer Finesse- oder Fernwaffe. Es braucht eines davon:\n\n- Du hast Advantage auf den Angriff, oder\n- ein Verb\u00FCndeter, der nicht Incapacitated ist, steht in 5 ft neben dem Ziel und du hast kein Disadvantage.\n\n**Gut zu wissen:** Du musst daf\u00FCr nicht versteckt sein.","group":"Kampf"},{"term":"Spell Level","text":"Die St\u00E4rke eines Zaubers (1\u20139). **Nicht dein Charakterlevel:** Level-3-Zauber bekommt z. B. ein Druid oder Cleric erst auf Charakterlevel 5.","group":"Zauber"},{"term":"Spell Save DC / Spell Attack","text":"Zwei Arten, wie ein Zauber wirkt:\n\n- **Spell Save DC:** Das *Ziel* w\u00FCrfelt einen Saving Throw gegen deine Zahl (8 \u002B Modifier \u002B Proficiency Bonus).\n- **Spell Attack:** *Du* w\u00FCrfelst gegen die AC des Ziels.\n\nWas gilt, steht beim Zauber.","group":"Zauber"},{"term":"Spell Slot","text":"Dein Vorrat an Zauberkraft. Jeder Zauber ab Level 1 verbraucht einen Slot von mindestens seinem Level. Die meisten Klassen bekommen ihre Slots nach einem Long Rest zur\u00FCck.\n\n**Gut zu wissen:** Pro Zug kannst du nur **einen** Zauber mit Spell Slot wirken. Ein Cantrip dazu geht.","group":"Zauber"},{"term":"Stunned","text":"Du bist **Incapacitated**. Strength und Dexterity Saves misslingen automatisch, und Angriffe gegen dich haben Advantage.\n\n**Unterschied zu Paralyzed:** Treffer aus der N\u00E4he sind nicht automatisch kritisch.","group":"Conditions"},{"term":"Surprise","text":"Wer vom Kampfbeginn \u00FCberrascht wird, hat **Disadvantage auf Initiative**. Man verliert keinen Zug mehr (das war in der alten Version so).","group":"Kampf"},{"term":"Temporary Hit Points","text":"Ein Puffer, der vor deinen echten Hit Points verbraucht wird. Es ist keine Heilung und holt dich nicht von 0 HP zur\u00FCck.\n\n**Sie addieren sich nicht:** Bekommst du neue, w\u00E4hlst du, welche du beh\u00E4ltst. Nach einem Long Rest sind sie weg.","group":"Kampf"},{"term":"Unconscious","text":"Du bist **Incapacitated** und **Prone**, l\u00E4sst alles fallen und bekommst nichts mit. Speed 0, Strength und Dexterity Saves misslingen automatisch. Angriffe gegen dich haben Advantage, und jeder Treffer aus 5 ft N\u00E4he ist ein **Critical Hit**.","group":"Conditions"},{"term":"Upcasting","text":"Du wirkst einen Zauber mit einem h\u00F6heren Slot als n\u00F6tig. Er wird nur st\u00E4rker, wenn in der Beschreibung \u00ABUsing a Higher-Level Spell Slot\u00BB steht.","group":"Zauber"},{"term":"Weapon Mastery","text":"Eine Zusatzwirkung deiner Waffe, die nur bestimmte Klassen nutzen k\u00F6nnen (z. B. Fighter, Barbarian, Rogue) und nur mit den Waffen, die sie gew\u00E4hlt haben:\n\n- **Cleave:** Nach einem Treffer zweiter Angriff auf ein Ziel daneben, 1\u00D7 pro Zug\n- **Graze:** Auch ein Fehlschlag macht etwas Schaden\n- **Nick:** Der Zusatzangriff mit der zweiten leichten Waffe braucht keine Bonus Action\n- **Push:** st\u00F6sst das Ziel bis 10 ft weg\n- **Sap:** Das Ziel hat Disadvantage auf seinen n\u00E4chsten Angriff\n- **Slow:** Speed des Ziels \u221210 ft\n- **Topple:** Constitution Save oder das Ziel ist Prone\n- **Vex:** Advantage auf deinen n\u00E4chsten Angriff gegen das Ziel","group":"Kampf"}],"people":[],"quests":[],"timeline":[],"items":[]};</script>
 <script>
 // The window in another language. The page is written in English; this puts another language over it where it
 // shows: every text and every tooltip is looked up as it comes on screen (a list of texts, and rules for the ones
@@ -217,7 +254,7 @@
     'The vault has no folder named Sessions, so no note can be written.': 'Der Vault hat keinen Ordner namens Sessions, darum kann keine Notiz geschrieben werden.',
     'No vault is set (SETTINGS), so no note can be written.': 'Kein Vault gesetzt (EINSTELLUNGEN), darum kann keine Notiz geschrieben werden.',
     'A scene needs a name.': 'Eine Szene braucht einen Namen.', 'This scene has no video.': 'Diese Szene hat kein Video.', 'That video isn\'t in this PC\'s scenes folder.': 'Dieses Video ist nicht im Szenen-Ordner dieses PCs.',
-    'The session is over.': 'Die Session ist vorbei.', 'The session is running. Nothing is set to open: add links under CAMPAIGN.': 'Die Session läuft. Es ist nichts zum Öffnen gesetzt: füge unter KAMPAGNE Links hinzu.',
+    'The session is over.': 'Die Session ist vorbei.', 'The session is running. Nothing is set to open: add links under SETTINGS → Campaign.': 'Die Session läuft. Es ist nichts zum Öffnen gesetzt: füge unter EINSTELLUNGEN → Kampagne Links hinzu.',
     'Waiting for the SoundPad…': 'Warte auf das SoundPad…', 'Opening Tabletop Audio for the sound…': 'Öffne Tabletop Audio für den Sound…',
     'The SoundPad inside Tableside didn\'t come up (SETTINGS → Tabletop Audio → Show the SoundPad).': 'Das SoundPad in Tableside ist nicht gestartet (EINSTELLUNGEN → Tabletop Audio → SoundPad zeigen).',
     'Tabletop Audio didn\'t connect. Is Tableside\'s script installed in the browser (SETTINGS → Tabletop Audio)?': 'Tabletop Audio hat sich nicht verbunden. Ist das Skript von Tableside im Browser installiert (EINSTELLUNGEN → Tabletop Audio)?',
@@ -424,7 +461,7 @@
     [/^(.+): click to start it over$/, '$1: klicken, um von vorn zu beginnen'],
     [/^(.+): back to where you were$/, '$1: zurück dorthin, wo du warst'],
     // ---- calendar
-    [/^in (\d+) days$/, 'in $1 Tagen'], [/^(\d+) days ago$/, 'vor $1 Tagen'],
+    [/^(\d+) statblocks and (\d+) items in this campaign\.$/, m => n(m[1], 'Statblock', 'Statblocks') + ' und ' + n(m[2], 'Gegenstand', 'Gegenstände') + ' in dieser Kampagne.'], [/^(\d+) characters? in the party\.$/, m => n(m[1], 'Charakter', 'Charaktere') + ' in der Party.'], [/^(\d+) open$/, '$1 offen'], [/^(\d+) clues: (\d+) found, (\d+) followed, (\d+) within reach\.$/, '$1 Spuren: $2 gefunden, $3 verfolgt, $4 in Reichweite.'], [/^(\d+) (year|month|week|day)s? later$/, m => n(m[1], ...({ year: ['Jahr', 'Jahre'], month: ['Monat', 'Monate'], week: ['Woche', 'Wochen'], day: ['Tag', 'Tage'] })[m[2]]) + ' später'], [/^in (\d+) days$/, 'in $1 Tagen'], [/^(\d+) days ago$/, 'vor $1 Tagen'],
     [/^day (\d+) of the journey$/, 'Tag $1 der Reise'],
     [/^Skip a (\w+) \((\d+) days\)$/, m => (m[1] === 'tenday' ? 'Einen Tenday' : 'Eine Woche') + ' überspringen (' + m[2] + ' Tage)'],
     [/^(.+) today$/, (m, t) => t(m[1]) + ' heute'],
@@ -492,7 +529,7 @@
     '✎ a note for the players': '✎ eine Notiz für die Spieler', '✎ a note': '✎ eine Notiz', 'Change': 'Ändern',
     'Nothing else leaves this PC, and only when you press Publish: every other event, the log and your own notes stay here.': 'Sonst verlässt nichts diesen PC, und auch das nur, wenn du Veröffentlichen drückst: alle anderen Ereignisse, das Protokoll und deine eigenen Notizen bleiben hier.',
     'See what they see': 'Ansehen, was sie sehen', 'Publish': 'Veröffentlichen', 'To publish it, say under SETTINGS → PLAYERS\' PAGE where it goes.': 'Zum Veröffentlichen unter EINSTELLUNGEN → SEITE DER SPIELER angeben, wohin sie geht.',
-    'Copy the link': 'Link kopieren', 'The start page: it links every page (HTML or PDF) in the top folder of your repository, and is written anew with each Publish.': 'Die Startseite: Sie verlinkt jede Seite (HTML oder PDF) im obersten Ordner deines Repositories und wird bei jedem Veröffentlichen neu geschrieben.', 'WHAT THE PLAYERS SEE': 'WAS DIE SPIELER SEHEN', 'The players\' page': 'Die Seite der Spieler', 'PLAYERS\' PAGE': 'SEITE DER SPIELER',
+    'Copy the link': 'Link kopieren', 'WHAT THE PLAYERS SEE': 'WAS DIE SPIELER SEHEN', 'The players\' page': 'Die Seite der Spieler', 'PLAYERS\' PAGE': 'SEITE DER SPIELER',
     'The calendar as your players may see it, as a page in a GitHub repository of yours. Tableside puts the page there when you press Publish under PLAYERS; the players open it with a link and never reach this PC.': 'Der Kalender, wie deine Spieler ihn sehen dürfen, als Seite in einem deiner GitHub-Repositories. Tableside legt die Seite dort ab, wenn du unter SPIELER Veröffentlichen drückst; die Spieler öffnen sie mit einem Link und erreichen diesen PC nie.',
     'GitHub repository (owner/name)': 'GitHub-Repository (Besitzer/Name)', 'GitHub token (fine-grained, only that repository, Contents: read and write)': 'GitHub-Token (fine-grained, nur dieses Repository, Contents: read and write)',
     'The repository has to be public for a free GitHub account. After the first Publish, switch on its page once: on GitHub, in the repository under Settings → Pages, choose Deploy from a branch and the branch main. The token is kept encrypted for your Windows user and is only ever sent to GitHub.': 'Mit einem kostenlosen GitHub-Konto muss das Repository öffentlich sein. Nach dem ersten Veröffentlichen einmal seine Seite einschalten: auf GitHub im Repository unter Settings → Pages «Deploy from a branch» und den Branch main wählen. Das Token wird für deinen Windows-Benutzer verschlüsselt aufbewahrt und nur an GitHub geschickt.',
@@ -517,7 +554,7 @@
   Object.assign(texts, {
     'PLACES': 'ORTE', 'PLAYERS': 'SPIELER', 'CHANGE THE PLACE': 'ORT ÄNDERN', 'A NEW PLACE': 'EIN NEUER ORT',
     'Kind (town, tavern, ruin …)': 'Art (Stadt, Taverne, Ruine …)', 'Region': 'Region', 'It lies in (a tavern in its town: it then shows under that place)': 'Liegt in (eine Taverne in ihrer Stadt: der Ort steht dann unter diesem)', 'In no other place': 'In keinem anderen Ort', '＋ Inside': '＋ Darin', 'A new place that lies in this one': 'Ein neuer Ort, der in diesem liegt',
-    'For the players: what they may read about it': 'Für die Spieler: was sie darüber lesen dürfen', 'Only for you: never leaves this PC': 'Nur für dich: verlässt diesen PC nie',
+    'For the players: what they may read about it': 'Für die Spieler: was sie darüber lesen dürfen', 
     'Visits noted here (a click takes one back)': 'Hier notierte Besuche (ein Klick nimmt einen zurück)', 'The party wasn\'t here on this day': 'Die Party war an diesem Tag nicht hier',
     'Delete this place': 'Diesen Ort löschen', 'No places yet.': 'Noch keine Orte.', 'Add a place': 'Ort hinzufügen', 'NO REGION': 'OHNE REGION',
     'The players see a place on their page once the party has been there: its name, kind, region, the text for them and the days. A visit to a place counts for the place it lies in too. Your own notes stay here.': 'Die Spieler sehen einen Ort auf ihrer Seite, sobald die Party dort war: Name, Art, Region, den Text für sie und die Tage. Ein Besuch an einem Ort zählt auch für den Ort, in dem er liegt. Deine eigenen Notizen bleiben hier.',
@@ -527,8 +564,8 @@
     'Where': 'Wo', 'No place': 'Kein Ort', 'The place this note is about: the players see that they were there on this day': 'Der Ort, um den es in dieser Notiz geht: Die Spieler sehen, dass sie an diesem Tag dort waren',
     'The players\' page starts from the calendar, and this campaign has none yet. Set one up under CALENDAR.': 'Die Seite der Spieler geht vom Kalender aus, und diese Kampagne hat noch keinen. Richte unter KALENDER einen ein.',
     'THE PLAYERS\' PAGE': 'DIE SEITE DER SPIELER',
-    'Nothing else leaves this PC, and only when you press Publish: every other event, the log, your own notes on places, places they haven\'t been to and the factions stay here.': 'Sonst verlässt nichts diesen PC, und auch das nur, wenn du Veröffentlichen drückst: alle anderen Ereignisse, das Protokoll, deine eigenen Notizen zu Orten, Orte, an denen sie nicht waren, und die Fraktionen bleiben hier.',
-    'NEWS': 'NEUES', 'MORE': 'MEHR', 'GLOSSARY': 'GLOSSAR', 'Term': 'Begriff', 'Group (combat, conditions, the world …)': 'Gruppe (Kampf, Zustände, die Welt …)', 'What it means': 'Was er bedeutet', 'The term explained for the players, as short as it can be': 'Der Begriff für die Spieler erklärt, so kurz wie möglich', 'A cheat sheet for the players: terms of the game and of the world, each with what it means. On their page they search it and filter by group.': 'Ein Spickzettel für die Spieler: Begriffe des Spiels und der Welt, jeder mit dem, was er bedeutet. Auf ihrer Seite durchsuchen sie ihn und filtern nach Gruppe.', 'Add a term': 'Begriff hinzufügen', 'NO GROUP': 'OHNE GRUPPE', 'Everything': 'Alles', 'Search the terms': 'Begriffe durchsuchen', 'For everyone': 'Für alle', 'What is for the whole party': 'Was für die ganze Party ist', 'What was made for this character': 'Was für diesen Charakter gemacht wurde', 'Every kind': 'Jede Art', 'Search the posts': 'Beiträge durchsuchen', 'Nothing fits.': 'Nichts passt.', 'Nothing here yet.': 'Hier ist noch nichts.', 'Kind (item, feat, rule …): the players can filter by it': 'Art (Gegenstand, Talent, Regel …): die Spieler können danach filtern', 'Mark': 'Markiert', 'Heading': 'Überschrift', '• List': '• Liste', '1. List': '1. Liste', 'Quote': 'Zitat', 'Line': 'Linie', 'Table': 'Tabelle', 'Link': 'Link', 'Bold': 'Fett', 'Italic': 'Kursiv', 'Highlighted': 'Hervorgehoben', 'A heading': 'Eine Überschrift', 'A list, a line each': 'Eine Liste, pro Zeile ein Punkt', 'A numbered list': 'Eine nummerierte Liste', 'A quote, set apart': 'Ein Zitat, abgesetzt', 'A dividing line': 'Eine Trennlinie', 'A table': 'Eine Tabelle', 'A link to a web page': 'Ein Link zu einer Webseite', 'As the players see it': 'So sehen es die Spieler', 'Title': 'Titel', 'For': 'Für', 'Everyone': 'Alle', 'Text': 'Text', 'What you made or changed for this character, as the players may read it': 'Was du für diesen Charakter gemacht oder geändert hast, so wie die Spieler es lesen dürfen',
+
+    'NEWS': 'NEUES', 'Timeline': 'Zeitstrahl', 'TIMELINE': 'ZEITSTRAHL', 'CHANGE THE ENTRY': 'EINTRAG ÄNDERN', 'A NEW ENTRY': 'EIN NEUER EINTRAG', 'When': 'Wann', 'a day of the story': 'ein Tag der Geschichte', 'Before the story instead': 'Stattdessen vor der Geschichte', 'When, in your words': 'Wann, in deinen Worten', '28 years ago · long before the cities': 'vor 28 Jahren · lange vor den Städten', 'Years before the story': 'Jahre vor der Geschichte', 'from the words': 'aus den Worten', 'Puts the entry in order. Left empty, it is read from your words where they say it (28 years, 6 months)': 'Ordnet den Eintrag ein. Leer wird es aus deinen Worten gelesen, wo sie es sagen (28 Jahre, 6 Monate)', 'On today\'s day of the story': 'Am heutigen Tag der Geschichte', 'For something that happens while the story runs: the day the calendar is at': 'Für etwas, das während der Geschichte passiert: der Tag, an dem der Kalender steht', 'What happened: only for you': 'Was passiert ist: nur für dich', 'The players know of this: it shows on their page, with the text below': 'Die Spieler wissen davon: es steht auf ihrer Seite, mit dem Text darunter', 'For the players: what they know about it': 'Für die Spieler: was sie darüber wissen', 'Delete this entry': 'Diesen Eintrag löschen', 'Nothing in the timeline yet.': 'Noch nichts im Zeitstrahl.', 'What happened in the world, in the order of time: long before the story, and on its days. The players see an entry on their page once you mark it as known to them, with the text you wrote for them. Your own text stays here.': 'Was in der Welt passiert ist, der Zeit nach: lange vor der Geschichte und an ihren Tagen. Die Spieler sehen einen Eintrag auf ihrer Seite, sobald du ihn als bekannt markierst, mit dem Text, den du für sie geschrieben hast. Dein eigener Text bleibt hier.', 'Add an entry': 'Eintrag hinzufügen', '(not shown yet)': '(noch nicht gezeigt)', 'Marked for the players, but there is no text for them yet: it doesn\'t show.': 'Für die Spieler markiert, aber es gibt noch keinen Text für sie: er wird nicht gezeigt.', 'Statblocks': 'Statblocks', 'AC': 'RK', 'HP': 'TP', 'CR': 'HG', 'Opens its page at D&D Beyond: in the BEYOND tab, or in your browser while that tab is off': 'Öffnet seine Seite bei D&D Beyond: im Tab BEYOND, oder in deinem Browser, solange der Tab aus ist', 'CHANGE THE ITEM': 'GEGENSTAND ÄNDERN', 'CHANGE THE STATBLOCK': 'STATBLOCK ÄNDERN', 'A NEW ITEM': 'EIN NEUER GEGENSTAND', 'A NEW STATBLOCK': 'EIN NEUER STATBLOCK', 'What it is (wondrous item, rare …)': 'Was es ist (wundersamer Gegenstand, selten …)', 'What it is (size, kind, alignment …)': 'Was es ist (Grösse, Art, Gesinnung …)', 'Its page at D&D Beyond': 'Seine Seite bei D&D Beyond', 'Your text: only for you (Markdown, as in your vault)': 'Dein Text: nur für dich (Markdown, wie in deinem Vault)', 'Your text: the extras, how to play it (Markdown, as in your vault)': 'Dein Text: die Zusätze, wie du es spielst (Markdown, wie in deinem Vault)', 'For the players: what they read once the party has it': 'Für die Spieler: was sie lesen, sobald die Party ihn hat', 'Delete this item': 'Diesen Gegenstand löschen', 'Delete this statblock': 'Diesen Statblock löschen', 'No statblocks or items yet.': 'Noch keine Statblocks oder Gegenstände.', 'What you need of a creature at a glance, with its page at D&D Beyond one click away; a person can carry one. An item shows on the players\' page once you mark that the party has it, with the text for them. Your own text stays here.': 'Was du von einer Kreatur auf einen Blick brauchst, mit ihrer Seite bei D&D Beyond einen Klick entfernt; eine Person kann einen tragen. Ein Gegenstand steht auf der Seite der Spieler, sobald du markierst, dass die Party ihn hat, mit dem Text für sie. Dein eigener Text bleibt hier.', 'Search them': 'Durchsuchen', 'Add a statblock': 'Statblock hinzufügen', 'Add an item': 'Gegenstand hinzufügen', 'The players see this item on their page. Click to take it back.': 'Die Spieler sehen diesen Gegenstand auf ihrer Seite. Klicken, um ihn zurückzunehmen.', 'Only you see this item. Click when the party gets it: it then shows on their page.': 'Nur du siehst diesen Gegenstand. Klicke, wenn die Party ihn bekommt: dann steht er auf ihrer Seite.', '◉ The party has it': '◉ Die Party hat ihn', '○ Not theirs yet': '○ Noch nicht ihrer', 'STATBLOCKS': 'STATBLOCKS', 'ITEMS': 'GEGENSTÄNDE', 'Species': 'Spezies', 'Class': 'Klasse', 'Who plays them': 'Wer sie spielt', 'No characters yet.': 'Noch keine Charaktere.', 'The party\'s characters are added under FACTIONS. Each then has a card here.': 'Die Charaktere der Party fügst du unter FRAKTIONEN hinzu. Jeder hat dann hier eine Karte.', 'Who they are, your notes and each one\'s own open ends: what they are after, what is after them. All of it is only for you: nothing here goes to the players\' page. Characters are added under FACTIONS.': 'Wer sie sind, deine Notizen und die offenen Fäden jedes Einzelnen: was sie suchen, was sie sucht. Alles nur für dich: nichts davon geht auf die Seite der Spieler. Charaktere fügst du unter FRAKTIONEN hinzu.', 'played by': 'gespielt von', 'OPEN ENDS': 'OFFENE FÄDEN', 'Settled. Click to open it again.': 'Erledigt. Klicken, um ihn wieder zu öffnen.', 'Still open. Click when it is settled.': 'Noch offen. Klicke, wenn er erledigt ist.', 'Take this one out': 'Diesen entfernen', 'An open end: what they are after, what is after them': 'Ein offener Faden: was sie suchen, was sie sucht', 'Statblock': 'Statblock', 'None': 'Keiner', 'Shows or hides their statblock': 'Zeigt oder verbirgt ihren Statblock', 'That is no page at D&D Beyond: the link must start with https://www.dndbeyond.com/': 'Das ist keine Seite bei D&D Beyond: der Link muss mit https://www.dndbeyond.com/ beginnen', 'Alive': 'Lebend', 'Wounded': 'Verwundet', 'Captured': 'Gefangen', 'Missing': 'Verschollen', 'Dead': 'Tot', 'How they are: only for you': 'Wie es ihnen geht: nur für dich', 'Quests and clocks': 'Aufträge und Uhren', 'Trails': 'Spuren', 'Not found': 'Nicht gefunden', 'Found': 'Gefunden', 'Followed': 'Verfolgt', 'Lost': 'Verloren', 'Within reach': 'In Reichweite', 'active': 'aktiv', 'passive': 'passiv', 'conditional': 'bedingt', 'CHANGE THE CLUE': 'SPUR ÄNDERN', 'A NEW CLUE': 'EINE NEUE SPUR', 'What it is': 'Was es ist', 'The coded letter · Mira\'s hideout': 'Der codierte Brief · Miras Versteck', 'Group (an act, a strand)': 'Gruppe (ein Akt, ein Strang)', 'What moves it': 'Was sie antreibt', 'Not said': 'Nicht gesagt', 'Active: someone comes to the party': 'Aktiv: jemand tritt an die Party heran', 'Passive: they must follow it themselves': 'Passiv: sie müssen sie selbst verfolgen', 'Conditional: it needs a trigger': 'Bedingt: sie braucht einen Auslöser', 'Led to by the clue you picked:': 'Dahin führt die gewählte Spur:', 'Note: only for you (Markdown, as in your vault)': 'Notiz: nur für dich (Markdown, wie in deinem Vault)', 'Delete this clue': 'Diese Spur löschen', 'No clues yet.': 'Noch keine Spuren.', 'What the party can find and where each thing leads. Click a clue to set where they stand with it; drag it to where you want it. A clue glows once something that leads to it was found: that is where the story can go on. Only for you.': 'Was die Party finden kann und wohin jedes Ding führt. Klicke eine Spur, um zu setzen, wo sie damit steht; zieh sie dorthin, wo du sie willst. Eine Spur leuchtet, sobald etwas gefunden wurde, das zu ihr führt: dort kann die Geschichte weitergehen. Nur für dich.', 'Nothing is within reach: the party is stuck until you open a way.': 'Nichts ist in Reichweite: die Party steckt fest, bis du einen Weg öffnest.', 'Add a clue': 'Spur hinzufügen', 'Smaller': 'Kleiner', 'Bigger': 'Grösser', 'Tidy up': 'Aufräumen', 'Puts every clue back into rows, each below what leads to it': 'Stellt jede Spur zurück in Reihen, jede unter das, was zu ihr führt', 'Click a clue to see it here.': 'Klicke eine Spur, um sie hier zu sehen.', 'Leads to…': 'Führt zu…', 'Then click the clue this one leads to. A click on one it already leads to takes the link away.': 'Klicke danach die Spur, zu der diese führt. Ein Klick auf eine, zu der sie schon führt, nimmt die Verbindung weg.', 'Now click the clue this one leads to (or one it already leads to, to take the link away).': 'Klicke jetzt die Spur, zu der diese führt (oder eine, zu der sie schon führt, um die Verbindung wegzunehmen).', 'Led to by:': 'Dahin führt:', 'Leads to:': 'Führt zu:', 'By place': 'Nach Ort', 'Groups them by where they are found: the whole list, or inside each act': 'Gruppiert sie danach, wo man sie findet: die ganze Liste oder innerhalb jedes Akts', 'NOWHERE IN PARTICULAR': 'NIRGENDS IM BESONDEREN', 'THE STORY BEGINS': 'DIE GESCHICHTE BEGINNT', 'TODAY': 'HEUTE', 'TODAY ·': 'HEUTE ·', 'Copy': 'Kopieren', 'PICTURE PROMPTS': 'BILD-PROMPTS', 'What the picture shows': 'Was das Bild zeigt', 'Left on the die, this is drawn anew each time; pick one to keep it': 'Auf dem Würfel wird es jedes Mal neu gezogen; wähle eines, um es festzuhalten', '⚄ Prompt': '⚄ Prompt', 'A prompt for your picture generator, with the style in it: paste it as it is. What stands on the die changes with every click. The motifs and lists are under': 'Ein Prompt für deinen Bildgenerator, mit dem Stil darin: füge ihn ein, wie er ist. Was auf dem Würfel steht, wechselt mit jedem Klick. Die Motive und Listen stehen unter', ', group': ', Gruppe', 'Copies the whole prompt': 'Kopiert den ganzen Prompt', 'THE LOOK OF THEIR PAGE': 'DAS AUSSEHEN IHRER SEITE', 'Tiamat': 'Tiamat', 'The true cult': 'Der wahre Kult', 'While they don\'t know what is going on': 'Solange sie nicht wissen, was vor sich geht', 'Black and crimson with Tiamat\'s five colours: while they take the cult for hers': 'Schwarz und Karmesin mit Tiamats fünf Farben: solange sie den Kult für ihren halten', 'Bone, blood and puppet strings: once they know who is behind it': 'Knochen, Blut und Marionettenfäden: sobald sie wissen, wer dahintersteckt', 'The look changes with the next Publish. Each of the other two can carry an emblem from your vault.': 'Das Aussehen ändert sich mit dem nächsten Veröffentlichen. Jedes der beiden anderen kann ein Emblem aus deinem Vault tragen.', 'Take the emblem off': 'Emblem entfernen', 'Its emblem:': 'Sein Emblem:', 'Set': 'Setzen', 'Choose your vault under SETTINGS to give this look an emblem.': 'Wähle unter EINSTELLUNGEN deinen Vault, um diesem Aussehen ein Emblem zu geben.', 'The name the players know (empty: the name)': 'Der Name, den die Spieler kennen (leer: der Name)', 'The masked woman': 'Die Maskierte', 'The name the players know them by: the one on their page': 'Der Name, unter dem die Spieler sie kennen: der auf ihrer Seite', 'Show on the scene screen': 'Auf dem Szenen-Bildschirm zeigen', 'Shows this picture to the players on the scene screen; the scene behind it goes dark': 'Zeigt dieses Bild den Spielern auf dem Szenen-Bildschirm; die Szene dahinter wird dunkel', 'Take the picture off the screen': 'Bild vom Bildschirm nehmen', 'Picture off the screen': 'Bild vom Bildschirm', 'A picture is on the scene screen': 'Auf dem Szenen-Bildschirm ist ein Bild', 'That picture can\'t be shown on the scene screen (too big, or gone).': 'Dieses Bild kann nicht auf dem Szenen-Bildschirm gezeigt werden (zu gross oder weg).', 'The picture is on the scene screen. "Picture off the screen" under SCENES takes it away.': 'Das Bild ist auf dem Szenen-Bildschirm. «Bild vom Bildschirm» unter SZENEN nimmt es weg.', '◉ Face for the players': '◉ Gesicht für die Spieler', '○ Face only for you': '○ Gesicht nur für dich', 'The players see this face on their page once they have met them. Click to keep it to yourself.': 'Die Spieler sehen dieses Gesicht auf ihrer Seite, sobald sie die Person getroffen haben. Klicken, um es für dich zu behalten.', 'Only you see this face. Click to show it on the players\' page once they have met them.': 'Nur du siehst dieses Gesicht. Klicken, um es auf der Seite der Spieler zu zeigen, sobald sie die Person getroffen haben.', 'Tap to see it big': 'Antippen, um es gross zu sehen', 'Click to see it big': 'Klicken, um es gross zu sehen', 'A–Z': 'A–Z', 'By act': 'Nach Akt', 'Grouped by the acts they appear in': 'Gruppiert nach den Akten, in denen sie vorkommen', 'One list, by name': 'Eine Liste, nach Namen', 'Acts they appear in (to group the list by)': 'Akte, in denen sie vorkommen (um die Liste zu gruppieren)', 'TABS': 'TABS', 'Drag a tab in the bar to where you want it. The order is kept in this window.': 'Zieh einen Tab in der Leiste dorthin, wo du ihn willst. Die Reihenfolge bleibt in diesem Fenster.', 'Back to the usual order': 'Zurück zur üblichen Reihenfolge', 'Maps and pictures from your vault: only for you': 'Karten und Bilder aus deinem Vault: nur für dich', 'A picture\'s name, or part of it': 'Der Name eines Bildes, oder ein Teil davon', 'Choose your vault under SETTINGS to add pictures from it.': 'Wähle unter EINSTELLUNGEN deinen Vault, um Bilder daraus hinzuzufügen.', 'None yet.': 'Noch keine.', 'More than one picture fits that: pick one from the list.': 'Darauf passt mehr als ein Bild: wähle eines aus der Liste.', 'No picture of that name in your vault.': 'Kein Bild dieses Namens in deinem Vault.', 'Maps and pictures': 'Karten und Bilder', 'Shows or hides the maps and pictures': 'Zeigt oder verbirgt die Karten und Bilder', 'Click to make it big, or small again': 'Klicken, um es gross oder wieder klein zu machen', 'No picture named': 'Kein Bild namens', 'in your vault.': 'in deinem Vault.', 'Forgotten Realms Wiki ↗': 'Forgotten Realms Wiki ↗', 'Opens this god\'s page in the Forgotten Realms Wiki, in your browser': 'Öffnet die Seite dieses Gottes im Forgotten Realms Wiki, in deinem Browser', 'Campaign': 'Kampagne', 'Look': 'Aussehen', 'At the table': 'Am Tisch', 'Players\' page': 'Seite der Spieler', 'Files & sync': 'Dateien & Sync', 'Program': 'Programm', 'Click to fold this away, or to bring it back': 'Klicken zum Einklappen oder Wiederzeigen', 'No campaign yet.': 'Noch keine Kampagne.', '▸ Show all': '▸ Alles zeigen', '▾ Less': '▾ Weniger', 'Shows all of the text, or only its beginning': 'Zeigt den ganzen Text oder nur seinen Anfang', 'Your note: only for you, always shown': 'Deine Notiz: nur für dich, immer sichtbar', 'Details, such as a whole vault note: only for you, folded away in the list': 'Details, etwa eine ganze Vault-Notiz: nur für dich, in der Liste eingeklappt', '▸ Details': '▸ Details', '▾ Details': '▾ Details', 'Shows or hides the details': 'Zeigt oder verbirgt die Details', 'PLOT': 'PLOT', 'WORLD': 'WELT', 'Places': 'Orte', 'People': 'Personen', 'CHANGE THE PERSON': 'PERSON ÄNDERN', 'A NEW PERSON': 'EINE NEUE PERSON', 'What they are (innkeeper, captain …)': 'Was sie ist (Wirt, Hauptmann …)', 'Where they are found': 'Wo man sie findet', 'Nowhere in particular': 'Nirgends im Besonderen', 'Faction (only for you)': 'Fraktion (nur für dich)', 'For the players: what they may read about them': 'Für die Spieler: was sie über sie lesen dürfen', 'Meetings noted (a click takes one back)': 'Notierte Treffen (ein Klick nimmt eines zurück)', 'The party didn\'t meet them on this day': 'Die Party hat sie an diesem Tag nicht getroffen', 'Delete this person': 'Diese Person löschen', 'No people yet.': 'Noch keine Personen.', 'The players see someone on their page once the party has met them: the name, what they are, the text for them and the days. Your own notes and the faction stay here.': 'Die Spieler sehen jemanden auf ihrer Seite, sobald die Party ihn getroffen hat: Name, was er ist, den Text für sie und die Tage. Deine eigenen Notizen und die Fraktion bleiben hier.', 'Search the people': 'Personen durchsuchen', 'Add a person': 'Person hinzufügen', '◉ The players see them': '◉ Die Spieler sehen sie', '○ Not met yet: the players don\'t see them': '○ Noch nicht getroffen: Die Spieler sehen sie nicht', 'Takes back the meeting noted for today': 'Nimmt das für heute notierte Treffen zurück', 'Notes that the party meets them on the day the story is at': 'Notiert, dass die Party sie am heutigen Tag der Geschichte trifft', 'Not met today': 'Heute nicht getroffen', 'Met today': 'Heute getroffen', 'Met:': 'Getroffen:', 'CHANGE THE QUEST': 'AUFTRAG ÄNDERN', 'A NEW QUEST': 'EIN NEUER AUFTRAG', 'Who gave it': 'Wer ihn gab', 'Reward': 'Belohnung', 'Status': 'Status', 'Still open': 'Offen', 'Done': 'Erledigt', 'Failed': 'Gescheitert', 'The players know of this quest: it shows on their page': 'Die Spieler kennen diesen Auftrag: er steht auf ihrer Seite', 'Delete this quest': 'Diesen Auftrag löschen', 'CHANGE THE CLOCK': 'UHR ÄNDERN', 'A NEW CLOCK': 'EINE NEUE UHR', 'What it counts towards': 'Worauf sie zuläuft', 'Segments': 'Segmente', 'Note (what happens when it is full, what moves it)': 'Notiz (was passiert, wenn sie voll ist; was sie bewegt)', 'Delete this clock': 'Diese Uhr löschen', 'QUESTS': 'AUFTRÄGE', 'What the party was asked to do or set out to do. The players see a quest on their page once you mark it as known to them; your own notes stay here.': 'Was die Party tun soll oder sich vorgenommen hat. Die Spieler sehen einen Auftrag auf ihrer Seite, sobald du ihn als bekannt markierst; deine eigenen Notizen bleiben hier.', 'Add a quest': 'Auftrag hinzufügen', 'OPEN': 'OFFEN', 'DONE': 'ERLEDIGT', 'FAILED': 'GESCHEITERT', 'from': 'von', 'Reward:': 'Belohnung:', 'since': 'seit', 'done': 'erledigt', 'failed': 'gescheitert', 'Open again': 'Wieder öffnen', 'CLOCKS': 'UHREN', 'A clock fills up as something comes closer: a ritual, a patrol, an escape. Click a segment to fill up to it, or use − and +. Only you see them; what moved goes into the session\'s note.': 'Eine Uhr füllt sich, während etwas näher rückt: ein Ritual, eine Patrouille, eine Flucht. Klicke ein Segment, um bis dorthin zu füllen, oder nimm − und +. Nur du siehst sie; was sich bewegt hat, kommt in die Notiz der Session.', 'Add a clock': 'Uhr hinzufügen', 'One segment less': 'Ein Segment weniger', 'One segment more': 'Ein Segment mehr', 'SESSION LOG': 'SESSION-PROTOKOLL', 'A line about what just happened, with the day of the story. While a session runs, the field is under the tabs in every tab, and ending the session puts its lines into the note.': 'Eine Zeile zu dem, was gerade passiert ist, mit dem Tag der Geschichte. Während eine Session läuft, steht das Feld in jedem Tab unter den Tabs, und das Beenden der Session schreibt ihre Zeilen in die Notiz.', 'What just happened?': 'Was ist gerade passiert?', 'this session': 'diese Session', 'Take this line out': 'Diese Zeile entfernen', 'What just happened? Enter puts it into the session\'s note': 'Was ist gerade passiert? Enter schreibt es in die Notiz der Session', 'The lines of this session, under PLOT': 'Die Zeilen dieser Session, unter PLOT', 'PEOPLE': 'PERSONEN', 'You met them:': 'Ihr habt sie getroffen:', 'Nothing else leaves this PC, and only when you press Publish: every other event, the log, your own notes, places they haven\'t been to, people they haven\'t met, quests they don\'t know of, the clocks and the factions stay here.': 'Sonst verlässt nichts diesen PC, und auch das nur, wenn du Veröffentlichen drückst: alle anderen Ereignisse, das Protokoll, deine eigenen Notizen, Orte, an denen sie nicht waren, Personen, die sie nicht getroffen haben, Aufträge, die sie nicht kennen, die Uhren und die Fraktionen bleiben hier.', '◉ The players have what is here.': '◉ Die Spieler haben, was hier steht.', '● Changed since then: publish again for the players to see it.': '● Seither geändert: veröffentliche erneut, damit die Spieler es sehen.', 'Search the places': 'Orte durchsuchen', 'Note': 'Notiz', 'The note of the same name in your vault': 'Die gleichnamige Notiz in deinem Vault', 'Only for you: never leaves this PC (Markdown, as in your vault)': 'Nur für dich: verlässt diesen PC nie (Markdown, wie in deinem Vault)', 'MORE': 'MEHR', 'GLOSSARY': 'GLOSSAR', 'Term': 'Begriff', 'Group (combat, conditions, the world …)': 'Gruppe (Kampf, Zustände, die Welt …)', 'What it means': 'Was er bedeutet', 'The term explained for the players, as short as it can be': 'Der Begriff für die Spieler erklärt, so kurz wie möglich', 'A cheat sheet for the players: terms of the game and of the world, each with what it means. On their page they search it and filter by group.': 'Ein Spickzettel für die Spieler: Begriffe des Spiels und der Welt, jeder mit dem, was er bedeutet. Auf ihrer Seite durchsuchen sie ihn und filtern nach Gruppe.', 'Add a term': 'Begriff hinzufügen', 'NO GROUP': 'OHNE GRUPPE', 'Everything': 'Alles', 'Search the terms': 'Begriffe durchsuchen', 'For everyone': 'Für alle', 'What is for the whole party': 'Was für die ganze Party ist', 'What was made for this character': 'Was für diesen Charakter gemacht wurde', 'Every kind': 'Jede Art', 'Search the posts': 'Beiträge durchsuchen', 'Nothing fits.': 'Nichts passt.', 'Nothing here yet.': 'Hier ist noch nichts.', 'Kind (item, feat, rule …): the players can filter by it': 'Art (Gegenstand, Talent, Regel …): die Spieler können danach filtern', 'Mark': 'Markiert', 'Heading': 'Überschrift', '• List': '• Liste', '1. List': '1. Liste', 'Quote': 'Zitat', 'Line': 'Linie', 'Table': 'Tabelle', 'Link': 'Link', 'Bold': 'Fett', 'Italic': 'Kursiv', 'Highlighted': 'Hervorgehoben', 'A heading': 'Eine Überschrift', 'A list, a line each': 'Eine Liste, pro Zeile ein Punkt', 'A numbered list': 'Eine nummerierte Liste', 'A quote, set apart': 'Ein Zitat, abgesetzt', 'A dividing line': 'Eine Trennlinie', 'A table': 'Eine Tabelle', 'A link to a web page': 'Ein Link zu einer Webseite', 'As the players see it': 'So sehen es die Spieler', 'Title': 'Titel', 'For': 'Für', 'Everyone': 'Alle', 'Text': 'Text', 'What you made or changed for this character, as the players may read it': 'Was du für diesen Charakter gemacht oder geändert hast, so wie die Spieler es lesen dürfen',
     'Posts for the players about what you made for their characters: a homebrew item, a feat, a change to a background. Newest first on their page, and they can pick their character.': 'Beiträge für die Spieler über das, was du für ihre Charaktere gemacht hast: ein Homebrew-Gegenstand, ein Talent, eine Änderung am Hintergrund. Auf ihrer Seite die neusten zuerst, und sie können ihren Charakter wählen.', 'Posts for the players about what you made for their characters: a homebrew item, a feat, a change to a background. Newest first on their page, and they can pick their character. The characters to pick from are the ones under FACTIONS → THE PARTY.': 'Beiträge für die Spieler über das, was du für ihre Charaktere gemacht hast: ein Homebrew-Gegenstand, ein Talent, eine Änderung am Hintergrund. Auf ihrer Seite die neusten zuerst, und sie können ihren Charakter wählen. Die Charaktere zur Auswahl sind die unter FRAKTIONEN → DIE PARTY.',
     'Write a post': 'Beitrag schreiben', 'for': 'für', 'for everyone': 'für alle', 'THE JOURNEY': 'DIE REISE', 'Show in the calendar': 'Im Kalender zeigen',
     'No notes yet. Pick a day under CALENDAR and write what the party did: that is what the players read as their journey.': 'Noch keine Notizen. Wähle unter KALENDER einen Tag und schreib, was die Party getan hat: Das lesen die Spieler als ihre Reise.',
@@ -540,7 +577,12 @@
   });
   rules.push(
     [/^(\d+) places? in this campaign\.$/, m => (m[1] === '1' ? '1 Ort' : m[1] + ' Orte') + ' in dieser Kampagne.'],
-    [/^It has (\d+) events? of the calendar, (\d+) notes? of the journey, (\d+) places? and (\d+) posts?\.$/, m => 'Sie hat ' + (m[1] === '1' ? '1 Ereignis' : m[1] + ' Ereignisse') + ' aus dem Kalender, ' + (m[2] === '1' ? '1 Notiz' : m[2] + ' Notizen') + ' zur Reise, ' + (m[3] === '1' ? '1 Ort' : m[3] + ' Orte') + ' und ' + (m[4] === '1' ? '1 Beitrag' : m[4] + ' Beiträge') + '.'],
+    [/^It has (\d+) events? of the calendar, (\d+) notes? of the journey, (\d+) places?, (\d+) (?:person|people), (\d+) quests?, (\d+) entr(?:y|ies) of the timeline, (\d+) items?, (\d+) posts? and (\d+) terms?\.$/, m => 'Sie hat ' + (m[1] === '1' ? '1 Ereignis' : m[1] + ' Ereignisse') + ' aus dem Kalender, ' + (m[2] === '1' ? '1 Notiz' : m[2] + ' Notizen') + ' zur Reise, ' + (m[3] === '1' ? '1 Ort' : m[3] + ' Orte') + ', ' + (m[4] === '1' ? '1 Person' : m[4] + ' Personen') + ', ' + (m[5] === '1' ? '1 Auftrag' : m[5] + ' Aufträge') + ', ' + (m[6] === '1' ? '1 Eintrag' : m[6] + ' Einträge') + ' im Zeitstrahl, ' + (m[7] === '1' ? '1 Gegenstand' : m[7] + ' Gegenstände') + ', ' + (m[8] === '1' ? '1 Beitrag' : m[8] + ' Beiträge') + ' und ' + (m[9] === '1' ? '1 Begriff' : m[9] + ' Begriffe') + '.'],
+    [/^(\d+) entr(?:y|ies) in the timeline\.$/, m => (m[1] === '1' ? '1 Eintrag' : m[1] + ' Einträge') + ' im Zeitstrahl.'],
+    [/^(\d+) (?:person|people) in this campaign\.$/, m => (m[1] === '1' ? '1 Person' : m[1] + ' Personen') + ' in dieser Kampagne.'],
+    [/^Show all (\d+)$/, 'Alle $1 zeigen'],
+    [/^The scene screen didn't open \((\d+)\)\.$/, 'Der Szenen-Bildschirm ging nicht auf ($1).'],
+    [/^(\d+) lines?$/, m => m[1] === '1' ? '1 Zeile' : m[1] + ' Zeilen'],
   );
 
   const pack = { texts, rules };
@@ -831,24 +873,28 @@ TablesideLang.set('de'); TablesideLang.watch(document);
 </script>
 <script>
 // The places of a campaign, for the PLACES tab: kept in the campaign in campaigns.json ("places"). A place is
-// { id, name, kind, region, in, about, secret, visits }: about is what the players may read, secret is the DM's
-// own notes and never leaves the PC, visits are the days of the story the party was there, in is the id of the
+// { id, name, kind, region, in, about, note, secret, pictures, visits }: about is what the players may read; note is the
+// DM's own short note and secret the details (Markdown, with room for a whole vault note, folded away in the
+// list): neither ever leaves the PC, nor do its pictures (maps and pictures from the vault, by their ids), visits are the days of the story the party was there, in is the id of the
 // place it lies in (a tavern in a town). A visit to a place is one to the places around it too.
 // What the players get of it is decided here (forPlayers). places.test.cjs checks this.
 (function (root) {
   'use strict';
 
-  const MAX = { places: 400, name: 80, kind: 40, region: 60, text: 3000, visits: 400 };
+  const MAX = { places: 400, name: 80, kind: 40, region: 60, text: 3000, secret: 12000, visits: 400, pictures: 12 };
   const line = (v, max) => ('' + (v == null ? '' : v)).replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max);
-  const words = v => ('' + (v == null ? '' : v)).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, MAX.text);
+  const words = (v, max) => ('' + (v == null ? '' : v)).replace(/\r\n?/g, '\n').replace(/\t/g, '    ').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
   const days = v => [...new Set((Array.isArray(v) ? v : []).filter(d => typeof d === 'number' && isFinite(d)).map(Math.trunc))].sort((a, b) => a - b).slice(-MAX.visits);
   const by = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare;
   const newId = () => 'place-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
 
+  /** The maps and pictures of the vault kept with it: their ids, each once, not more than fit. */
+  const pics = v => [...new Set((Array.isArray(v) ? v : []).map(x => line(x, 300)).filter(Boolean))].slice(0, MAX.pictures);
+
   /** One place as it is kept; null without a name. */
   function clean(p) {
     if (!p || typeof p !== 'object' || !line(p.name, MAX.name)) return null;
-    return { id: line(p.id, 80) || newId(), name: line(p.name, MAX.name), kind: line(p.kind, MAX.kind), region: line(p.region, MAX.region), in: line(p.in, 80), about: words(p.about), secret: words(p.secret), visits: days(p.visits) };
+    return { id: line(p.id, 80) || newId(), name: line(p.name, MAX.name), kind: line(p.kind, MAX.kind), region: line(p.region, MAX.region), in: line(p.in, 80), about: words(p.about).slice(0, MAX.text), note: words(p.note).slice(0, MAX.text), secret: words(p.secret).slice(0, MAX.secret), pictures: pics(p.pictures), visits: days(p.visits) };
   }
 
   /** The places of a campaign, by region and name (places without a region first). */
@@ -912,6 +958,22 @@ TablesideLang.set('de'); TablesideLang.watch(document);
     return out;
   }
 
+  /**
+   * The places shown for what is typed into the search ([rows] is tree's): those with every word of [q] in their
+   * name, kind, region or texts, and the places around them, so a hit keeps its town above it.
+   */
+  function found(rows, q) {
+    const ws = ('' + (q || '')).toLowerCase().split(/\s+/).filter(Boolean);
+    if (!ws.length) return rows;
+    const keep = new Set();
+    for (const r of rows) {
+      const p = r.place, text = [p.name, p.kind, p.region, p.about, p.note, p.secret].join('\n').toLowerCase();
+      if (!ws.every(w => text.includes(w))) continue;
+      for (let at = p, n = 0; at && n < 30; at = (rows.find(x => x.place.id === at.in) || {}).place, n++) keep.add(at.id);
+    }
+    return rows.filter(r => keep.has(r.place.id));
+  }
+
   /** The regions in use, for suggesting them in the form. */
   const regions = places => [...new Set(places.map(p => p.region).filter(Boolean))].sort(by);
 
@@ -931,12 +993,13 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   /** The places as they go into the campaign: without what is empty. */
   const toCampaign = places => places.map(p => {
     const out = { id: p.id, name: p.name };
-    for (const k of ['kind', 'region', 'in', 'about', 'secret']) if (p[k]) out[k] = p[k];
+    for (const k of ['kind', 'region', 'in', 'about', 'note', 'secret']) if (p[k]) out[k] = p[k];
+    if (p.pictures.length) out.pictures = p.pictures;
     if (p.visits.length) out.visits = p.visits;
     return out;
   });
 
-  const api = { MAX, clean, list, inside, tree, put, without, visited, visitsOf, stretches, regions, forPlayers, toCampaign };
+  const api = { MAX, clean, list, inside, tree, found, put, without, visited, visitsOf, stretches, regions, forPlayers, toCampaign };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.TablesidePlaces = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -1115,6 +1178,476 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   const api = { MAX, clean, list, put, without, groups, toCampaign, forPlayers, fromPlayers, chosen };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.TablesideGlossary = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// The people of a campaign (NPCs), for the WORLD tab: kept in the campaign in campaigns.json ("people"). A person
+// is { id, name, known, role, state, place, faction, stat, acts, about, note, secret, pictures, portrait, met }: known is
+// the name the players know them by ("the masked woman") while they don't know the real one; state is how they are (one of STATES: '' is alive and well, or wounded, captured, missing, dead: only his, the players learn of a death at the table); role is what they are (innkeeper, captain of the
+// Fist), place the id of the place they are found at (see places.js), faction a word of his own, stat the id of their statblock (see stats.js), acts the acts of the campaign they appear in (to group the list by), about what the
+// players may read, note the DM's own short note and secret the details (Markdown like a vault note, folded
+// away in the list), neither of which ever leaves the PC. pictures are a portrait or a map from the vault, by their ids: only his,
+// except the first one when portrait says the players may see their face (it then goes into their page, small). met are the
+// days of the story the party met them. What the players get of it is decided here (forPlayers): only who they
+// have met. people.test.cjs checks this.
+(function (root) {
+  'use strict';
+
+  const MAX = { people: 600, name: 80, role: 80, faction: 60, text: 3000, secret: 12000, met: 400, pictures: 12, acts: 20, act: 60, face: 160000 };
+  const line = (v, max) => ('' + (v == null ? '' : v)).replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max);
+  const words = v => ('' + (v == null ? '' : v)).replace(/\r\n?/g, '\n').replace(/\t/g, '    ').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  const days = v => [...new Set((Array.isArray(v) ? v : []).filter(d => typeof d === 'number' && isFinite(d)).map(Math.trunc))].sort((a, b) => a - b).slice(-MAX.met);
+  const by = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare;
+  const STATES = ['', 'wounded', 'captured', 'missing', 'dead'];
+  const newId = () => 'person-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+
+  /** The maps and pictures of the vault kept with it: their ids, each once, not more than fit. */
+  const pics = v => [...new Set((Array.isArray(v) ? v : []).map(x => line(x, 300)).filter(Boolean))].slice(0, MAX.pictures);
+
+  const acts = v => [...new Set((Array.isArray(v) ? v : []).map(x => line(x, MAX.act)).filter(Boolean))].slice(0, MAX.acts);
+
+  /** One person as they are kept; null without a name. */
+  function clean(p) {
+    if (!p || typeof p !== 'object' || !line(p.name, MAX.name)) return null;
+    return { id: line(p.id, 80) || newId(), name: line(p.name, MAX.name), known: line(p.known, MAX.name), role: line(p.role, MAX.role), state: STATES.includes(p.state) ? p.state : '', place: line(p.place, 80), faction: line(p.faction, MAX.faction), stat: line(p.stat, 80), acts: acts(p.acts),
+      about: words(p.about).slice(0, MAX.text), note: words(p.note).slice(0, MAX.text), secret: words(p.secret).slice(0, MAX.secret), pictures: pics(p.pictures), portrait: !!p.portrait, met: days(p.met) };
+  }
+
+  /** The people of a campaign, by name. */
+  function list(campaign) {
+    const seen = new Set();
+    return (campaign && Array.isArray(campaign.people) ? campaign.people : []).slice(0, MAX.people).map(clean)
+      .filter(p => p && !seen.has(p.id) && seen.add(p.id)).sort((a, b) => by(a.name, b.name));
+  }
+
+  /** The people with one put in (in place of the one with their id) or added, and with one taken out. */
+  function put(people, person) {
+    const p = clean(person);
+    if (!p) return people;
+    return (people.some(x => x.id === p.id) ? people.map(x => (x.id === p.id ? p : x)) : people.concat([p])).sort((a, b) => by(a.name, b.name)).slice(0, MAX.people);
+  }
+  const without = (people, id) => people.filter(p => p.id !== id);
+
+  /** The people with a meeting with one of them on [day] added, or taken back when [on] is false. */
+  const metOn = (people, id, day, on) => people.map(p => (p.id !== id ? p : Object.assign({}, p, { met: days(on === false ? p.met.filter(d => d !== Math.trunc(day)) : p.met.concat([day])) })));
+
+  /** The people with every word of [q] in their name, role, faction or texts, or at a place named so ([places]: places.js's list). */
+  function found(people, q, places) {
+    const ws = ('' + (q || '')).toLowerCase().split(/\s+/).filter(Boolean);
+    if (!ws.length) return people;
+    const at = new Map((places || []).map(p => [p.id, p.name]));
+    return people.filter(p => { const text = [p.name, p.known, p.role, p.faction, at.get(p.place) || '', p.acts.join('\n'), p.about, p.note, p.secret].join('\n').toLowerCase(); return ws.every(w => text.includes(w)); });
+  }
+
+  /**
+   * The people by act, to find quickly who a part of the story needs: [{ act, people }], the acts in the
+   * campaign's order ([order]: its acts' names), then acts only people name, and last those in no act (act '').
+   * Someone in two acts is in both. An act nobody is in is left out.
+   */
+  function byAct(people, order) {
+    const known = (order || []).filter(Boolean), named = [...new Set(people.flatMap(p => p.acts))];
+    const all = known.filter(a => named.includes(a)).concat(named.filter(a => !known.includes(a)).sort(by));
+    const out = all.map(act => ({ act, people: people.filter(p => p.acts.includes(act)) }));
+    const none = people.filter(p => !p.acts.length);
+    return none.length ? out.concat([{ act: '', people: none }]) : out;
+  }
+
+  /**
+   * The people by where they are found: [{ place, name, people }] in the order of [order] (the places as they are
+   * shown: [{ id, name }]), a place nobody is at left out, and last those found nowhere in particular or at a
+   * place that is gone (place ''). Used alone or inside an act.
+   */
+  function byPlace(people, order) {
+    const ids = new Set((order || []).map(p => p.id));
+    const out = (order || []).map(p => ({ place: p.id, name: p.name, people: people.filter(x => x.place === p.id) })).filter(g => g.people.length);
+    const none = people.filter(p => !ids.has(p.place));
+    return none.length ? out.concat([{ place: '', name: '', people: none }]) : out;
+  }
+
+  /** A person with how they are set: alive and well (''), or one of STATES. */
+  const withState = (people, id, state) => people.map(p => (p.id === id ? Object.assign({}, p, { state: STATES.includes(state) ? state : '' }) : p));
+
+  /** A person with the face for the players switched on or off. */
+  const withPortrait = (people, id, on) => people.map(p => (p.id === id ? Object.assign({}, p, { portrait: !!on }) : p));
+  /** Whose face goes to the players: who they have met, marked for it, and with a picture. [{ id, picture }], the picture being the first one's id. */
+  const faces = people => people.filter(p => p.met.length && p.portrait && p.pictures.length).map(p => ({ id: p.id, picture: p.pictures[0] }));
+  /** A small picture as it may be inside the players' page: a JPEG, PNG or WebP as a data address, not too big. Anything else is ''. */
+  const face = v => (typeof v === 'string' && v.length <= MAX.face && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(v) ? v : '');
+
+  /** The factions in use, for suggesting them in the form. */
+  const factions = people => [...new Set(people.map(p => p.faction).filter(Boolean))].sort(by);
+
+  /**
+   * What the players' page gets: [view] with the people the party has met — the name they know them by (the
+   * real one only when no other is given), role, the text for the players,
+   * the days, and where they are found when that place is one the players see ([view].places, as forPlayers of
+   * places.js made it; [places] is that file's list). Never someone they haven't met, never the DM's notes or the
+   * faction (which side someone is on is his to reveal), no ids. Someone whose face the players may see says so
+   * (portrait), and carries it when [pictures] has it: { a person's id: the face as a small data address }, made
+   * by the window from the first picture. No other picture of anyone goes out.
+   */
+  function forPlayers(view, people, places, pictures) {
+    const shown = new Set((view.places || []).map(p => p.name)), at = new Map((places || []).map(p => [p.id, p.name]));
+    return Object.assign({}, view, { people: people.filter(p => p.met.length).map(p => Object.assign({ name: p.known || p.name, role: p.role, about: p.about, days: p.met }, shown.has(at.get(p.place)) ? { place: at.get(p.place) } : {},
+      p.portrait && p.pictures.length ? { portrait: true } : {}, p.portrait && p.pictures.length && pictures && face(pictures[p.id]) ? { picture: face(pictures[p.id]) } : {})) });
+  }
+
+  /** What forPlayers made, read back by the players' page. */
+  const fromPlayers = v => (v && Array.isArray(v.people) ? v.people : []).filter(p => p && typeof p === 'object' && line(p.name, MAX.name))
+    .map(p => ({ name: line(p.name, MAX.name), role: line(p.role, MAX.role), about: words(p.about).slice(0, MAX.text), place: line(p.place, 80), days: days(p.days), picture: face(p.picture) })).sort((a, b) => by(a.name, b.name));
+
+  /** The people as they go into the campaign: without what is empty. */
+  const toCampaign = people => people.map(p => {
+    const out = { id: p.id, name: p.name };
+    for (const k of ['known', 'role', 'state', 'place', 'faction', 'stat', 'about', 'note', 'secret']) if (p[k]) out[k] = p[k];
+    if (p.acts.length) out.acts = p.acts;
+    if (p.pictures.length) out.pictures = p.pictures;
+    if (p.portrait) out.portrait = true;
+    if (p.met.length) out.met = p.met;
+    return out;
+  });
+
+  const api = { MAX, STATES, withState, clean, list, put, without, metOn, found, byAct, byPlace, withPortrait, faces, face, factions, forPlayers, fromPlayers, toCampaign };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TablesidePeople = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// The quests of a campaign, for the PLOT tab: what the party was asked to do or set out to do. Kept in the
+// campaign in campaigns.json ("quests"). A quest is { id, title, giver, reward, status, known, about, secret, at,
+// statusAt, day, statusDay }: status is open, done or failed; known says the players know of it (only then is it
+// on their page); about is what they may read, secret the DM's own notes; at and day are when it was written,
+// statusAt and statusDay when it was done or failed. What the players get is decided here (forPlayers).
+// quests.test.cjs checks this.
+(function (root) {
+  'use strict';
+
+  const MAX = { quests: 300, title: 100, giver: 80, reward: 160, text: 3000, secret: 12000 };
+  const STATES = ['open', 'done', 'failed'];
+  const line = (v, max) => ('' + (v == null ? '' : v)).replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max);
+  const words = v => ('' + (v == null ? '' : v)).replace(/\r\n?/g, '\n').replace(/\t/g, '    ').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  const by = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare;
+  const when = v => (+v > 0 ? Math.trunc(+v) : 0);
+  const dayOf = v => (typeof v === 'number' && isFinite(v) ? Math.trunc(v) : null);
+  const newId = () => 'quest-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+
+  /** One quest as it is kept; null without a title. */
+  function clean(q) {
+    if (!q || typeof q !== 'object' || !line(q.title, MAX.title)) return null;
+    return { id: line(q.id, 80) || newId(), title: line(q.title, MAX.title), giver: line(q.giver, MAX.giver), reward: line(q.reward, MAX.reward),
+      status: STATES.includes(q.status) ? q.status : 'open', known: !!q.known, about: words(q.about).slice(0, MAX.text), secret: words(q.secret).slice(0, MAX.secret),
+      at: when(q.at), statusAt: when(q.statusAt), day: dayOf(q.day), statusDay: dayOf(q.statusDay) };
+  }
+
+  /** The quests of a campaign: the open ones first, then done, then failed; within each by title. */
+  function list(campaign) {
+    const seen = new Set();
+    return (campaign && Array.isArray(campaign.quests) ? campaign.quests : []).slice(0, MAX.quests).map(clean)
+      .filter(q => q && !seen.has(q.id) && seen.add(q.id)).sort((a, b) => STATES.indexOf(a.status) - STATES.indexOf(b.status) || by(a.title, b.title));
+  }
+
+  /**
+   * The quests with one put in or added. A new one is written [now] on the [day] of the story; one whose status
+   * changes notes that moment the same way (an open one has none).
+   */
+  function put(quests, quest, day, now) {
+    const old = quests.find(x => x.id === quest.id), at = now === undefined ? Date.now() : now, today = dayOf(day);
+    const q = clean(Object.assign({}, quest, old ? { at: old.at, day: old.day } : { at, day: today }));
+    if (!q) return quests;
+    if (q.status === 'open') { q.statusAt = 0; q.statusDay = null; }
+    else if (!old || old.status !== q.status) { q.statusAt = at; q.statusDay = today; }
+    else { q.statusAt = old.statusAt; q.statusDay = old.statusDay; }
+    return (old ? quests.map(x => (x.id === q.id ? q : x)) : quests.concat([q])).slice(0, MAX.quests);
+  }
+  const without = (quests, id) => quests.filter(q => q.id !== id);
+
+  /** A quest with another status, or known to the players or not. */
+  const withStatus = (quests, id, status, day, now) => { const q = quests.find(x => x.id === id); return q ? put(quests, Object.assign({}, q, { status }), day, now) : quests; };
+  const withKnown = (quests, id, known) => quests.map(q => (q.id === id ? Object.assign({}, q, { known: !!known }) : q));
+
+  /** The givers in use, for suggesting them in the form. */
+  const givers = quests => [...new Set(quests.map(q => q.giver).filter(Boolean))].sort(by);
+
+  /** What a session's note says of the quests: the ones taken on since [since], and the ones done or failed. In German with [lang] 'de'. */
+  function sessionLines(quests, since, lang) {
+    const de = lang === 'de', out = [];
+    for (const q of quests.filter(q => q.at >= since).sort((a, b) => a.at - b.at)) out.push((de ? 'Neuer Auftrag: ' : 'New quest: ') + '**' + q.title + '**' + (q.giver ? (de ? ' (von ' : ' (from ') + q.giver + ')' : ''));
+    for (const q of quests.filter(q => q.status !== 'open' && q.statusAt >= since).sort((a, b) => a.statusAt - b.statusAt))
+      out.push((q.status === 'done' ? (de ? 'Auftrag erledigt: ' : 'Quest done: ') : (de ? 'Auftrag gescheitert: ' : 'Quest failed: ')) + '**' + q.title + '**');
+    return out;
+  }
+
+  /** What the players' page gets: [view] with the quests they know of — title, who gave it, the reward, the status and the text for them. Never one they don't know of, never the DM's notes, no ids. */
+  const forPlayers = (view, quests) => Object.assign({}, view, { quests: quests.filter(q => q.known).map(q => ({ title: q.title, giver: q.giver, reward: q.reward, status: q.status, about: q.about })) });
+
+  /** What forPlayers made, read back by the players' page. */
+  const fromPlayers = v => (v && Array.isArray(v.quests) ? v.quests : []).filter(q => q && typeof q === 'object' && line(q.title, MAX.title))
+    .map(q => ({ title: line(q.title, MAX.title), giver: line(q.giver, MAX.giver), reward: line(q.reward, MAX.reward), status: STATES.includes(q.status) ? q.status : 'open', about: words(q.about).slice(0, MAX.text) }));
+
+  /** The quests as they go into the campaign: without what is empty. */
+  const toCampaign = quests => quests.map(q => {
+    const out = { id: q.id, title: q.title, status: q.status };
+    for (const k of ['giver', 'reward', 'about', 'secret']) if (q[k]) out[k] = q[k];
+    if (q.known) out.known = true;
+    for (const k of ['at', 'statusAt']) if (q[k]) out[k] = q[k];
+    for (const k of ['day', 'statusDay']) if (q[k] !== null) out[k] = q[k];
+    return out;
+  });
+
+  const api = { MAX, STATES, clean, list, put, without, withStatus, withKnown, givers, sessionLines, forPlayers, fromPlayers, toCampaign };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TablesideQuests = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// The look of the players' page, which the DM picks as the story goes: neutral while the players don't know what is
+// going on, chromatic (Tiamat's five colours) while they take the cult for hers, bound (bone, blood and puppet
+// strings) once they know the true cult. Kept in the campaign in campaigns.json: "playerStyle", and "playerEmblems"
+// with a picture of the vault for a look ({ chromatic: id, bound: id }), which is put into the page small, as its
+// emblem. pagestyle.test.cjs checks this.
+(function (root) {
+  'use strict';
+
+  const STYLES = ['neutral', 'chromatic', 'bound'];
+  const MAX_EMBLEM = 400000;
+  const line = (v, max) => ('' + (v == null ? '' : v)).replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max);
+
+  /** The look a campaign's page has: one of STYLES, neutral for anything else. */
+  const styleOf = campaign => (campaign && STYLES.includes(campaign.playerStyle) ? campaign.playerStyle : 'neutral');
+  /** The vault picture that is a look's emblem in a campaign ('' for none; the neutral look has none). */
+  const emblemOf = (campaign, style) => (style !== 'neutral' && STYLES.includes(style) && campaign && campaign.playerEmblems && typeof campaign.playerEmblems === 'object' ? line(campaign.playerEmblems[style], 300) : '');
+
+  /** A campaign with another look for its page, or with a look's emblem set ('' takes it away). */
+  function withStyle(campaign, style) { if (STYLES.includes(style)) { if (style === 'neutral') delete campaign.playerStyle; else campaign.playerStyle = style; } return campaign; }
+  function withEmblem(campaign, style, picture) {
+    if (style === 'neutral' || !STYLES.includes(style)) return campaign;
+    const all = Object.assign({}, campaign.playerEmblems && typeof campaign.playerEmblems === 'object' ? campaign.playerEmblems : {});
+    if (line(picture, 300)) all[style] = line(picture, 300); else delete all[style];
+    if (Object.keys(all).length) campaign.playerEmblems = all; else delete campaign.playerEmblems;
+    return campaign;
+  }
+
+  /** A small picture as it may be inside the players' page: a PNG, JPEG or WebP as a data address, not too big. Anything else is ''. */
+  const emblem = v => (typeof v === 'string' && v.length <= MAX_EMBLEM && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(v) ? v : '');
+
+  /**
+   * What the players' page gets: [view] with its look, and the look's emblem when [picture] is it (made small by
+   * the window from the vault picture). The neutral look adds nothing. Without the picture made, the page still
+   * says that there is one (so the window sees that something changed). No picture's name or path goes out.
+   */
+  function forPlayers(view, campaign, picture) {
+    const style = styleOf(campaign);
+    if (style === 'neutral') return view;
+    return Object.assign({}, view, { style }, emblemOf(campaign, style) ? { emblemed: true } : {}, emblemOf(campaign, style) && emblem(picture) ? { emblem: emblem(picture) } : {});
+  }
+
+  /** What forPlayers made, read back by the players' page: { style, emblem }. */
+  const fromPlayers = v => ({ style: v && STYLES.includes(v.style) ? v.style : 'neutral', emblem: v && STYLES.includes(v.style) && v.style !== 'neutral' ? emblem(v.emblem) : '' });
+
+  const api = { STYLES, MAX_EMBLEM, styleOf, emblemOf, withStyle, withEmblem, emblem, forPlayers, fromPlayers };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TablesidePageStyle = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// The world's timeline, for the WORLD tab: what happened, and when. Kept in the campaign in campaigns.json
+// ("timeline"). An entry is { id, when, ago, day, text, known, about }: when is his own words for the time ("vor
+// ~28 Jahren", "Urzeit"), ago the years before the story that puts it in order; or day, a day of the campaign's
+// calendar, for what happens while the story runs. text is his own (Markdown, never leaves the PC); the players
+// see an entry only when it is marked known, and then what about says. rail makes the line it is drawn as.
+// timeline.test.cjs checks this.
+(function (root) {
+  'use strict';
+
+  const MAX = { entries: 600, when: 80, text: 6000, about: 3000 };
+  const line = (v, max) => ('' + (v == null ? '' : v)).replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max);
+  const words = v => ('' + (v == null ? '' : v)).replace(/\r\n?/g, '\n').replace(/\t/g, '    ').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  const num = v => (typeof v === 'number' && isFinite(v) ? v : null);
+  const newId = () => 'time-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+
+  /**
+   * How many years before the story a time in words lies, to put it in order: "vor ~28 Jahren" is 28, "vor 6
+   * Monaten" half a year, "two centuries ago" 200, "Urzeit" very long ago. Null when the words don't say.
+   */
+  function agoOf(when) {
+    const t = ('' + (when || '')).toLowerCase();
+    if (/urzeit|vorzeit|anbeginn|äonen|aeonen|primeval|dawn of time|ancient times/.test(t)) return 1000000;
+    const unit = /jahrtausend|millenni/.test(t) ? 1000 : /jahrhundert|centur/.test(t) ? 100 : /jahr|year/.test(t) ? 1 : /monat|month/.test(t) ? 1 / 12 : /woche|week/.test(t) ? 1 / 52 : /\btag|\bday/.test(t) ? 1 / 365 : null;
+    if (unit === null) return null;
+    const digits = /(\d+(?:[.,]\d+)?)/.exec(t);
+    const n = digits ? parseFloat(digits[1].replace(',', '.')) : /einig|wenig|paar|some|few|several/.test(t) ? 3 : /\b(ein|eine|einem|einer|one|an?)\b/.test(t) ? 1 : null;
+    return n === null ? null : Math.round(n * unit * 10000) / 10000;
+  }
+
+  /** One entry as it is kept; null when it says nothing. */
+  function clean(e) {
+    if (!e || typeof e !== 'object' || (!words(e.text) && !words(e.about))) return null;
+    const day = num(e.day) === null ? null : Math.trunc(e.day);
+    return { id: line(e.id, 80) || newId(), when: day !== null ? '' : line(e.when, MAX.when), ago: day !== null ? null : num(e.ago) !== null ? Math.max(0, e.ago) : agoOf(e.when), day,
+      text: words(e.text).slice(0, MAX.text), known: !!e.known, about: words(e.about).slice(0, MAX.about) };
+  }
+
+  /**
+   * The entries of a campaign in the order of time: what lies before the story from the oldest on (those whose
+   * time isn't known in years stay where he put them, after the one before them), then the days of the story.
+   */
+  function list(campaign) {
+    const seen = new Set();
+    const all = (campaign && Array.isArray(campaign.timeline) ? campaign.timeline : []).slice(0, MAX.entries).map(clean).filter(e => e && !seen.has(e.id) && seen.add(e.id));
+    const before = all.filter(e => e.day === null), during = all.filter(e => e.day !== null);
+    // An entry without years takes the years of the one in front of it, so it stays beside it
+    let last = Infinity;
+    const keyed = before.map((e, i) => { if (e.ago !== null) last = e.ago; return { e, key: e.ago !== null ? e.ago : last, i }; });
+    keyed.sort((a, b) => b.key - a.key || a.i - b.i);
+    during.sort((a, b) => a.day - b.day);
+    return keyed.map(k => k.e).concat(during);
+  }
+
+  /** A span of time in the unit that says it best: 18 years, 6 months, 2 weeks, 3 days. */
+  function span(years) {
+    if (years >= 1) return { n: Math.round(years), unit: 'year' };
+    if (years >= 1 / 12 - 1e-6) return { n: Math.round(years * 12), unit: 'month' };
+    if (years >= 1 / 52 - 1e-6) return { n: Math.round(years * 52), unit: 'week' };
+    return { n: Math.max(1, Math.round(years * 365)), unit: 'day' };
+  }
+
+  /**
+   * The entries (in the order of list) as the points of one line, for drawing: { entry, gap, later } each, where
+   * gap (0 to 4) says how far from the point before it lies and later the time between the two ({ n, unit }),
+   * where both are known. Between what was before the story and its days stands { mark: 'start' }, and where the
+   * calendar is ([today], a day or null) { mark: 'today', day }. Entries from the players' page have no years:
+   * theirs are read from the words.
+   */
+  function rail(entries, today) {
+    const out = [], before = entries.filter(e => e.day === null || e.day === undefined), during = entries.filter(e => e.day !== null && e.day !== undefined);
+    let prev = null;
+    for (const e of before) {
+      const own = num(e.ago) !== null ? e.ago : agoOf(e.when), key = own !== null ? own : prev, diff = prev !== null && key !== null ? prev - key : null, far = prev !== null && prev >= 100000;
+      out.push({ entry: e, gap: prev === null ? 0 : diff === null || diff <= 0 ? 1 : far ? 4 : diff < 1 ? 1 : diff < 10 ? 2 : diff < 100 ? 3 : 4, later: diff !== null && diff > 0 && !far ? span(diff) : null });
+      if (key !== null) prev = key;
+    }
+    if (before.length) out.push({ mark: 'start' });
+    const day = num(today) === null ? null : Math.trunc(today);
+    let last = null, placed = day === null;
+    for (const e of during) {
+      if (!placed && e.day > day) { out.push({ mark: 'today', day }); placed = true; }
+      const diff = last === null ? null : e.day - last;
+      out.push({ entry: e, gap: diff === null ? 0 : diff <= 0 ? 1 : diff < 10 ? 1 : diff < 100 ? 2 : 3, later: diff !== null && diff > 0 ? { n: diff, unit: 'day' } : null });
+      last = e.day;
+    }
+    if (!placed) out.push({ mark: 'today', day });
+    return out;
+  }
+
+  /** The entries with one put in (in place of the one with its id) or added at the end, and with one taken out. */
+  function put(entries, entry) {
+    const e = clean(entry);
+    if (!e) return entries;
+    return (entries.some(x => x.id === e.id) ? entries.map(x => (x.id === e.id ? e : x)) : entries.concat([e])).slice(0, MAX.entries);
+  }
+  const without = (entries, id) => entries.filter(e => e.id !== id);
+  const withKnown = (entries, id, known) => entries.map(e => (e.id === id ? Object.assign({}, e, { known: !!known }) : e));
+
+  /** What the players' page gets: [view] with the entries they know of — when (his words, or the day) and what about says. Never his own text, never one they don't know, no ids. */
+  const forPlayers = (view, entries) => Object.assign({}, view, { timeline: entries.filter(e => e.known && e.about).map(e => Object.assign({ text: e.about }, e.day !== null ? { day: e.day } : { when: e.when })) });
+
+  /** What forPlayers made, read back by the players' page. */
+  const fromPlayers = v => (v && Array.isArray(v.timeline) ? v.timeline : []).filter(e => e && typeof e === 'object' && words(e.text))
+    .map(e => ({ when: line(e.when, MAX.when), day: num(e.day) === null ? null : Math.trunc(e.day), text: words(e.text).slice(0, MAX.about) }));
+
+  /** The entries as they go into the campaign: without what is empty. */
+  const toCampaign = entries => entries.map(e => {
+    const out = { id: e.id };
+    if (e.day !== null) out.day = e.day; else { if (e.when) out.when = e.when; if (e.ago !== null) out.ago = e.ago; }
+    if (e.text) out.text = e.text;
+    if (e.known) out.known = true;
+    if (e.about) out.about = e.about;
+    return out;
+  });
+
+  const api = { MAX, agoOf, clean, list, rail, span, put, without, withKnown, forPlayers, fromPlayers, toCampaign };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TablesideTimeline = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+<script>
+// The statblocks and items of a campaign, for the WORLD tab: kept in the campaign in campaigns.json ("stats"). One
+// is { id, name, kind, line, ac, hp, cr, link, text, given, about }: kind is 'creature' or 'item'; line is what it
+// is in a few words ("Mittelgrosser Humanoid, neutral böse", "Wundersamer Gegenstand, selten"); ac, hp and cr are
+// his words for the numbers he needs at a glance; link is its page at D&D Beyond (opened in the BEYOND tab, no
+// other address is kept); text is his own (Markdown like a vault note: the homebrew extras, how to use it). An
+// item can be given to the party: then the players see its name, its line and what about says, nothing else.
+// A person can point at a creature (their "stat" in people.js). stats.test.cjs checks this.
+(function (root) {
+  'use strict';
+
+  const MAX = { stats: 400, name: 80, line: 200, val: 40, link: 300, text: 12000, about: 3000 };
+  const line = (v, max) => ('' + (v == null ? '' : v)).replace(/[\s\u0000-\u001f]+/g, ' ').trim().slice(0, max);
+  const words = v => ('' + (v == null ? '' : v)).replace(/\r\n?/g, '\n').replace(/\t/g, '    ').replace(/[\u0000-\u0009\u000b-\u001f]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+  const by = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' }).compare;
+  const newId = () => 'stat-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+
+  /** A page at D&D Beyond as it is kept, or '' for anything else. */
+  const link = v => { const t = ('' + (v == null ? '' : v)).trim(); return t.length <= MAX.link && /^https:\/\/(www\.)?dndbeyond\.com\/[A-Za-z0-9\-._~/?#=&%+:@,()]*$/.test(t) ? t : ''; };
+
+  /** One statblock or item as it is kept; null without a name. */
+  function clean(s) {
+    if (!s || typeof s !== 'object' || !line(s.name, MAX.name)) return null;
+    const kind = s.kind === 'item' ? 'item' : 'creature';
+    return { id: line(s.id, 80) || newId(), name: line(s.name, MAX.name), kind, line: line(s.line, MAX.line), ac: line(s.ac, MAX.val), hp: line(s.hp, MAX.val), cr: line(s.cr, MAX.val),
+      link: link(s.link), text: words(s.text).slice(0, MAX.text), given: kind === 'item' && !!s.given, about: kind === 'item' ? words(s.about).slice(0, MAX.about) : '' };
+  }
+
+  /** The statblocks and items of a campaign, by name. */
+  function list(campaign) {
+    const seen = new Set();
+    return (campaign && Array.isArray(campaign.stats) ? campaign.stats : []).slice(0, MAX.stats).map(clean)
+      .filter(s => s && !seen.has(s.id) && seen.add(s.id)).sort((a, b) => by(a.name, b.name));
+  }
+
+  /** The list with one put in (in place of the one with its id) or added, and with one taken out. */
+  function put(stats, stat) {
+    const s = clean(stat);
+    if (!s) return stats;
+    return (stats.some(x => x.id === s.id) ? stats.map(x => (x.id === s.id ? s : x)) : stats.concat([s])).sort((a, b) => by(a.name, b.name)).slice(0, MAX.stats);
+  }
+  const without = (stats, id) => stats.filter(s => s.id !== id);
+
+  /** An item given to the party, or taken back. A creature can't be given. */
+  const withGiven = (stats, id, on) => stats.map(s => (s.id === id && s.kind === 'item' ? Object.assign({}, s, { given: !!on }) : s));
+
+  /** The ones with every word of [q] in their name, line or texts. */
+  function found(stats, q) {
+    const ws = ('' + (q || '')).toLowerCase().split(/\s+/).filter(Boolean);
+    return ws.length ? stats.filter(s => { const text = [s.name, s.line, s.cr, s.text, s.about].join('\n').toLowerCase(); return ws.every(w => text.includes(w)); }) : stats;
+  }
+
+  /** The creatures, for choosing a person's statblock. */
+  const creatures = stats => stats.filter(s => s.kind === 'creature');
+
+  /** What the players' page gets: [view] with the items the party was given — name, line and the text for them. Never a creature, never his own text or the link, no ids. */
+  const forPlayers = (view, stats) => Object.assign({}, view, { items: stats.filter(s => s.kind === 'item' && s.given).map(s => ({ name: s.name, line: s.line, about: s.about })) });
+
+  /** What forPlayers made, read back by the players' page. */
+  const fromPlayers = v => (v && Array.isArray(v.items) ? v.items : []).filter(s => s && typeof s === 'object' && line(s.name, MAX.name))
+    .map(s => ({ name: line(s.name, MAX.name), line: line(s.line, MAX.line), about: words(s.about).slice(0, MAX.about) })).sort((a, b) => by(a.name, b.name));
+
+  /** The list as it goes into the campaign: without what is empty. */
+  const toCampaign = stats => stats.map(s => {
+    const out = { id: s.id, name: s.name, kind: s.kind };
+    for (const k of ['line', 'ac', 'hp', 'cr', 'link', 'text', 'about']) if (s[k]) out[k] = s[k];
+    if (s.given) out.given = true;
+    return out;
+  });
+
+  const api = { MAX, link, clean, list, put, without, withGiven, found, creatures, forPlayers, fromPlayers, toCampaign };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.TablesideStats = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 </script>
@@ -1357,7 +1890,8 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   const app = document.getElementById('app');
   const esc = s => ('' + (s == null ? '' : s)).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   if (!v) { app.innerHTML = '<div class="card dim">There is no calendar in this page.</div>'; return; }
-  const news = TablesideNews.fromPlayers(window.TABLESIDE_PLAYER), glossary = TablesideGlossary.fromPlayers(window.TABLESIDE_PLAYER);
+  const news = TablesideNews.fromPlayers(window.TABLESIDE_PLAYER), glossary = TablesideGlossary.fromPlayers(window.TABLESIDE_PLAYER),
+    people = TablesidePeople.fromPlayers(window.TABLESIDE_PLAYER), quests = TablesideQuests.fromPlayers(window.TABLESIDE_PLAYER), timeline = TablesideTimeline.fromPlayers(window.TABLESIDE_PLAYER), items = TablesideStats.fromPlayers(window.TABLESIDE_PLAYER);
 
   const sys = C.systemOf(v.system), today = v.day;
   const whenText = d => d === 0 ? 'today' : d === 1 ? 'tomorrow' : d > 1 ? 'in ' + d + ' days' : d === -1 ? 'yesterday' : (-d) + ' days ago';
@@ -1369,7 +1903,7 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   // The other pages of his repository (see More in PlayerPage.cs): only a file's own name ever becomes a link
   const more = (Array.isArray(window.TABLESIDE_MORE) ? window.TABLESIDE_MORE : []).filter(m => m && typeof m.file === 'string' && /^[^\/\\:?#]+\.(html?|pdf)$/i.test(m.file)).slice(0, 200);
   // The news come first: the page opens like a blog, the calendar is a tab beside it
-  const PARTS = [['news', 'NEWS', news.length > 0], ['calendar', 'CALENDAR', true], ['journey', 'JOURNEY', v.journal.length > 0 || journey !== null], ['places', 'PLACES', v.places.length > 0], ['glossary', 'GLOSSARY', glossary.length > 0], ['more', 'MORE', more.length > 0]].filter(p => p[2]);
+  const PARTS = [['news', 'NEWS', news.length > 0], ['calendar', 'CALENDAR', true], ['journey', 'JOURNEY', v.journal.length > 0 || journey !== null], ['places', 'PLACES', v.places.length > 0], ['people', 'PEOPLE', people.length > 0], ['quests', 'QUESTS', quests.length > 0], ['items', 'ITEMS', items.length > 0], ['timeline', 'TIMELINE', timeline.length > 0], ['glossary', 'GLOSSARY', glossary.length > 0], ['more', 'MORE', more.length > 0]].filter(p => p[2]);
   let part = PARTS[0][0], view = C.monthOf(sys, today), pick = today, who = '', kind = '', query = '', group = '';
 
   const entry = (n, dated) => '<div class="entry">' + (dated ? '<button class="link when" data-goto="' + n.day + '" title="Show this day">' + esc(C.format(sys, n.day)) + '</button>' : '') +
@@ -1425,7 +1959,7 @@ TablesideLang.set('de'); TablesideLang.watch(document);
     const regions = [...new Set(v.places.map(p => p.region))];
     return regions.map(region => '<h2' + (region ? ' data-raw' : '') + '>' + (region ? esc(region.toUpperCase()) : (regions.length > 1 ? 'ELSEWHERE' : 'PLACES')) + '</h2><div class="card">' + v.places.filter(p => p.region === region).map(p =>
       '<div class="item"' + (p.depth ? ' style="margin-left:' + Math.min(p.depth, 6) * 22 + 'px"' : '') + '><div class="name" data-raw>' + esc(p.name) + '</div>' + (p.kind ? '<div class="dim small" data-raw>' + esc(p.kind) + '</div>' : '') +
-      (p.about ? '<div class="words" data-raw>' + esc(p.about) + '</div>' : '') +
+      (p.about ? '<div class="rich" data-raw>' + rich(p.about) + '</div>' : '') +
       '<div class="small" style="margin-top:8px"><span class="dim">You were here:</span> ' + TablesidePlaces.stretches(p.days).map(x => '<button class="link when" style="padding:0 6px 0 0" data-goto="' + x[0] + '" title="Show this day">' + esc(x[0] === x[1] ? C.format(sys, x[0]) : C.format(sys, x[0]) + ' – ' + C.format(sys, x[1])) + '</button>').join('') + '</div></div>').join('') + '</div>').join('');
   }
 
@@ -1441,6 +1975,31 @@ TablesideLang.set('de'); TablesideLang.watch(document);
       (mine.length > 3 || query ? '<input id="query" type="search" placeholder="Search the posts" value="' + esc(query) + '">' : '') +
       '<div id="posts">' + postList() + '</div>';
   }
+
+  const dayLinks = list => TablesidePlaces.stretches(list).map(x => '<button class="link when" style="padding:0 6px 0 0" data-goto="' + x[0] + '" title="Show this day">' + esc(x[0] === x[1] ? C.format(sys, x[0]) : C.format(sys, x[0]) + ' – ' + C.format(sys, x[1])) + '</button>').join('');
+
+  /** The people the party has met, by name: what they are, where they are found, what the players may know, and the days. */
+  const peoplePart = () => '<div class="card">' + people.map(p => '<div class="item' + (p.picture ? ' faced' : '') + '">' + (p.picture ? '<img class="face" src="' + esc(p.picture) + '" alt="" title="Tap to see it big">' : '') + '<div class="name" data-raw>' + esc(p.name) + '</div>' +
+    (p.role || p.place ? '<div class="dim small" data-raw>' + esc([p.role, p.place].filter(Boolean).join(' · ')) + '</div>' : '') +
+    (p.about ? '<div class="rich" data-raw>' + rich(p.about) + '</div>' : '') +
+    '<div class="small" style="margin-top:8px"><span class="dim">You met them:</span> ' + dayLinks(p.days) + '</div></div>').join('') + '</div>';
+
+  /** What the party knows of the world's history, in the order of time: when (in the DM's words, or a day of the story) and what. */
+  // One line through time, a point an entry, further apart the more time lies between
+  const timelinePart = () => '<div class="card"><div class="rail">' + TablesideTimeline.rail(timeline, today).map(p => p.mark
+    ? '<div class="node mark' + (p.mark === 'today' ? ' now' : '') + '">' + (p.mark === 'today' ? 'TODAY · <span data-raw>' + esc(C.format(sys, p.day)) + '</span>' : 'THE STORY BEGINS') + '</div>'
+    : (p.later ? '<div class="later" style="--gap:' + p.gap + '">' + p.later.n + ' ' + p.later.unit + (p.later.n === 1 ? '' : 's') + ' later</div>' : '') +
+      '<div class="node" style="--gap:' + p.gap + '"><div class="name"' + (p.entry.day === null ? ' data-raw' : '') + '>' + (p.entry.day === null ? esc(p.entry.when || '') : '<button class="link when" style="padding:0;font:inherit;color:inherit" data-goto="' + p.entry.day + '" title="Show this day">' + esc(C.format(sys, p.entry.day)) + '</button>') + '</div><div class="rich" data-raw>' + rich(p.entry.text) + '</div></div>').join('') + '</div></div>';
+
+  /** The quests the party knows of: the open ones, then what is done and what failed. */
+  /** The items the party was given: what each is, and what the DM wrote about it for them. */
+  const itemsPart = () => '<div class="card">' + items.map(s => '<div class="item"><div class="name" data-raw>' + esc(s.name) + '</div>' + (s.line ? '<div class="dim small" data-raw><i>' + esc(s.line) + '</i></div>' : '') + (s.about ? '<div class="rich" data-raw>' + rich(s.about) + '</div>' : '') + '</div>').join('') + '</div>';
+  const questsPart = () => [['open', 'OPEN'], ['done', 'DONE'], ['failed', 'FAILED']].map(s => {
+    const of = quests.filter(q => q.status === s[0]);
+    return of.length ? '<h2>' + s[1] + '</h2><div class="card">' + of.map(q => '<div class="item"><div class="name" data-raw' + (s[0] === 'open' ? '' : ' style="opacity:.7"') + '>' + esc(q.title) + '</div>' +
+      (q.giver || q.reward ? '<div class="dim small">' + [q.giver ? '<span>from</span> <span data-raw>' + esc(q.giver) + '</span>' : '', q.reward ? '<span>Reward:</span> <span data-raw>' + esc(q.reward) + '</span>' : ''].filter(Boolean).join(' · ') + '</div>' : '') +
+      (q.about ? '<div class="rich" data-raw>' + rich(q.about) + '</div>' : '') + '</div>').join('') + '</div>' : '';
+  }).join('');
 
   /** The other pages he put into the repository, each by its name as words. */
   const morePart = () => '<div class="card">' + more.map(m => '<a class="more" href="' + esc(encodeURIComponent(m.file)) + '" data-raw>' + esc(m.label || m.file) + '</a>').join('') + '</div>';
@@ -1468,11 +2027,12 @@ TablesideLang.set('de'); TablesideLang.watch(document);
 
   function render() {
     document.getElementById('parts').innerHTML = PARTS.length > 1 ? PARTS.map(p => '<button data-part="' + p[0] + '" class="' + (p[0] === part ? 'on' : '') + '">' + p[1] + '</button>').join('') : '<span class="sub">CALENDAR</span>';
-    app.innerHTML = (part === 'journey' ? journeyPart() : part === 'places' ? placesPart() : part === 'news' ? newsPart() : part === 'glossary' ? glossaryPart() : part === 'more' ? morePart() : calendarPart()) +
+    app.innerHTML = (part === 'journey' ? journeyPart() : part === 'places' ? placesPart() : part === 'news' ? newsPart() : part === 'glossary' ? glossaryPart() : part === 'more' ? morePart() : part === 'people' ? peoplePart() : part === 'quests' ? questsPart() : part === 'items' ? itemsPart() : part === 'timeline' ? timelinePart() : calendarPart()) +
       (v.madeAt ? '<div class="dim small foot"><span>As of</span> ' + esc(new Date(v.madeAt).toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'long', timeStyle: 'short' })) + '</div>' : '');
   }
 
   document.addEventListener('click', ev => {
+    if (ev.target.classList && ev.target.classList.contains('face')) return void ev.target.classList.toggle('big');   // a face, big and small again
     const b = ev.target.closest('button');
     if (!b) return;
     const d = b.dataset;
@@ -1492,6 +2052,14 @@ TablesideLang.set('de'); TablesideLang.watch(document);
   // Searching redraws only the posts, so the field keeps what is typed
   document.addEventListener('input', ev => { if (ev.target.id === 'query') { query = ev.target.value; document.getElementById('posts').innerHTML = part === 'glossary' ? termList() : postList(); } });
 
+  // The look the DM chose for now, and its emblem (a small picture inside this page)
+  const look = TablesidePageStyle.fromPlayers(window.TABLESIDE_PLAYER);
+  if (look.style !== 'neutral') document.documentElement.dataset.style = look.style;
+  if (look.emblem) {
+    const e = document.getElementById('emblem'), m = document.getElementById('mark');
+    e.src = look.emblem; e.hidden = false; e.addEventListener('click', () => e.classList.toggle('big'));
+    m.style.backgroundImage = 'url("' + look.emblem + '")'; m.hidden = false;
+  }
   document.getElementById('campaign').textContent = v.campaign;
   document.getElementById('campaign').hidden = !v.campaign;
   render();
